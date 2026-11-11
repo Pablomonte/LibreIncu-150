@@ -6,7 +6,7 @@ rotación, el soporte del ventilador, el deflector y el carro del husillo.
 La fuente de calor la agrega fuente_calor.py.
 
 Salidas: el FCStd editable, un STEP plano del conjunto y el desarrollo del
-deflector (Deflector_Aire.dxf). Cotas en mm;
+deflector y del carro (Deflector_Aire.dxf, carro_desarrollo.dxf). Cotas en mm;
 X = ancho, Y = profundidad desde el fondo, Z = altura desde el piso.
 """
 
@@ -113,18 +113,31 @@ DEFLECTOR_BENDS = (50.0, 20.0)
 DEFLECTOR_THICKNESS = 0.5
 DEFLECTOR_TAB = 15.0
 
-# Carro del husillo: chapa plana de carro_portatuercas_corredera.FCStd, plegada.
-CARRIAGE_FLAT_PATH = os.path.join(BASE_DIR, "carro_portatuercas_corredera.FCStd")
-CARRIAGE_FOLD_Y = 31.0  # [S] líneas de plegado de las dos orejas, desde el eje de la ranura
-CARRIAGE_RING_X = 68.0  # centro de los agujeros Ø10,5 en el plano de la chapa
-CARRIAGE_RING_Y = 45.0
+# Carro del husillo: chapa de 3,2 mm con el alma en el plano del husillo. Dos
+# orejas salen del alma hacia el fondo, se tuercen 90° y quedan horizontales,
+# centradas en el husillo; los dedos siguen hacia el fondo, a los finales de
+# carrera. Cotas del desarrollo en (u, v): u = Y de la cámara, v = Z - eje.
 CARRIAGE_TRAY = 3  # la bandeja superior es la única dentro del recorrido del husillo
+CARRIAGE_T = 3.2
+CARRIAGE_WEB = (90.0, 118.0, 46.0)  # alma: u desde, u hasta, media altura
+CARRIAGE_ARM = (70.0, 12.0)  # brazo de la ranura: u desde, media altura
+CARRIAGE_SLOT = (78.0, 110.0)  # recorrido del centro del perno en la ranura
+CARRIAGE_SLOT_WIDTH = 8.0
+CARRIAGE_EAR_V = 35.0  # eje de cada oreja desde el eje de la ranura
+CARRIAGE_EAR_WIDTH = 22.0
+CARRIAGE_TWIST_END = 52.0  # la torsión va de CARRIAGE_WEB[0] a este u
+CARRIAGE_TWIST_STEPS = 18
+CARRIAGE_FINGER = (15.0, 7.0)  # dedo: u de la punta, ancho
 CARRIAGE_PIN_RADIUS = 180.0  # [S] distancia del perno al eje de la bandeja; medir
 CARRIAGE_PIN_DIAMETER = 7.8  # la ranura mide 8 mm
+CARRIAGE_DXF_PATH = os.path.join(BASE_DIR, "carro_desarrollo.dxf")
 T8_FLANGE_DIAMETER = 22.0
 T8_FLANGE_THICKNESS = 3.5
 T8_BODY_DIAMETER = 10.2
 T8_LENGTH = 15.0
+T8_HOLE = 10.5  # agujero de la oreja para el cuerpo de la tuerca
+T8_SCREW_SQUARE = 12.8  # 4 agujeros Ø2 de los tornillos de la brida
+T8_SCREW_HOLE = 2.0
 
 # Ajustes hechos a mano por Pablo en el dibujo.
 CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
@@ -160,7 +173,7 @@ COMPONENTS = [
     ("soporte_KP08_superior", "Soporte KP08 superior", "KP08", KP08_DESCRIPTION % (KP08_UPPER_FROM_ROOF, KP08_UPPER_Z)),
     ("soporte_KP08_inferior", "Soporte KP08 inferior", "KP08", KP08_DESCRIPTION % (KP08_LOWER_FROM_ROOF, KP08_LOWER_Z)),
     ("acople_8x8_motor", "Acople 8:8 con motor", "Acople", "Modelo importado; eje del husillo y eje del motor Ø8 mm"),
-    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd plegada, tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la corredera"),
+    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm con el alma en el plano del husillo, orejas torcidas 90° hacia el fondo y dedos para los finales de carrera; tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la ranura"),
     ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "Final de carrera superior e inferior"),
     ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros y pernos nominales Ø8; datum lateral pendiente" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
@@ -537,65 +550,118 @@ def export_deflector_dxf(path=None):
     return path
 
 
-def make_carriage():
-    """Carro plegado, tuerca T8 antijuego y perno de la cuna, con la bandeja horizontal.
+def carriage_flat_face():
+    """Desarrollo del carro en el plano (u, v); la torsión no cambia el desarrollo."""
+    u0, u1, half = CARRIAGE_WEB
+    ring_u, ring_r = SCREW_Y, CARRIAGE_EAR_WIDTH / 2
+    tip_u, finger_w = CARRIAGE_FINGER
 
-    La chapa plana (ranura a lo largo de X, orejas en Y = ±45) se parte en las
-    dos líneas de plegado y las orejas giran 90° hacia el husillo. El alma
-    queda vertical y paralela al lateral; la ranura queda horizontal, hacia
-    el eje de la bandeja, como en la foto de la unidad real.
+    def rect(ua, ub, va, vb):
+        return Part.makeBox(ub - ua, vb - va, 1.0, App.Vector(ua, va, 0))
+
+    def disk(u, v, r):
+        return Part.makeCylinder(r, 1.0, App.Vector(u, v, 0))
+
+    shape = rect(u0, u1, -half, half).fuse(rect(CARRIAGE_ARM[0], u0, -CARRIAGE_ARM[1], CARRIAGE_ARM[1]))
+    for side in (1, -1):
+        v = side * CARRIAGE_EAR_V
+        shape = shape.fuse(rect(ring_u, u0, v - ring_r, v + ring_r)).fuse(disk(ring_u, v, ring_r))
+        shape = shape.fuse(rect(tip_u, ring_u - ring_r + 2.0, v - finger_w / 2, v + finger_w / 2))
+    w = CARRIAGE_SLOT_WIDTH / 2
+    slot = rect(CARRIAGE_SLOT[0], CARRIAGE_SLOT[1], -w, w)
+    for u in CARRIAGE_SLOT:
+        slot = slot.fuse(disk(u, 0, w))
+    shape = shape.cut(slot)
+    for side in (1, -1):
+        v = side * CARRIAGE_EAR_V
+        shape = shape.cut(disk(ring_u, v, T8_HOLE / 2))
+        for du in (-1, 1):
+            for dv in (-1, 1):
+                shape = shape.cut(disk(ring_u + du * T8_SCREW_SQUARE / 2, v + dv * T8_SCREW_SQUARE / 2,
+                                       T8_SCREW_HOLE / 2))
+    shape = shape.removeSplitter()
+    return next(f for f in shape.Faces if f.Surface.Axis.z > 0.5 and f.BoundBox.ZMin > 0.5)
+
+
+def make_carriage():
+    """Carro, tuerca T8 antijuego y perno de la cuna, con la bandeja horizontal.
+
+    El alma queda vertical en el plano del husillo, con la ranura horizontal
+    hacia el eje de la bandeja. Cada oreja sale del alma hacia el fondo, se
+    tuerce 90° sobre su eje entre CARRIAGE_WEB[0] y CARRIAGE_TWIST_END y queda
+    horizontal, centrada en el husillo, con el dedo hacia el fondo.
     """
 
-    source = App.openDocument(CARRIAGE_FLAT_PATH, True)
-    try:
-        flat = source.getObject("Body").Shape.copy()
-    finally:
-        App.closeDocument(source.Name)
-    t = flat.BoundBox.ZLength
-    big = 400.0
-    web = flat.common(Part.makeBox(big, 2 * CARRIAGE_FOLD_Y, big,
-                                   App.Vector(-big / 2, -CARRIAGE_FOLD_Y, -big / 2)))
-    parts = [web]
-    for side in (1, -1):
-        y0 = CARRIAGE_FOLD_Y if side > 0 else -CARRIAGE_FOLD_Y - big
-        ear = flat.common(Part.makeBox(big, big, big, App.Vector(-big / 2, y0, -big / 2)))
-        for angle in (90.0, -90.0):  # hacia -Z de la chapa, el lado del husillo
-            candidate = ear.copy()
-            candidate.rotate(App.Vector(0, side * CARRIAGE_FOLD_Y, 0), App.Vector(1, 0, 0), angle)
-            if candidate.BoundBox.ZMin < -t - 1.0:
-                parts.append(candidate)
-    carriage = parts[0].fuse(parts[1:]).removeSplitter()
-    ring_offset = CARRIAGE_RING_Y - CARRIAGE_FOLD_Y  # del alma al eje del husillo
+    axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
+    t, x = CARRIAGE_T, SCREW_X
+    flat = carriage_flat_face()
+    u0 = CARRIAGE_WEB[0]
 
-    # Tuerca antijuego en dos mitades: una sobre la oreja superior y la otra
-    # bajo la inferior, con las bridas hacia afuera.
+    big = 1000.0
+    gap = CARRIAGE_EAR_V - CARRIAGE_EAR_WIDTH / 2  # entre el brazo de la ranura y cada oreja
+    web_zone = Part.Face(Part.makePlane(big, big, App.Vector(u0, -big / 2, 1))).fuse(
+        Part.Face(Part.makePlane(u0 - CARRIAGE_ARM[0], 2 * gap, App.Vector(CARRIAGE_ARM[0], -gap, 1))))
+    web = flat.common(web_zone).extrude(App.Vector(0, 0, t))
+    # (u, v, 1 + espesor) -> plano del alma: X = husillo + espesor, Y = u, Z = eje + v
+    parts = [web.transformed(App.Matrix(0, 0, 1, x - t / 2 - 1, 1, 0, 0, 0, 0, 1, 0, axis_z, 0, 0, 0, 1))]
+    for side in (1, -1):
+        v = side * CARRIAGE_EAR_V
+        ear = flat.common(Part.Face(Part.makePlane(CARRIAGE_TWIST_END - CARRIAGE_FINGER[0] + 1, big,
+                                                   App.Vector(CARRIAGE_FINGER[0] - 1, 0 if side > 0 else -big, 1))))
+        ear = ear.extrude(App.Vector(0, 0, t))
+        # (u, v, 1 + espesor) -> horizontal: X = husillo + (v - v_oreja), Y = u, Z = eje + v_oreja + espesor
+        parts.append(ear.transformed(App.Matrix(0, 1, 0, x - v, 1, 0, 0, 0, 0, 0, 1, axis_z + v - 1 - t / 2,
+                                                0, 0, 0, 1)))
+        sections = []
+        for k in range(CARRIAGE_TWIST_STEPS + 1):
+            f = k / CARRIAGE_TWIST_STEPS
+            u = u0 + (CARRIAGE_TWIST_END - u0) * f
+            phi = math.radians(90.0 * f)
+            width = App.Vector(math.sin(phi), 0, math.cos(phi)) * (CARRIAGE_EAR_WIDTH / 2)
+            thick = App.Vector(math.cos(phi), 0, -math.sin(phi)) * (t / 2)
+            c = App.Vector(x, u, axis_z + v)
+            pts = [c - width - thick, c + width - thick, c + width + thick, c - width + thick]
+            sections.append(Part.makePolygon(pts + [pts[0]]))
+        parts.append(Part.makeLoft(sections, True, True))
+    carriage = parts[0].fuse(parts[1:]).removeSplitter()
+
+    # Tuerca antijuego en dos mitades: brida sobre la oreja de arriba y bajo la
+    # de abajo, cuerpo hacia adentro por el agujero de la oreja.
     nuts = []
     for side in (1, -1):
-        ear = max(parts[1:], key=lambda shape: side * shape.BoundBox.Center.y)
-        seat = ear.BoundBox.YMax if side > 0 else ear.BoundBox.YMin
-        axis_point = App.Vector(CARRIAGE_RING_X, seat, -ring_offset)
-        outward = App.Vector(0, side, 0)
-        nut = Part.makeCylinder(T8_FLANGE_DIAMETER / 2, T8_FLANGE_THICKNESS, axis_point, outward)
+        seat = App.Vector(x, SCREW_Y, axis_z + side * (CARRIAGE_EAR_V + t / 2))
+        outward = App.Vector(0, 0, side)
+        nut = Part.makeCylinder(T8_FLANGE_DIAMETER / 2, T8_FLANGE_THICKNESS, seat, outward)
         nut = nut.fuse(Part.makeCylinder(T8_BODY_DIAMETER / 2, T8_LENGTH - T8_FLANGE_THICKNESS,
-                                         axis_point, outward * -1))
-        nut = nut.cut(Part.makeCylinder(SCREW_DIAMETER / 2, 2 * T8_LENGTH,
-                                        axis_point - outward * T8_LENGTH, outward))
+                                         seat, outward * -1))
+        nut = nut.cut(Part.makeCylinder(SCREW_DIAMETER / 2, 2 * T8_LENGTH, seat - outward * T8_LENGTH, outward))
         nuts.append(nut.removeSplitter())
 
-    axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
-    # Chapa (x, y, z) -> cámara: X = alma - z, Y = husillo + 68 - x, Z = eje + y.
-    to_chamber = App.Matrix(0, 0, -1, SCREW_X - ring_offset,
-                            -1, 0, 0, SCREW_Y + CARRIAGE_RING_X,
-                            0, 1, 0, axis_z,
-                            0, 0, 0, 1)
-    placement = App.Placement(to_chamber)
-    carriage.Placement = placement
-    for nut in nuts:
-        nut.Placement = placement
-    pin = Part.makeCylinder(CARRIAGE_PIN_DIAMETER / 2, 20.0,
-                            App.Vector(CUNA_X_MAX - 6.0, PIVOT_Y - CARRIAGE_PIN_RADIUS, axis_z),
-                            App.Vector(1, 0, 0))
+    pin_x0 = CUNA_X_MAX - 6.0
+    pin = Part.makeCylinder(CARRIAGE_PIN_DIAMETER / 2, x + t / 2 + 3.0 - pin_x0,
+                            App.Vector(pin_x0, PIVOT_Y - CARRIAGE_PIN_RADIUS, axis_z), App.Vector(1, 0, 0))
     return [carriage] + nuts + [pin]
+
+
+def export_carriage_dxf(path=None):
+    """Desarrollo 1:1 del carro, con las zonas de torsión marcadas."""
+    face = carriage_flat_face()
+    dxf = fuente_calor.Dxf()
+    dxf.edges(face.Edges)
+    half_w = CARRIAGE_EAR_WIDTH / 2
+    for side in (1, -1):
+        v = side * CARRIAGE_EAR_V
+        for u in (CARRIAGE_WEB[0], CARRIAGE_TWIST_END):
+            dxf.line(u, v - half_w, u, v + half_w, "TORSION")
+    top = CARRIAGE_WEB[2] + 8
+    dxf.text(CARRIAGE_FINGER[0], top + 14, "CARRO acero %g mm - desarrollo" % CARRIAGE_T, 4.0)
+    dxf.text(CARRIAGE_FINGER[0], top + 8, "OREJAS: torsion de 90 grados entre las lineas TORSION (%g mm)"
+             % (CARRIAGE_WEB[0] - CARRIAGE_TWIST_END), 3.0)
+    dxf.text(CARRIAGE_FINGER[0], top + 2, "agujero %g para la tuerca T8, 4 x %g en cuadro de %g"
+             % (T8_HOLE, T8_SCREW_HOLE, T8_SCREW_SQUARE), 3.0)
+    path = path or CARRIAGE_DXF_PATH
+    dxf.save(path)
+    return path
 
 
 def precise_overrides():
@@ -748,6 +814,7 @@ def build():
     print("FCStd generado: %s" % FCSTD_PATH)
     print("STEP preciso generado: %s" % PRECISO_STEP_PATH)
     print("DXF del deflector generado: %s" % export_deflector_dxf())
+    print("DXF del carro generado: %s" % export_carriage_dxf())
     print("Subconjuntos: %d; piezas fragmentadas: %d" % (len(COMPONENTS), total_leaves))
     return doc
 

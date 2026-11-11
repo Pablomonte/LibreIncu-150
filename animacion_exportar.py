@@ -41,7 +41,6 @@ CARRIAGE = "carro_plegado_corredera_perno"
 LINK = "varilla_tres_bujes_tres_pernos"
 WALLS = "camara_referencia"
 SCREW = "husillo_8mm_400mm"
-SLOT_CENTERS = (0.0, 53.0)  # recorrido del centro del perno en el plano de la chapa
 
 
 def features(component):
@@ -153,7 +152,7 @@ def kinematics(doc, groups):
         return global_shape(features(component)[0], component).BoundBox
 
     lower, upper = support_box("soporte_KP08_inferior"), support_box("soporte_KP08_superior")
-    slot = sorted(gen.SCREW_Y + gen.CARRIAGE_RING_X - x for x in SLOT_CENTERS)
+    slot = gen.CARRIAGE_SLOT
 
     def pose(theta):
         rad = math.radians(theta)
