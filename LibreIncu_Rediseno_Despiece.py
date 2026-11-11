@@ -39,6 +39,7 @@ COUPLING_STEP_PATH = os.path.join(
 CHAMBER_WIDTH = 470.0
 CHAMBER_DEPTH = 500.0
 CHAMBER_HEIGHT = 970.0
+CHAMBER_WALL = 3.0  # paredes de referencia, por fuera del volumen interior
 PIVOT_Y = 260.0
 UPPER_AXIS_FROM_ROOF = 255.0
 TRAY_AXIS_SPACING = 120.0
@@ -226,6 +227,18 @@ def rounded_rectangle_xy(length, width, height, center_x, center_y, base_z, radi
                 Part.makeCylinder(radius, height, App.Vector(x, y, base_z))
             )
     return shape.removeSplitter()
+
+
+def make_chamber():
+    """Fondo, puerta, laterales y piso por fuera del volumen interior."""
+    w, d, h, t = CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT, CHAMBER_WALL
+    return [
+        Part.makeBox(w, t, h, App.Vector(0, -t, 0)),
+        Part.makeBox(w, t, h, App.Vector(0, d, 0)),
+        Part.makeBox(t, d, h, App.Vector(-t, 0, 0)),
+        Part.makeBox(t, d, h, App.Vector(w, 0, 0)),
+        Part.makeBox(w, d, t, App.Vector(0, 0, -t)),
+    ]
 
 
 def make_kl08_support(center_z, side):
@@ -589,7 +602,7 @@ def precise_overrides():
     """Return replacement shapes keyed by editable component name."""
 
     axes = AXIS_ZS
-    overrides = {}
+    overrides = {"camara_referencia": make_chamber()}
     for index, axis_z in enumerate(axes, start=1):
         overrides["cuna_brazo_bandeja_%d" % index] = [make_cuna(axis_z)]
         overrides["soporte_KL08_%d_izquierda" % index] = [
@@ -699,7 +712,7 @@ def build():
         for shape in shapes:
             leaves.extend(leaf_solids(shape))
         if name == "camara_referencia" and CHAMBER_OMIT_LEFT_WALL:
-            leaves = [leaf for leaf in leaves if leaf.BoundBox.XMax > 5.0]
+            leaves = [leaf for leaf in leaves if leaf.BoundBox.XMax > 0.0]
         component.CantidadPiezas = len(leaves)
         total_leaves += len(leaves)
         color = COLORS.get(family, (0.75, 0.75, 0.75))

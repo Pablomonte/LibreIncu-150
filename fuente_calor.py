@@ -30,9 +30,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "fuente_calor")
 
 # Posición en la cámara ------------------------------------------------------
-CHAMBER_WIDTH = 470.0
-CHAMBER_WALL = 3.0  # paredes de la cámara de referencia, dibujadas hacia adentro
-CHAMBER_INNER_X = (CHAMBER_WALL, CHAMBER_WIDTH - CHAMBER_WALL)
+CHAMBER_WIDTH = 470.0  # caras interiores de los laterales en X = 0 y X = CHAMBER_WIDTH
 MODULE_X = CHAMBER_WIDTH / 2
 MODULE_Y = 115.0  # [E] centro de la budinera desde el fondo (plano ALT-INC001-00)
 
@@ -125,7 +123,7 @@ def local_y(chamber_y):
 def make_nursery_supports():
     out = []
     y0, y1 = local_y(NURSERY_Y[0]), local_y(NURSERY_Y[1])
-    for wall, inward in ((local_x(CHAMBER_INNER_X[0]), 1), (local_x(CHAMBER_INNER_X[1]), -1)):
+    for wall, inward in ((local_x(0.0), 1), (local_x(CHAMBER_WIDTH), -1)):
         far, thick = wall + inward * NURSERY_LEG, wall + inward * NURSERY_T
         horiz = box(min(wall, far), max(wall, far), y0, y1, NURSERY_TOP_Z - NURSERY_T, NURSERY_TOP_Z)
         vert = box(min(wall, thick), max(wall, thick), y0, y1, NURSERY_TOP_Z - NURSERY_LEG, NURSERY_TOP_Z)
@@ -135,7 +133,7 @@ def make_nursery_supports():
 
 def make_l_profiles():
     """Ala vertical contra la pared de la budinera bajo el labio; ala horizontal hacia afuera."""
-    x0, x1 = local_x(CHAMBER_INNER_X[0]), local_x(CHAMBER_INNER_X[1])
+    x0, x1 = local_x(0.0), local_x(CHAMBER_WIDTH)
     out = []
     for side in (-1, 1):
         face = side * PAN_TOP_W / 2
