@@ -216,3 +216,10 @@ Conocido, no corregido: las lengüetas del deflector (500 mm) se meten en el lat
 - `LibreIncu_Rediseno_Despiece.py`: el deflector se ubica directo con `DEFLECTOR_LOWEST_Z` y `DEFLECTOR_UPRIGHT_GAP` (ya no existen `DEFLECTOR_REAR_Z`, `DEFLECTOR_BACK_GAP` ni `deflector_datum()`); las descripciones salen de las constantes; sin el respaldo a `*.FCBak` como plantilla (solo `vendor/despiece_base.FCStd`).
 - `fuente_calor.py`: `MODULE_X` y los laterales salen de `CHAMBER_WIDTH`/`CHAMBER_WALL`; el generador principal corta si su ancho de cámara no coincide.
 - Verificado: los generadores de antes y de después producen los mismos 468 objetos, con igual geometría, etiquetas y propiedades.
+
+### 14.3 Git y generador único (2026-11-11)
+
+- La carpeta `Rediseno/` tiene git desde el commit `5686e5c` (estado inicial, con respaldos incluidos). No se versionan `Incubadora-Final.*`, `LibreIncu.stl`, `LibreIncu.FCStd`, `*.FCBak`, `__cadgen__/`.
+- `Deflector_Aire.dxf` lo escribe `export_deflector_dxf()` de `LibreIncu_Rediseno_Despiece.py` (también al correr `build()`).
+- Borrados (recuperables del primer commit): `libreincu_redesign.py` y sus envoltorios, `Deflector_Aire*.step`, los respaldos `*.antes-v3*`, `fuente_calor/antes-v3/` y `_conHumidificador_deflector50-20.FCStd`. Las referencias a esos archivos en §14–§14.1 son históricas.
+- Quedan del generador anterior, sin fuente: `LibreIncu_Rediseno.step` y `LibreIncu_Rediseno_Layout.step` (diseño previo a v3).
