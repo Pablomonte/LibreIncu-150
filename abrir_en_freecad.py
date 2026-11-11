@@ -6,7 +6,8 @@ o en la consola Python de FreeCAD:
     exec(open("/ruta/a/Rediseno/abrir_en_freecad.py").read())
 
 Guarda LibreIncu_Rediseno_Despiece.FCStd (con colores), el STEP y los DXF, y
-exporta la animación del volteo a animacion/rotacion_bandejas.html.
+exporta la animación del volteo a animacion/rotacion_bandejas.html (también sin
+interfaz: los colores de la animación salen de animacion_exportar.PALETTE).
 """
 
 import os

@@ -1,7 +1,7 @@
 """Exporta el despiece a un visor HTML con la animación del volteo de bandejas.
 
-Corre dentro de FreeCAD con interfaz (hace falta para leer los colores), sobre
-el documento que genera LibreIncu_Rediseno_Despiece.py:
+Corre dentro de FreeCAD, con o sin interfaz, sobre el documento que genera
+LibreIncu_Rediseno_Despiece.py. Los colores salen de PALETTE, por material:
 
     import animacion_exportar
     animacion_exportar.exportar(App.getDocument("LibreIncu_Rediseno_Despiece"))
@@ -64,6 +64,80 @@ def display_shape(obj, component):
     return shape
 
 
+# Acabados: (metalicidad, rugosidad) del material de three.js.
+FINISHES = {"metal": (0.35, 0.45), "mate": (0.0, 0.85), "plastico": (0.0, 0.45), "agua": (0.1, 0.15)}
+
+# (color sRGB, opacidad, acabado) por material.
+MATERIALS = {
+    "pared": ("#cfd6dd", 0.14, "mate"),
+    "acero": ("#9aa3ad", 1.0, "metal"),
+    "acero_oscuro": ("#5f6872", 1.0, "metal"),
+    "zamac": ("#bfc5cb", 1.0, "metal"),
+    "aluminio": ("#d3d9df", 1.0, "metal"),
+    "chapa_negra": ("#2f343a", 1.0, "mate"),
+    "bronce": ("#c99a3c", 1.0, "metal"),
+    "acople": ("#c8473d", 1.0, "metal"),
+    "plastico_rojo": ("#d9442c", 1.0, "plastico"),
+    "plastico_negro": ("#2a2e33", 1.0, "plastico"),
+    "bandeja_1": ("#d99a3a", 1.0, "mate"),
+    "bandeja_2": ("#e2ad50", 1.0, "mate"),
+    "bandeja_3": ("#eac067", 1.0, "mate"),
+    "budinera": ("#d6dce2", 0.55, "metal"),
+    "chapa_impacto": ("#bcc6cf", 0.75, "metal"),
+    "agua": ("#3b8fe0", 0.6, "agua"),
+    "resistencia": ("#e2632a", 1.0, "mate"),
+}
+
+# Material por componente; los que tienen piezas de distinto material van en PALETTE_PIECES.
+PALETTE = {
+    "camara_referencia": "pared",
+    "eje_bandeja_": "acero",
+    "bandeja_": None,  # bandeja_1, _2, _3 por nivel
+    "cuna_brazo_bandeja_": "acero_oscuro",
+    "soporte_KL08_": "zamac",
+    "husillo_8mm_400mm": "acero",
+    "soporte_KP08_": "zamac",
+    "acople_8x8_motor": "acople",
+    "carro_plegado_corredera_perno": "chapa_negra",
+    "dos_finales_de_carrera": "plastico_rojo",
+    "varilla_tres_bujes_tres_pernos": "acero_oscuro",
+    "plenum_superior_ventilador": "aluminio",
+    "deflector_inferior_bandejas_0p5mm": "aluminio",
+    "fuente_calor": "acero",
+}
+PALETTE_PIECES = {
+    "carro_plegado_corredera_perno_pieza_002": "bronce",
+    "carro_plegado_corredera_perno_pieza_003": "bronce",
+    "carro_plegado_corredera_perno_pieza_004": "acero",
+    "plenum_superior_ventilador_pieza_002": "plastico_negro",
+    "fc_bandeja_agua": "budinera",
+    "fc_agua_referencia": "agua",
+    "fc_chapa_impacto": "chapa_impacto",
+    "fc_resistencia": "resistencia",
+    "fc_contraplaca": "acero_oscuro",
+    "fc_fusible_termico": "plastico_negro",
+    "fc_remache_fusible_1": "aluminio",
+    "fc_remache_fusible_2": "aluminio",
+}
+
+
+def material_of(obj, component):
+    """Nombre del material de MATERIALS para una pieza."""
+    if obj.Name in PALETTE_PIECES:
+        return PALETTE_PIECES[obj.Name]
+    name = component.Name
+    if name.startswith("bandeja_"):
+        return name
+    for prefix, material in PALETTE.items():
+        if material and name.startswith(prefix):
+            return material
+    raise KeyError("Sin material para %s / %s" % (name, obj.Name))
+
+
+def hex_rgb(value):
+    return [int(value[i:i + 2], 16) / 255.0 for i in (1, 3, 5)]
+
+
 def is_pin(obj):
     """El perno del carro es el único cilindro macizo del conjunto."""
     return len(obj.Shape.Faces) == 3
@@ -98,23 +172,25 @@ def pack(fmt, values):
 
 
 def meshes_for(items):
-    """Une las piezas de un grupo por color y transparencia."""
+    """Une las piezas de un grupo por material."""
     merged = {}
     for obj, component in items:
-        view = obj.ViewObject
-        color = tuple(round(c, 3) for c in view.ShapeColor[:3]) if view else (0.75, 0.75, 0.75)
-        alpha = round(1.0 - (view.Transparency if view else 0) / 100.0, 2)
         points, triangles = display_shape(obj, component).tessellate(TESSELLATION)
-        entry = merged.setdefault((color, alpha), {"positions": [], "indices": []})
+        entry = merged.setdefault(material_of(obj, component), {"positions": [], "indices": []})
         offset = len(entry["positions"]) // 3
         for p in points:
             entry["positions"].extend((p.x, p.y, p.z))
         for a, b, c in triangles:
             entry["indices"].extend((a + offset, b + offset, c + offset))
-    return [{"color": list(color), "opacity": alpha,
-             "positions": pack("f", data["positions"]), "indices": pack("I", data["indices"]),
-             "triangles": len(data["indices"]) // 3}
-            for (color, alpha), data in merged.items()]
+    meshes = []
+    for material, data in merged.items():
+        color, opacity, finish = MATERIALS[material]
+        metalness, roughness = FINISHES[finish]
+        meshes.append({"material": material, "color": hex_rgb(color), "opacity": opacity,
+                       "metalness": metalness, "roughness": roughness,
+                       "positions": pack("f", data["positions"]), "indices": pack("I", data["indices"]),
+                       "triangles": len(data["indices"]) // 3})
+    return meshes
 
 
 def center_yz(obj, component):

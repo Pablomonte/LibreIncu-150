@@ -76,13 +76,18 @@ const DATA = /*__DATA__*/null;
   const host = document.getElementById("view");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.physicallyCorrectLights = false;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
   camera.up.set(0, 0, 1);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x58606c, 0.95));
-  const sun = new THREE.DirectionalLight(0xffffff, 0.55);
+  scene.add(new THREE.HemisphereLight(0xf4f7fb, 0x6b6257, 0.85));
+  const sun = new THREE.DirectionalLight(0xfff4e6, 0.9);  // luz principal, sigue a la cámara
   scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xdfe9ff, 0.35);  // relleno desde arriba y atrás
+  fill.position.set(-0.4, 0.6, 1.0);
+  scene.add(fill);
 
   function decode(b64, Type) {
     const raw = atob(b64), bytes = new Uint8Array(raw.length);
@@ -98,16 +103,17 @@ const DATA = /*__DATA__*/null;
       geometry.setAttribute("position", new THREE.BufferAttribute(decode(m.positions, Float32Array), 3));
       geometry.setIndex(new THREE.BufferAttribute(decode(m.indices, Uint32Array), 1));
       const solid = m.opacity >= 0.99;
-      const material = new THREE.MeshLambertMaterial({
-        color: new THREE.Color(m.color[0], m.color[1], m.color[2]), flatShading: true,
-        side: THREE.DoubleSide, transparent: !solid, opacity: name === "paredes" ? 0.18 : m.opacity,
-        depthWrite: solid,
+      const material = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(m.color[0], m.color[1], m.color[2]).convertSRGBToLinear(),
+        metalness: m.metalness, roughness: m.roughness, flatShading: true,
+        side: THREE.DoubleSide, transparent: !solid, opacity: m.opacity, depthWrite: solid,
       });
-      if (name === "paredes") { material.transparent = true; material.depthWrite = false; }
-      group.add(new THREE.Mesh(geometry, material));
-      if (solid && name !== "paredes") {
+      const mesh = new THREE.Mesh(geometry, material);
+      if (!solid) mesh.renderOrder = name === "paredes" ? 2 : 1;  // transparentes después de los sólidos
+      group.add(mesh);
+      if (solid) {
         group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35),
-          new THREE.LineBasicMaterial({ color: 0x1c232b, transparent: true, opacity: 0.45 })));
+          new THREE.LineBasicMaterial({ color: 0x1c232b, transparent: true, opacity: 0.22 })));
       }
     }
     groups[name] = group;
