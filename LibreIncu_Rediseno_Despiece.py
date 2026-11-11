@@ -5,7 +5,8 @@ finales de carrera) y reconstruye con cotas explícitas el mecanismo de
 rotación, el soporte del ventilador, el deflector y el carro del husillo.
 La fuente de calor la agrega fuente_calor.py.
 
-Salidas: el FCStd editable y un STEP plano del conjunto. Cotas en mm;
+Salidas: el FCStd editable, un STEP plano del conjunto y el desarrollo del
+deflector (Deflector_Aire.dxf). Cotas en mm;
 X = ancho, Y = profundidad desde el fondo, Z = altura desde el piso.
 """
 
@@ -28,6 +29,7 @@ TEMPLATE_FCSTD_PATH = os.path.join(
 )
 FCSTD_PATH = os.path.join(BASE_DIR, "LibreIncu_Rediseno_Despiece.FCStd")
 PRECISO_STEP_PATH = os.path.join(BASE_DIR, "LibreIncu_Rediseno_Layout_Preciso.step")
+DEFLECTOR_DXF_PATH = os.path.join(BASE_DIR, "Deflector_Aire.dxf")
 COUPLING_STEP_PATH = os.path.join(
     BASE_DIR, "vendor", "beam_coupling_bore8_to_8.step"
 )
@@ -498,6 +500,30 @@ def make_deflector():
     return solids
 
 
+def export_deflector_dxf(path=None):
+    """Desarrollo plano nominal 1:1 del deflector, sin compensar el radio de plegado."""
+    total_width = CHAMBER_WIDTH + 2 * DEFLECTOR_TAB
+    total_length = sum(DEFLECTOR_SEGMENTS)
+    dxf = fuente_calor.Dxf()
+    dxf.rect(0, 0, total_width, total_length)
+    for x in (DEFLECTOR_TAB, total_width - DEFLECTOR_TAB):  # lengüetas laterales
+        dxf.line(x, 0, x, total_length, "PLEGADO")
+    y = 0.0
+    for length in DEFLECTOR_SEGMENTS[:-1]:
+        y += length
+        dxf.line(DEFLECTOR_TAB, y, total_width - DEFLECTOR_TAB, y, "PLEGADO")
+    dxf.text(0, -12, "DEFLECTOR ALUMINIO %gmm - ANCHO TOTAL %gmm - ANCHO LIBRE %gmm"
+             % (DEFLECTOR_THICKNESS, total_width, CHAMBER_WIDTH), 5.0)
+    dxf.text(0, -20, "PANOS %s mm - PLIEGUES %g/%g GRADOS MISMO SENTIDO - PANO DE %g INCLINADO %g GRADOS"
+             % ("/".join("%g" % v for v in DEFLECTOR_SEGMENTS), DEFLECTOR_BENDS[0], DEFLECTOR_BENDS[1],
+                DEFLECTOR_SEGMENTS[0], DEFLECTOR_INCLINATION), 4.0)
+    dxf.text(0, -27, "LENGUETAS DE %g mm PLEGADAS HACIA ARRIBA - CORTAR EN V SOBRE LAS LINEAS DE PLIEGUE"
+             % DEFLECTOR_TAB, 4.0)
+    path = path or DEFLECTOR_DXF_PATH
+    dxf.save(path)
+    return path
+
+
 def make_carriage():
     """Carro plegado, tuerca T8 antijuego y perno de la cuna, con la bandeja horizontal.
 
@@ -708,6 +734,7 @@ def build():
     doc.saveAs(FCSTD_PATH)
     print("FCStd generado: %s" % FCSTD_PATH)
     print("STEP preciso generado: %s" % PRECISO_STEP_PATH)
+    print("DXF del deflector generado: %s" % export_deflector_dxf())
     print("Subconjuntos: %d; piezas fragmentadas: %d" % (len(COMPONENTS), total_leaves))
     return doc
 
