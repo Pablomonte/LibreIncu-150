@@ -127,7 +127,8 @@ CARRIAGE_EAR_V = 35.0  # eje de cada oreja desde el eje de la ranura
 CARRIAGE_EAR_WIDTH = 22.0
 CARRIAGE_TWIST_END = 52.0  # la torsión va de CARRIAGE_WEB[0] a este u
 CARRIAGE_TWIST_STEPS = 18
-CARRIAGE_FINGER = (15.0, 7.0)  # dedo: u de la punta, ancho
+CARRIAGE_FINGER = (4.0, 7.0)  # dedo: u de la punta, ancho
+CARRIAGE_FINGER_SHIFT = 7.5  # dedo corrido hacia el lateral, sobre el rodillo del final de carrera
 CARRIAGE_PIN_RADIUS = 180.0  # [S] distancia del perno al eje de la bandeja; medir
 CARRIAGE_PIN_DIAMETER = 7.8  # la ranura mide 8 mm
 CARRIAGE_DXF_PATH = os.path.join(BASE_DIR, "carro_desarrollo.dxf")
@@ -139,11 +140,20 @@ T8_HOLE = 10.5  # agujero de la oreja para el cuerpo de la tuerca
 T8_SCREW_SQUARE = 12.8  # 4 agujeros Ø2 de los tornillos de la brida
 T8_SCREW_HOLE = 2.0
 
+# Finales de carrera V-156-1C25 de plano contra el lateral, detrás del husillo:
+# el dedo de la oreja de abajo pisa el rodillo del final de abajo al bajar, y el
+# de arriba el del final de arriba al subir. Cuerpo de la serie V-15; palanca [S].
+LIMIT_BODY = (10.3, 15.9, 27.8)  # X (espesor), Y, Z
+LIMIT_BACK_GAP = 0.5  # del cuerpo al fondo
+LIMIT_KP08_GAP = 1.0  # del final de abajo a la base del KP08 inferior
+LIMIT_ROLLER = 4.8  # diámetro y ancho del rodillo
+LIMIT_ROLLER_RISE = 7.0  # [S] del cuerpo a la cara de contacto del rodillo, libre
+LIMIT_PRETRAVEL = 2.0  # [S] carrera del rodillo hasta que conmuta
+LIMIT_UPPER_ANGLE = 30.0  # el de arriba conmuta en el tope de 30° del plano del INTI
+
 # Ajustes hechos a mano por Pablo en el dibujo.
 CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
 HAND_PLACEMENTS = {  # nombre de la pieza: (base, cuaternión)
-    "dos_finales_de_carrera_pieza_001": ((450.779, 10.55, 640.042), (0.0, 0.0, 0.0, 1.0)),
-    "dos_finales_de_carrera_pieza_002": ((448.841, 9.126, 886.624), (0.0, 0.0, 0.0, 1.0)),
     "plenum_superior_ventilador_pieza_002": ((235.0, 224.8584, 848.4938), (0.353668, 0.0, 0.0, 0.935371)),
 }
 
@@ -174,7 +184,7 @@ COMPONENTS = [
     ("soporte_KP08_inferior", "Soporte KP08 inferior", "KP08", KP08_DESCRIPTION % (KP08_LOWER_FROM_ROOF, KP08_LOWER_Z)),
     ("acople_8x8_motor", "Acople 8:8 con motor", "Acople", "Modelo importado; eje del husillo y eje del motor Ø8 mm"),
     ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm con el alma en el plano del husillo, orejas torcidas 90° hacia el fondo y dedos para los finales de carrera; tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la ranura"),
-    ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "Final de carrera superior e inferior"),
+    ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; los pisan los dedos de las orejas del carro"),
     ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros y pernos nominales Ø8; datum lateral pendiente" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
     ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; %g mm total / %g mm libres + lengüetas de %g mm plegadas hacia arriba; paño de %g mm a %g° hacia abajo, pliegues de %g° y %g°; paño superior vertical a %g mm del fondo; punto más bajo a %g mm del piso" % (
@@ -566,7 +576,8 @@ def carriage_flat_face():
     for side in (1, -1):
         v = side * CARRIAGE_EAR_V
         shape = shape.fuse(rect(ring_u, u0, v - ring_r, v + ring_r)).fuse(disk(ring_u, v, ring_r))
-        shape = shape.fuse(rect(tip_u, ring_u - ring_r + 2.0, v - finger_w / 2, v + finger_w / 2))
+        vf = v + CARRIAGE_FINGER_SHIFT  # +v es +X en las dos orejas
+        shape = shape.fuse(rect(tip_u, ring_u, vf - finger_w / 2, vf + finger_w / 2))
     w = CARRIAGE_SLOT_WIDTH / 2
     slot = rect(CARRIAGE_SLOT[0], CARRIAGE_SLOT[1], -w, w)
     for u in CARRIAGE_SLOT:
@@ -643,6 +654,55 @@ def make_carriage():
     return [carriage] + nuts + [pin]
 
 
+def carriage_ear_faces():
+    """Cara de abajo de la oreja inferior y de arriba de la superior, con la bandeja horizontal."""
+    axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
+    reach = CARRIAGE_EAR_V + CARRIAGE_T / 2
+    return axis_z - reach, axis_z + reach
+
+
+def carriage_lift(angle):
+    """Desplazamiento vertical del carro con la bandeja girada (positivo hacia arriba)."""
+    return -CARRIAGE_PIN_RADIUS * math.sin(math.radians(angle))
+
+
+def limit_switch_layout():
+    """Cara de contacto de cada rodillo libre y desplazamiento del carro al conmutar (con signo).
+
+    Al conmutar, el dedo ya empujó el rodillo LIMIT_PRETRAVEL.
+    """
+    low_face, high_face = carriage_ear_faces()
+    kp08_top = KP08_LOWER_Z + 6.5
+    lower_contact = kp08_top + LIMIT_KP08_GAP + LIMIT_BODY[2] + LIMIT_ROLLER_RISE
+    lower_trip = lower_contact - LIMIT_PRETRAVEL - low_face
+    upper_trip = carriage_lift(-LIMIT_UPPER_ANGLE)
+    upper_contact = high_face + upper_trip - LIMIT_PRETRAVEL
+    return lower_contact, lower_trip, upper_contact, upper_trip
+
+
+def make_limit_switches():
+    """Dos finales de carrera con palanca y rodillo; uno por pieza."""
+    lower_contact, _, upper_contact, _ = limit_switch_layout()
+    tx, ty, tz = LIMIT_BODY
+    x0 = CHAMBER_WIDTH - tx
+    roller_y = LIMIT_BACK_GAP + ty / 2
+    hinge_y = LIMIT_BACK_GAP + ty - 2.0
+    switches = []
+    for contact, sign in ((lower_contact, 1), (upper_contact, -1)):
+        roller_z = contact - sign * LIMIT_ROLLER / 2
+        body_face = contact - sign * LIMIT_ROLLER_RISE  # cara del cuerpo hacia el carro
+        z0 = body_face - tz if sign > 0 else body_face
+        body = Part.makeBox(tx, ty, tz, App.Vector(x0, LIMIT_BACK_GAP, z0))
+        xr = x0 + tx / 2 - LIMIT_ROLLER / 2
+        roller = Part.makeCylinder(LIMIT_ROLLER / 2, LIMIT_ROLLER, App.Vector(xr, roller_y, roller_z), App.Vector(1, 0, 0))
+        lever = Part.makeBox(LIMIT_ROLLER, hinge_y - roller_y, 0.8,
+                             App.Vector(xr, roller_y, (roller_z + body_face) / 2 - 0.4))
+        post = Part.makeBox(LIMIT_ROLLER, 1.5, abs(roller_z - body_face),
+                            App.Vector(xr, hinge_y - 1.5, min(roller_z, body_face)))
+        switches.append(body.fuse([roller, lever, post]).removeSplitter())
+    return switches
+
+
 def export_carriage_dxf(path=None):
     """Desarrollo 1:1 del carro, con las zonas de torsión marcadas."""
     face = carriage_flat_face()
@@ -685,6 +745,7 @@ def precise_overrides():
     overrides["plenum_superior_ventilador"] = [make_fan_support()]
     overrides["deflector_inferior_bandejas_0p5mm"] = make_deflector()
     overrides["carro_plegado_corredera_perno"] = make_carriage()
+    overrides["dos_finales_de_carrera"] = make_limit_switches()
     return overrides
 
 
