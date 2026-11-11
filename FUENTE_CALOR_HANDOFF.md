@@ -230,3 +230,12 @@ Conocido, no corregido: las lengüetas del deflector (500 mm) se meten en el lat
 - Desaparece el solape de las lengüetas del deflector. La contraplaca queda a 8,5 mm del piso.
 - Único choque restante: las orejas del carro entran 1,7 mm en el lateral derecho (husillo a 15 mm del lateral, punta de la oreja a 16,7 mm del eje). Falta medir la unidad real.
 - Pin del TRIAC: GPIO14 según `Proyecto-Incubadora/src/embedded/libs/credentials.lua` (resuelve la discrepancia del §1).
+
+### 14.5 Carro nuevo (2026-11-11)
+
+- **[U]** Alma en el plano del husillo (ranura alineada) y orejas hacia el fondo para que los dedos pisen los finales de carrera.
+- `make_carriage()` ya no usa `carro_portatuercas_corredera.FCStd`. Desarrollo en `carro_desarrollo.dxf` (`export_carriage_dxf()`): alma u 90–118 × ±46, brazo de la ranura u 70–90 × ±12, ranura de 8 con el perno entre u 78 y 110, orejas de 22 mm con eje en v = ±35, torsión de 90° entre u 90 y 52 (38 mm), anillo de la T8 en u = 40 (agujero Ø10,5 + 4 × Ø2 en cuadro de 12,8), dedos de 7 mm hasta u = 15. Cotas de la chapa **[S]** salvo las del anillo, que vienen de la chapa anterior.
+- Verificado: carro en un solo sólido, volumen igual al del desarrollo; 3,9 mm de luz al lateral; sin choques salvo el perno anclado en la cuna de la bandeja 3 (como antes).
+- Recorrido: −30° (tope del plano) a +18° (tuerca inferior contra el KP08 de abajo; antes +20,9°). El carro sube 90 mm y baja 56 mm.
+- **Finales de carrera sin reubicar** (posiciones a mano de Pablo, `HAND_PLACEMENTS`): el de abajo (z 626–654) lo pisa el dedo inferior al bajar 24 mm (≈ +8°); el de arriba (z 873–901) no lo alcanza el dedo superior (llega a z ≈ 841). Los dedos solapan solo 2,6 mm en Y con los cuerpos de los finales.
+- La animación (`animacion_exportar.py`) toma la ranura de `CARRIAGE_SLOT`; no se volvió a exportar.
