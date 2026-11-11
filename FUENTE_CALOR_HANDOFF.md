@@ -237,5 +237,9 @@ Conocido, no corregido: las lengüetas del deflector (500 mm) se meten en el lat
 - `make_carriage()` ya no usa `carro_portatuercas_corredera.FCStd`. Desarrollo en `carro_desarrollo.dxf` (`export_carriage_dxf()`): alma u 90–118 × ±46, brazo de la ranura u 70–90 × ±12, ranura de 8 con el perno entre u 78 y 110, orejas de 22 mm con eje en v = ±35, torsión de 90° entre u 90 y 52 (38 mm), anillo de la T8 en u = 40 (agujero Ø10,5 + 4 × Ø2 en cuadro de 12,8), dedos de 7 mm hasta u = 15. Cotas de la chapa **[S]** salvo las del anillo, que vienen de la chapa anterior.
 - Verificado: carro en un solo sólido, volumen igual al del desarrollo; 3,9 mm de luz al lateral; sin choques salvo el perno anclado en la cuna de la bandeja 3 (como antes).
 - Recorrido: −30° (tope del plano) a +18° (tuerca inferior contra el KP08 de abajo; antes +20,9°). El carro sube 90 mm y baja 56 mm.
-- **Finales de carrera sin reubicar** (posiciones a mano de Pablo, `HAND_PLACEMENTS`): el de abajo (z 626–654) lo pisa el dedo inferior al bajar 24 mm (≈ +8°); el de arriba (z 873–901) no lo alcanza el dedo superior (llega a z ≈ 841). Los dedos solapan solo 2,6 mm en Y con los cuerpos de los finales.
+- Finales de carrera (foto de Pablo): V-156-1C25 de plano contra el lateral derecho, detrás del husillo (y 0,5–16,4). Cuerpo de la serie V-15 (10,3 × 15,9 × 27,8); palanca, rodillo Ø4,8, 7 mm de rodillo libre y 2 mm de carrera hasta conmutar son **[S]**. `make_limit_switches()` reemplaza las posiciones a mano.
+  - Dedos de 7 mm corridos 7,5 mm hacia el lateral (sobre el rodillo) y alargados hasta y = 4.
+  - Abajo: cuerpo 1 mm sobre la base del KP08 inferior; conmuta con el carro 33 mm abajo (bandeja a +10,6°, el tope mecánico es +18°).
+  - Arriba: conmuta en el tope de −30° del plano del INTI (carro 90 mm arriba).
+  - Verificado: en cada punto de conmutación el dedo pisa el rodillo 2 mm.
 - La animación (`animacion_exportar.py`) toma la ranura de `CARRIAGE_SLOT`; no se volvió a exportar.
