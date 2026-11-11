@@ -6,7 +6,7 @@ rotación, el soporte del ventilador, el deflector y el carro del husillo.
 La fuente de calor la agrega fuente_calor.py.
 
 Salidas: el FCStd editable, un STEP plano del conjunto y el desarrollo del
-deflector y del carro (Deflector_Aire.dxf, carro_desarrollo.dxf). Cotas en mm;
+deflector (Deflector_Aire.dxf). Cotas en mm;
 X = ancho, Y = profundidad desde el fondo, Z = altura desde el piso.
 """
 
@@ -113,43 +113,40 @@ DEFLECTOR_BENDS = (50.0, 20.0)
 DEFLECTOR_THICKNESS = 0.5
 DEFLECTOR_TAB = 15.0
 
-# Carro del husillo: chapa de 3,2 mm con el alma en el plano del husillo. Dos
-# orejas salen del alma hacia el fondo, se tuercen 90° y quedan horizontales,
-# centradas en el husillo; los dedos siguen hacia el fondo, a los finales de
-# carrera. Cotas del desarrollo en (u, v): u = Y de la cámara, v = Z - eje.
+# Carro del husillo: chapa plana de carro_portatuercas_corredera.FCStd, sin
+# cambiar sus medidas. Desarrollo (fx, fy): ranura a lo largo de fx, orejas en
+# fy = ±45. El cuello de cada oreja (|fy| entre CARRIAGE_TWIST) se tuerce 90°
+# sobre el eje de la oreja y la oreja se pliega 90° hacia el fondo: en planta,
+# el eje de la oreja queda en el plano de la ranura, que pasa por el husillo.
+CARRIAGE_FLAT_PATH = os.path.join(BASE_DIR, "carro_portatuercas_corredera.FCStd")
 CARRIAGE_TRAY = 3  # la bandeja superior es la única dentro del recorrido del husillo
-CARRIAGE_T = 3.2
-CARRIAGE_WEB = (90.0, 118.0, 46.0)  # alma: u desde, u hasta, media altura
-CARRIAGE_ARM = (70.0, 12.0)  # brazo de la ranura: u desde, media altura
-CARRIAGE_SLOT = (78.0, 110.0)  # recorrido del centro del perno en la ranura
-CARRIAGE_SLOT_WIDTH = 8.0
-CARRIAGE_EAR_V = 35.0  # eje de cada oreja desde el eje de la ranura
-CARRIAGE_EAR_WIDTH = 22.0
-CARRIAGE_TWIST_END = 52.0  # la torsión va de CARRIAGE_WEB[0] a este u
-CARRIAGE_TWIST_STEPS = 18
-CARRIAGE_FINGER = (4.0, 7.0)  # dedo: u de la punta, ancho
-CARRIAGE_FINGER_SHIFT = 7.5  # dedo corrido hacia el lateral, sobre el rodillo del final de carrera
+CARRIAGE_TWIST = (17.0, 31.0)  # [S] el cuello se tuerce entre estas |fy|; en la segunda se pliega
+CARRIAGE_TWIST_STEPS = 14
+CARRIAGE_EAR_AXIS_FX = 68.0  # eje de las orejas (centro de los agujeros Ø10,5)
+CARRIAGE_RING_FY = 45.0
+CARRIAGE_NECK_FX = (57.1, 68.0)  # ancho del cuello en el desarrollo
+CARRIAGE_SLOT_FX = (0.0, 53.0)  # recorrido del centro del perno en el desarrollo
+CARRIAGE_T = 3.2  # espesor de la chapa; se verifica contra el FCStd
 CARRIAGE_PIN_RADIUS = 180.0  # [S] distancia del perno al eje de la bandeja; medir
 CARRIAGE_PIN_DIAMETER = 7.8  # la ranura mide 8 mm
-CARRIAGE_DXF_PATH = os.path.join(BASE_DIR, "carro_desarrollo.dxf")
+CARRIAGE_WEB_X = SCREW_X + CARRIAGE_T / 2  # cara del alma del lado de la pared: plano medio en el husillo
+CARRIAGE_Y0 = SCREW_Y + CARRIAGE_RING_FY - CARRIAGE_TWIST[1] - CARRIAGE_T  # eje de torsión: anillos en el husillo
+CARRIAGE_SLOT = tuple(sorted(CARRIAGE_Y0 + CARRIAGE_EAR_AXIS_FX - fx for fx in CARRIAGE_SLOT_FX))  # Y del perno
 T8_FLANGE_DIAMETER = 22.0
 T8_FLANGE_THICKNESS = 3.5
 T8_BODY_DIAMETER = 10.2
 T8_LENGTH = 15.0
-T8_HOLE = 10.5  # agujero de la oreja para el cuerpo de la tuerca
-T8_SCREW_SQUARE = 12.8  # 4 agujeros Ø2 de los tornillos de la brida
-T8_SCREW_HOLE = 2.0
 
-# Finales de carrera V-156-1C25 de plano contra el lateral, detrás del husillo:
-# el dedo de la oreja de abajo pisa el rodillo del final de abajo al bajar, y el
-# de arriba el del final de arriba al subir. Cuerpo de la serie V-15; palanca [S].
+# Finales de carrera V-156-1C25 de plano contra el lateral, detrás del husillo,
+# ubicados por el centro del rodillo (medidas de Pablo). Cuerpo de la serie
+# V-15; palanca [S].
+LIMIT_LOWER_ROLLER = (40.0, CHAMBER_HEIGHT - 350.0)  # Y desde el fondo, Z
+LIMIT_UPPER_ROLLER = (40.0, CHAMBER_HEIGHT - 110.0)  # [S] Y igual que el de abajo
 LIMIT_BODY = (10.3, 15.9, 27.8)  # X (espesor), Y, Z
 LIMIT_BACK_GAP = 0.5  # del cuerpo al fondo
 LIMIT_KP08_GAP = 1.0  # del final de abajo a la base del KP08 inferior
 LIMIT_ROLLER = 4.8  # diámetro y ancho del rodillo
-LIMIT_ROLLER_RISE = 7.0  # [S] del cuerpo a la cara de contacto del rodillo, libre
 LIMIT_PRETRAVEL = 2.0  # [S] carrera del rodillo hasta que conmuta
-LIMIT_UPPER_ANGLE = 30.0  # el de arriba conmuta en el tope de 30° del plano del INTI
 
 # Ajustes hechos a mano por Pablo en el dibujo.
 CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
@@ -183,8 +180,8 @@ COMPONENTS = [
     ("soporte_KP08_superior", "Soporte KP08 superior", "KP08", KP08_DESCRIPTION % (KP08_UPPER_FROM_ROOF, KP08_UPPER_Z)),
     ("soporte_KP08_inferior", "Soporte KP08 inferior", "KP08", KP08_DESCRIPTION % (KP08_LOWER_FROM_ROOF, KP08_LOWER_Z)),
     ("acople_8x8_motor", "Acople 8:8 con motor", "Acople", "Modelo importado; eje del husillo y eje del motor Ø8 mm"),
-    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm con el alma en el plano del husillo, orejas torcidas 90° hacia el fondo y dedos para los finales de carrera; tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la ranura"),
-    ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; los pisan los dedos de las orejas del carro"),
+    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd con el alma en el plano del husillo; cuellos torcidos 90° y orejas plegadas hacia el fondo; tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la ranura"),
+    ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; las orejas del carro pisan los rodillos"),
     ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros y pernos nominales Ø8; datum lateral pendiente" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
     ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; %g mm total / %g mm libres + lengüetas de %g mm plegadas hacia arriba; paño de %g mm a %g° hacia abajo, pliegues de %g° y %g°; paño superior vertical a %g mm del fondo; punto más bajo a %g mm del piso" % (
@@ -560,78 +557,58 @@ def export_deflector_dxf(path=None):
     return path
 
 
-def carriage_flat_face():
-    """Desarrollo del carro en el plano (u, v); la torsión no cambia el desarrollo."""
-    u0, u1, half = CARRIAGE_WEB
-    ring_u, ring_r = SCREW_Y, CARRIAGE_EAR_WIDTH / 2
-    tip_u, finger_w = CARRIAGE_FINGER
-
-    def rect(ua, ub, va, vb):
-        return Part.makeBox(ub - ua, vb - va, 1.0, App.Vector(ua, va, 0))
-
-    def disk(u, v, r):
-        return Part.makeCylinder(r, 1.0, App.Vector(u, v, 0))
-
-    shape = rect(u0, u1, -half, half).fuse(rect(CARRIAGE_ARM[0], u0, -CARRIAGE_ARM[1], CARRIAGE_ARM[1]))
-    for side in (1, -1):
-        v = side * CARRIAGE_EAR_V
-        shape = shape.fuse(rect(ring_u, u0, v - ring_r, v + ring_r)).fuse(disk(ring_u, v, ring_r))
-        vf = v + CARRIAGE_FINGER_SHIFT  # +v es +X en las dos orejas
-        shape = shape.fuse(rect(tip_u, ring_u, vf - finger_w / 2, vf + finger_w / 2))
-    w = CARRIAGE_SLOT_WIDTH / 2
-    slot = rect(CARRIAGE_SLOT[0], CARRIAGE_SLOT[1], -w, w)
-    for u in CARRIAGE_SLOT:
-        slot = slot.fuse(disk(u, 0, w))
-    shape = shape.cut(slot)
-    for side in (1, -1):
-        v = side * CARRIAGE_EAR_V
-        shape = shape.cut(disk(ring_u, v, T8_HOLE / 2))
-        for du in (-1, 1):
-            for dv in (-1, 1):
-                shape = shape.cut(disk(ring_u + du * T8_SCREW_SQUARE / 2, v + dv * T8_SCREW_SQUARE / 2,
-                                       T8_SCREW_HOLE / 2))
-    shape = shape.removeSplitter()
-    return next(f for f in shape.Faces if f.Surface.Axis.z > 0.5 and f.BoundBox.ZMin > 0.5)
-
-
 def make_carriage():
     """Carro, tuerca T8 antijuego y perno de la cuna, con la bandeja horizontal.
 
-    El alma queda vertical en el plano del husillo, con la ranura horizontal
-    hacia el eje de la bandeja. Cada oreja sale del alma hacia el fondo, se
-    tuerce 90° sobre su eje entre CARRIAGE_WEB[0] y CARRIAGE_TWIST_END y queda
-    horizontal, centrada en el husillo, con el dedo hacia el fondo.
+    El alma queda vertical, con su plano medio en el husillo y la ranura
+    horizontal hacia el eje de la bandeja. Cada cuello se tuerce 90° sobre el
+    eje de su oreja y la oreja se pliega 90° hacia el fondo, horizontal y
+    centrada en el husillo.
     """
-
+    source = App.openDocument(CARRIAGE_FLAT_PATH, True)
+    try:
+        flat = source.getObject("Body").Shape.copy()
+    finally:
+        App.closeDocument(source.Name)
+    t = flat.BoundBox.ZLength
+    if abs(t - CARRIAGE_T) > 0.01:
+        raise RuntimeError("La chapa del carro mide %.2f mm, se esperaba %.2f" % (t, CARRIAGE_T))
     axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
-    t, x = CARRIAGE_T, SCREW_X
-    flat = carriage_flat_face()
-    u0 = CARRIAGE_WEB[0]
+    f0, f1 = CARRIAGE_TWIST
+    ax = CARRIAGE_EAR_AXIS_FX
+    y0 = CARRIAGE_Y0
+    big = 400.0
 
-    big = 1000.0
-    gap = CARRIAGE_EAR_V - CARRIAGE_EAR_WIDTH / 2  # entre el brazo de la ranura y cada oreja
-    web_zone = Part.Face(Part.makePlane(big, big, App.Vector(u0, -big / 2, 1))).fuse(
-        Part.Face(Part.makePlane(u0 - CARRIAGE_ARM[0], 2 * gap, App.Vector(CARRIAGE_ARM[0], -gap, 1))))
-    web = flat.common(web_zone).extrude(App.Vector(0, 0, t))
-    # (u, v, 1 + espesor) -> plano del alma: X = husillo + espesor, Y = u, Z = eje + v
-    parts = [web.transformed(App.Matrix(0, 0, 1, x - t / 2 - 1, 1, 0, 0, 0, 0, 1, 0, axis_z, 0, 0, 0, 1))]
+    def band(fy_a, fy_b):
+        return flat.common(Part.makeBox(big, fy_b - fy_a, big, App.Vector(-big / 2, fy_a, -big / 2)))
+
+    def mat(rows):
+        return App.Matrix(*(rows[0] + rows[1] + rows[2] + (0, 0, 0, 1)))
+
+    # Alma: X = cara - fz, Y = y0 + eje - fx, Z = eje de la bandeja + fy
+    web = band(-f0, f0).transformed(mat(((0, 0, -1, CARRIAGE_WEB_X), (-1, 0, 0, y0 + ax), (0, 1, 0, axis_z))))
+    parts = [web]
     for side in (1, -1):
-        v = side * CARRIAGE_EAR_V
-        ear = flat.common(Part.Face(Part.makePlane(CARRIAGE_TWIST_END - CARRIAGE_FINGER[0] + 1, big,
-                                                   App.Vector(CARRIAGE_FINGER[0] - 1, 0 if side > 0 else -big, 1))))
-        ear = ear.extrude(App.Vector(0, 0, t))
-        # (u, v, 1 + espesor) -> horizontal: X = husillo + (v - v_oreja), Y = u, Z = eje + v_oreja + espesor
-        parts.append(ear.transformed(App.Matrix(0, 1, 0, x - v, 1, 0, 0, 0, 0, 0, 1, axis_z + v - 1 - t / 2,
-                                                0, 0, 0, 1)))
+        # Oreja plegada hacia el fondo, horizontal, centrada en el husillo:
+        # X = husillo + (eje - fx), Y = y0 + t - (|fy| - f1), Z = eje ± f1 hacia afuera
+        ear = band(f1, big) if side > 0 else band(-big, -f1)
+        parts.append(ear.transformed(mat((
+            (-1, 0, 0, SCREW_X + ax),
+            (0, -side, 0, y0 + t + f1),
+            (0, 0, side, axis_z + side * f1)))))
+        # Cuello torcido: secciones del cuello girando de 0 a 90° sobre el eje de la
+        # oreja; termina en la mitad del espesor de la oreja, como en el pliegue.
         sections = []
         for k in range(CARRIAGE_TWIST_STEPS + 1):
             f = k / CARRIAGE_TWIST_STEPS
-            u = u0 + (CARRIAGE_TWIST_END - u0) * f
-            phi = math.radians(90.0 * f)
-            width = App.Vector(math.sin(phi), 0, math.cos(phi)) * (CARRIAGE_EAR_WIDTH / 2)
-            thick = App.Vector(math.cos(phi), 0, -math.sin(phi)) * (t / 2)
-            c = App.Vector(x, u, axis_z + v)
-            pts = [c - width - thick, c + width - thick, c + width + thick, c - width + thick]
+            theta = -math.radians(90.0 * f)
+            z = axis_z + side * (f0 + (f1 + t / 2 - f0) * f)
+            pts = []
+            for fx, fz in ((CARRIAGE_NECK_FX[0], 0.0), (CARRIAGE_NECK_FX[1], 0.0),
+                           (CARRIAGE_NECK_FX[1], t), (CARRIAGE_NECK_FX[0], t)):
+                b, a = t / 2 - fz, ax - fx  # desde el eje de torsión: X, Y
+                pts.append(App.Vector(SCREW_X + b * math.cos(theta) - a * math.sin(theta),
+                                      y0 + b * math.sin(theta) + a * math.cos(theta), z))
             sections.append(Part.makePolygon(pts + [pts[0]]))
         parts.append(Part.makeLoft(sections, True, True))
     carriage = parts[0].fuse(parts[1:]).removeSplitter()
@@ -640,7 +617,7 @@ def make_carriage():
     # de abajo, cuerpo hacia adentro por el agujero de la oreja.
     nuts = []
     for side in (1, -1):
-        seat = App.Vector(x, SCREW_Y, axis_z + side * (CARRIAGE_EAR_V + t / 2))
+        seat = App.Vector(SCREW_X, SCREW_Y, axis_z + side * (f1 + CARRIAGE_T))
         outward = App.Vector(0, 0, side)
         nut = Part.makeCylinder(T8_FLANGE_DIAMETER / 2, T8_FLANGE_THICKNESS, seat, outward)
         nut = nut.fuse(Part.makeCylinder(T8_BODY_DIAMETER / 2, T8_LENGTH - T8_FLANGE_THICKNESS,
@@ -649,7 +626,7 @@ def make_carriage():
         nuts.append(nut.removeSplitter())
 
     pin_x0 = CUNA_X_MAX - 6.0
-    pin = Part.makeCylinder(CARRIAGE_PIN_DIAMETER / 2, x + t / 2 + 3.0 - pin_x0,
+    pin = Part.makeCylinder(CARRIAGE_PIN_DIAMETER / 2, CARRIAGE_WEB_X + 3.0 - pin_x0,
                             App.Vector(pin_x0, PIVOT_Y - CARRIAGE_PIN_RADIUS, axis_z), App.Vector(1, 0, 0))
     return [carriage] + nuts + [pin]
 
@@ -657,7 +634,7 @@ def make_carriage():
 def carriage_ear_faces():
     """Cara de abajo de la oreja inferior y de arriba de la superior, con la bandeja horizontal."""
     axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
-    reach = CARRIAGE_EAR_V + CARRIAGE_T / 2
+    reach = CARRIAGE_TWIST[1] + CARRIAGE_T
     return axis_z - reach, axis_z + reach
 
 
@@ -666,62 +643,31 @@ def carriage_lift(angle):
     return -CARRIAGE_PIN_RADIUS * math.sin(math.radians(angle))
 
 
-def limit_switch_layout():
-    """Cara de contacto de cada rodillo libre y desplazamiento del carro al conmutar (con signo).
-
-    Al conmutar, el dedo ya empujó el rodillo LIMIT_PRETRAVEL.
-    """
+def limit_switch_trips():
+    """Desplazamiento del carro (con signo) cuando cada rodillo conmuta."""
     low_face, high_face = carriage_ear_faces()
-    kp08_top = KP08_LOWER_Z + 6.5
-    lower_contact = kp08_top + LIMIT_KP08_GAP + LIMIT_BODY[2] + LIMIT_ROLLER_RISE
-    lower_trip = lower_contact - LIMIT_PRETRAVEL - low_face
-    upper_trip = carriage_lift(-LIMIT_UPPER_ANGLE)
-    upper_contact = high_face + upper_trip - LIMIT_PRETRAVEL
-    return lower_contact, lower_trip, upper_contact, upper_trip
+    half = LIMIT_ROLLER / 2
+    lower = LIMIT_LOWER_ROLLER[1] + half - LIMIT_PRETRAVEL - low_face
+    upper = LIMIT_UPPER_ROLLER[1] - half + LIMIT_PRETRAVEL - high_face
+    return lower, upper
 
 
 def make_limit_switches():
-    """Dos finales de carrera con palanca y rodillo; uno por pieza."""
-    lower_contact, _, upper_contact, _ = limit_switch_layout()
+    """Dos finales de carrera: cuerpo contra el lateral detrás del husillo, palanca hasta el rodillo."""
     tx, ty, tz = LIMIT_BODY
     x0 = CHAMBER_WIDTH - tx
-    roller_y = LIMIT_BACK_GAP + ty / 2
-    hinge_y = LIMIT_BACK_GAP + ty - 2.0
+    xr = x0 + tx / 2 - LIMIT_ROLLER / 2
+    y1 = LIMIT_BACK_GAP + ty
+    kp08_top = KP08_LOWER_Z + 6.5
     switches = []
-    for contact, sign in ((lower_contact, 1), (upper_contact, -1)):
-        roller_z = contact - sign * LIMIT_ROLLER / 2
-        body_face = contact - sign * LIMIT_ROLLER_RISE  # cara del cuerpo hacia el carro
-        z0 = body_face - tz if sign > 0 else body_face
+    for (roller_y, roller_z), lower in ((LIMIT_LOWER_ROLLER, True), (LIMIT_UPPER_ROLLER, False)):
+        z0 = max(roller_z - tz / 2, kp08_top + LIMIT_KP08_GAP) if lower else roller_z - tz / 2
         body = Part.makeBox(tx, ty, tz, App.Vector(x0, LIMIT_BACK_GAP, z0))
-        xr = x0 + tx / 2 - LIMIT_ROLLER / 2
-        roller = Part.makeCylinder(LIMIT_ROLLER / 2, LIMIT_ROLLER, App.Vector(xr, roller_y, roller_z), App.Vector(1, 0, 0))
-        lever = Part.makeBox(LIMIT_ROLLER, hinge_y - roller_y, 0.8,
-                             App.Vector(xr, roller_y, (roller_z + body_face) / 2 - 0.4))
-        post = Part.makeBox(LIMIT_ROLLER, 1.5, abs(roller_z - body_face),
-                            App.Vector(xr, hinge_y - 1.5, min(roller_z, body_face)))
-        switches.append(body.fuse([roller, lever, post]).removeSplitter())
+        roller = Part.makeCylinder(LIMIT_ROLLER / 2, LIMIT_ROLLER, App.Vector(xr, roller_y, roller_z),
+                                   App.Vector(1, 0, 0))
+        lever = Part.makeBox(LIMIT_ROLLER, roller_y - y1, 0.8, App.Vector(xr, y1, roller_z - 0.4))
+        switches.append(body.fuse([roller, lever]).removeSplitter())
     return switches
-
-
-def export_carriage_dxf(path=None):
-    """Desarrollo 1:1 del carro, con las zonas de torsión marcadas."""
-    face = carriage_flat_face()
-    dxf = fuente_calor.Dxf()
-    dxf.edges(face.Edges)
-    half_w = CARRIAGE_EAR_WIDTH / 2
-    for side in (1, -1):
-        v = side * CARRIAGE_EAR_V
-        for u in (CARRIAGE_WEB[0], CARRIAGE_TWIST_END):
-            dxf.line(u, v - half_w, u, v + half_w, "TORSION")
-    top = CARRIAGE_WEB[2] + 8
-    dxf.text(CARRIAGE_FINGER[0], top + 14, "CARRO acero %g mm - desarrollo" % CARRIAGE_T, 4.0)
-    dxf.text(CARRIAGE_FINGER[0], top + 8, "OREJAS: torsion de 90 grados entre las lineas TORSION (%g mm)"
-             % (CARRIAGE_WEB[0] - CARRIAGE_TWIST_END), 3.0)
-    dxf.text(CARRIAGE_FINGER[0], top + 2, "agujero %g para la tuerca T8, 4 x %g en cuadro de %g"
-             % (T8_HOLE, T8_SCREW_HOLE, T8_SCREW_SQUARE), 3.0)
-    path = path or CARRIAGE_DXF_PATH
-    dxf.save(path)
-    return path
 
 
 def precise_overrides():
@@ -875,7 +821,6 @@ def build():
     print("FCStd generado: %s" % FCSTD_PATH)
     print("STEP preciso generado: %s" % PRECISO_STEP_PATH)
     print("DXF del deflector generado: %s" % export_deflector_dxf())
-    print("DXF del carro generado: %s" % export_carriage_dxf())
     print("Subconjuntos: %d; piezas fragmentadas: %d" % (len(COMPONENTS), total_leaves))
     return doc
 
