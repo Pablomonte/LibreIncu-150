@@ -1,0 +1,729 @@
+"""Build the editable FreeCAD despiece for the LibreIncu redesign.
+
+The original despiece is used as a clean geometry template. The mechanism
+parts that were still first-pass envelopes are rebuilt here with explicit
+datums from the physical unit:
+
+* six KFL08 (KL08) tray supports use the catalog oval flange dimensions;
+* the vertical screw is Ø8 mm and 400 mm long, from z=560 to z=960;
+* the KP08 screw supports are at 30 mm and 365 mm below the chamber roof;
+* the motor interface is an imported 8:8 coupling from step.parts.
+
+The editable FCStd remains the handoff document. A flattened STEP export is
+also produced for neutral CAD review; the previous layout STEP is preserved.
+All dimensions are millimetres and the assembly coordinates are X=width,
+Y=depth from the rear wall, Z=height from the chamber floor.
+"""
+
+from __future__ import annotations
+
+import os
+import glob
+import math
+
+import FreeCAD as App
+import Part
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE_FCSTD_PATH = os.path.join(
+    BASE_DIR, "vendor", "despiece_base.FCStd"
+)
+FCSTD_PATH = os.path.join(BASE_DIR, "LibreIncu_Rediseno_Despiece.FCStd")
+PRECISO_STEP_PATH = os.path.join(BASE_DIR, "LibreIncu_Rediseno_Layout_Preciso.step")
+COUPLING_STEP_PATH = os.path.join(
+    BASE_DIR, "vendor", "beam_coupling_bore8_to_8.step"
+)
+
+
+# Chamber and mechanism datums ---------------------------------------------
+CHAMBER_WIDTH = 470.0
+CHAMBER_DEPTH = 500.0
+CHAMBER_HEIGHT = 970.0
+PIVOT_Y = 260.0
+UPPER_AXIS_FROM_ROOF = 255.0
+TRAY_AXIS_SPACING = 120.0
+AXIS_ZS = tuple(CHAMBER_HEIGHT - UPPER_AXIS_FROM_ROOF - i * TRAY_AXIS_SPACING for i in (2, 1, 0))
+SCREW_FROM_SIDE = 15.0
+SCREW_X = CHAMBER_WIDTH - SCREW_FROM_SIDE
+SCREW_Y = 40.0
+SCREW_DIAMETER = 8.0
+SCREW_LENGTH = 400.0
+SCREW_START_FROM_ROOF = 10.0
+SCREW_TOP_Z = CHAMBER_HEIGHT - SCREW_START_FROM_ROOF
+SCREW_BOTTOM_Z = SCREW_TOP_Z - SCREW_LENGTH
+KP08_UPPER_FROM_ROOF = 30.0
+KP08_LOWER_FROM_ROOF = 365.0
+KP08_UPPER_Z = CHAMBER_HEIGHT - KP08_UPPER_FROM_ROOF
+KP08_LOWER_Z = CHAMBER_HEIGHT - KP08_LOWER_FROM_ROOF
+COUPLING_CENTER_Z = SCREW_TOP_Z + 16.0
+COUPLING_TOP_Z = COUPLING_CENTER_Z + 16.0
+MOTOR_SHAFT_LENGTH = 30.0
+STEEL_THICKNESS = 3.2
+CUNA_LEG = 10.0
+CUNA_X_MIN = 26.0
+CUNA_X_MAX = 434.0
+CUNA_DEPTH = 400.0
+LINKAGE_Y = PIVOT_Y - 100.0
+LINKAGE_X = 440.0  # Original lateral datum, still awaiting measurement.
+LINKAGE_WIDTH = 20.0
+LINKAGE_LENGTH = 260.0  # Interpretation of the supplied "20x26cm".
+FAN_DIAMETER = 160.0  # Approximate measured diameter, nominal 6-inch fan.
+FAN_DEPTH = 38.0  # Existing reference envelope, thickness not yet measured.
+FAN_SUPPORT_THICKNESS = 0.5  # Existing upper sheet thickness, provisional.
+FAN_SUPPORT_WIDTH = 464.0  # Existing width, provisional.
+FAN_UPPER_FROM_DOOR = 80.0
+FAN_LOWER_FROM_DOOR = 250.0
+FAN_LOWER_FROM_ROOF = 150.0
+FAN_SUPPORT_RUN = FAN_LOWER_FROM_DOOR - FAN_UPPER_FROM_DOOR
+FAN_SUPPORT_LENGTH = math.hypot(FAN_SUPPORT_RUN, FAN_LOWER_FROM_ROOF)
+FAN_SUPPORT_ANGLE = math.degrees(math.atan2(FAN_LOWER_FROM_ROOF, FAN_SUPPORT_RUN))
+
+# KFL08 tray support dimensions read from the supplied catalog image.
+# The user called these parts KL08; KFL08 is the catalog designation shown in
+# the reference. H=48, L=27, A=8.5, J=34.8, N=4.8 and d=8 mm.
+KFL08_PLATE_THICKNESS = 8.5
+KFL08_PLATE_LENGTH = 48.0
+KFL08_PLATE_HEIGHT = 27.0
+KFL08_HOLE_CENTER_SPACING = 34.8
+KFL08_BORE_DIAMETER = 8.0
+KFL08_MOUNT_HOLE_DIAMETER = 4.8
+KFL08_BEARING_OUTER_DIAMETER = 27.0
+
+# P08/KP08 support dimensions read from the supplied catalog image:
+# d=8, A=15, H=29, E=42, F=55, D=27, B=13, L=15, K=5 mm.
+# The local bearing axis is placed on Z in this assembly.
+KP08_BASE_LENGTH = 55.0
+KP08_BASE_WIDTH = 29.0
+KP08_BASE_THICKNESS = 5.0
+KP08_BOSS_DIAMETER = 27.0
+KP08_BOSS_HEIGHT = 15.0
+KP08_MOUNT_HOLE_SPACING = 42.0
+KP08_BORE_CLEARANCE = 0.4
+KP08_MOUNT_HOLE_DIAMETER = 5.0
+
+
+COMPONENTS = [
+    ("camara_referencia", "Cámara de incubación (referencia)", "Referencia", "Paredes, piso y volumen interno 470 x 500 x 970 mm"),
+    ("eje_bandeja_1", "Eje de bandeja 1", "Bandeja 1", "Eje de giro central; nivel z=480 mm"),
+    ("bandeja_1", "Bandeja 1", "Bandeja 1", "Bandeja nominal 400 x 400 mm"),
+    ("cuna_brazo_bandeja_1", "Cuna / brazos de bandeja 1", "Bandeja 1", "Cuna independiente del nivel inferior"),
+    ("soporte_KL08_1_izquierda", "Soporte KFL08/KL08 1 izquierda", "Bandeja 1", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("soporte_KL08_1_derecha", "Soporte KFL08/KL08 1 derecha", "Bandeja 1", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("eje_bandeja_2", "Eje de bandeja 2", "Bandeja 2", "Eje de giro central; nivel z=600 mm"),
+    ("bandeja_2", "Bandeja 2", "Bandeja 2", "Bandeja nominal 400 x 400 mm"),
+    ("cuna_brazo_bandeja_2", "Cuna / brazos de bandeja 2", "Bandeja 2", "Cuna independiente del nivel medio"),
+    ("soporte_KL08_2_izquierda", "Soporte KFL08/KL08 2 izquierda", "Bandeja 2", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("soporte_KL08_2_derecha", "Soporte KFL08/KL08 2 derecha", "Bandeja 2", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("eje_bandeja_3", "Eje de bandeja 3", "Bandeja 3", "Eje de giro central; nivel z=720 mm"),
+    ("bandeja_3", "Bandeja 3", "Bandeja 3", "Bandeja nominal 400 x 400 mm"),
+    ("cuna_brazo_bandeja_3", "Cuna / brazos de bandeja 3", "Bandeja 3", "Cuna independiente del nivel superior"),
+    ("soporte_KL08_3_izquierda", "Soporte KFL08/KL08 3 izquierda", "Bandeja 3", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("soporte_KL08_3_derecha", "Soporte KFL08/KL08 3 derecha", "Bandeja 3", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("husillo_8mm_400mm", "Husillo Ø8 x 400 mm", "Husillo", "Desde z=560 mm hasta z=960 mm; inicio a 10 mm del techo"),
+    ("soporte_KP08_superior", "Soporte KP08 superior", "KP08", "Centro a 30 mm del techo; z=940 mm"),
+    ("soporte_KP08_inferior", "Soporte KP08 inferior", "KP08", "Centro a 365 mm del techo; z=605 mm"),
+    ("acople_8x8_motor", "Acople 8:8 con motor", "Acople", "Modelo importado; eje del husillo y eje del motor Ø8 mm"),
+    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd plegada, tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la corredera"),
+    ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "Final de carrera superior e inferior"),
+    ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Vínculo lateral entre las tres cunas; datum y=160 mm"),
+    ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
+    ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; 500 mm total / 470 mm libres + lengüetas de 15 mm plegadas hacia arriba; paño de 115 mm abajo a 20°, paños de 60 y 50 mm suben desde el fondo"),
+]
+
+
+COLORS = {
+    "Referencia": (0.72, 0.72, 0.72),
+    "Bandeja 1": (0.82, 0.62, 0.28),
+    "Bandeja 2": (0.87, 0.70, 0.32),
+    "Bandeja 3": (0.93, 0.78, 0.38),
+    "Husillo": (0.42, 0.42, 0.46),
+    "KP08": (0.22, 0.25, 0.29),
+    "Acople": (0.80, 0.55, 0.16),
+    "Vínculo": (0.28, 0.52, 0.78),
+    "Aire superior": (0.30, 0.68, 0.78),
+    "Aire inferior": (0.82, 0.82, 0.86),
+}
+
+
+def add_property(obj, prop_type, name, group, value):
+    obj.addProperty(prop_type, name, group)
+    setattr(obj, name, value)
+
+
+def leaf_solids(shape):
+    """Return independent solids while preserving compound hierarchy."""
+
+    if shape.isNull():
+        return []
+    if shape.ShapeType == "Solid":
+        return [shape]
+    leaves = []
+    for child in shape.SubShapes:
+        leaves.extend(leaf_solids(child))
+    return leaves
+
+
+def rounded_rectangle_xy(length, width, height, center_x, center_y, base_z, radius):
+    """Closed rounded rectangle prism used for the KP08 base envelope."""
+
+    x0 = center_x - length / 2.0
+    y0 = center_y - width / 2.0
+    shape = Part.makeBox(
+        length - 2.0 * radius,
+        width,
+        height,
+        App.Vector(x0 + radius, y0, base_z),
+    )
+    shape = shape.fuse(
+        Part.makeBox(
+            length,
+            width - 2.0 * radius,
+            height,
+            App.Vector(x0, y0 + radius, base_z),
+        )
+    )
+    for x in (x0 + radius, x0 + length - radius):
+        for y in (y0 + radius, y0 + width - radius):
+            shape = shape.fuse(
+                Part.makeCylinder(radius, height, App.Vector(x, y, base_z))
+            )
+    return shape.removeSplitter()
+
+
+def make_kl08_support(center_z, side):
+    """Vertical capsule/oval KFL08 flange, bore and two mounting holes."""
+
+    x = 0.0 if side == "izquierda" else CHAMBER_WIDTH - KFL08_PLATE_THICKNESS
+    y = PIVOT_Y
+    t = KFL08_PLATE_THICKNESS
+    length = KFL08_PLATE_LENGTH
+    width = KFL08_PLATE_HEIGHT
+    radius = width / 2.0
+    straight = length - width
+    plate = Part.makeBox(
+        t,
+        width,
+        straight,
+        App.Vector(x, y - width / 2.0, center_z - straight / 2.0),
+    )
+    for end_z in (center_z - straight / 2.0, center_z + straight / 2.0):
+        plate = plate.fuse(
+            Part.makeCylinder(radius, t, App.Vector(x, y, end_z), App.Vector(1, 0, 0))
+        )
+    bearing_boss = Part.makeCylinder(
+        KFL08_BEARING_OUTER_DIAMETER / 2.0,
+        t,
+        App.Vector(x, y, center_z),
+        App.Vector(1, 0, 0),
+    )
+    support = plate.fuse(bearing_boss)
+    support = support.cut(
+        Part.makeCylinder(
+            KFL08_BORE_DIAMETER / 2.0,
+            t + 2.0,
+            App.Vector(x - 1.0, y, center_z),
+            App.Vector(1, 0, 0),
+        )
+    )
+    for hole_z in (
+        center_z - KFL08_HOLE_CENTER_SPACING / 2.0,
+        center_z + KFL08_HOLE_CENTER_SPACING / 2.0,
+    ):
+        support = support.cut(
+            Part.makeCylinder(
+                KFL08_MOUNT_HOLE_DIAMETER / 2.0,
+                t + 2.0,
+                App.Vector(x - 1.0, y, hole_z),
+                App.Vector(1, 0, 0),
+            )
+        )
+    return support.removeSplitter()
+
+
+def make_kp08_support(center_z):
+    """P08 envelope: vertical shaft, mounting base against the right wall."""
+
+    base_z = center_z - KP08_BOSS_HEIGHT / 2.0
+    base = Part.makeBox(
+        KP08_BASE_THICKNESS, KP08_BASE_LENGTH, 13.0,
+        App.Vector(CHAMBER_WIDTH - KP08_BASE_THICKNESS,
+                   SCREW_Y - KP08_BASE_LENGTH / 2.0, center_z - 6.5),
+    )
+    web = Part.makeBox(
+        SCREW_FROM_SIDE - KP08_BASE_THICKNESS, KP08_BOSS_DIAMETER, 13.0,
+        App.Vector(SCREW_X, SCREW_Y - KP08_BOSS_DIAMETER / 2.0, center_z - 6.5),
+    )
+    boss = Part.makeCylinder(
+        KP08_BOSS_DIAMETER / 2.0,
+        KP08_BOSS_HEIGHT,
+        App.Vector(SCREW_X, SCREW_Y, base_z),
+    )
+    support = base.fuse(web).fuse(boss)
+    support = support.cut(
+        Part.makeCylinder(
+            SCREW_DIAMETER / 2.0 + KP08_BORE_CLEARANCE,
+            KP08_BOSS_HEIGHT + 2.0,
+            App.Vector(SCREW_X, SCREW_Y, base_z - 1.0),
+        )
+    )
+    for hole_y in (
+        SCREW_Y - KP08_MOUNT_HOLE_SPACING / 2.0,
+        SCREW_Y + KP08_MOUNT_HOLE_SPACING / 2.0,
+    ):
+        support = support.cut(
+            Part.makeCylinder(
+                KP08_MOUNT_HOLE_DIAMETER / 2.0,
+                KP08_BASE_THICKNESS + 2.0,
+                App.Vector(CHAMBER_WIDTH - KP08_BASE_THICKNESS - 1.0, hole_y, center_z),
+                App.Vector(1, 0, 0),
+            )
+        )
+    return support.removeSplitter()
+
+
+def make_threaded_screw():
+    """Threaded-rod envelope: Ø6.8 root with Ø8 cosmetic thread crests."""
+
+    pitch = 4.0
+    core = Part.makeCylinder(
+        SCREW_DIAMETER / 2.0 - 0.6,
+        SCREW_LENGTH,
+        App.Vector(SCREW_X, SCREW_Y, SCREW_BOTTOM_Z),
+    )
+    crests = []
+    z = SCREW_BOTTOM_Z + 0.8
+    while z <= SCREW_TOP_Z - 0.8:
+        crests.append(
+            Part.makeTorus(
+                SCREW_DIAMETER / 2.0 - 0.6,
+                0.6,
+                App.Vector(SCREW_X, SCREW_Y, z),
+            )
+        )
+        z += pitch
+    return Part.makeCompound([core] + crests)
+
+
+def make_8x8_coupling():
+    """Place the downloaded 8:8 coupling coaxially with the vertical screw."""
+
+    if not os.path.isfile(COUPLING_STEP_PATH):
+        raise RuntimeError("No existe el acople importado: %s" % COUPLING_STEP_PATH)
+    coupling = Part.read(COUPLING_STEP_PATH).copy()
+    # The catalog part is centred at the origin with its bore on X. Rotate
+    # that axis into Z and place its centre so its lower end meets z=960 mm.
+    coupling.Placement = App.Placement(
+        App.Vector(SCREW_X, SCREW_Y, COUPLING_CENTER_Z),
+        App.Rotation(App.Vector(0, 1, 0), 90),
+    )
+    motor_shaft = Part.makeCylinder(
+        SCREW_DIAMETER / 2.0,
+        MOTOR_SHAFT_LENGTH,
+        App.Vector(SCREW_X, SCREW_Y, COUPLING_TOP_Z),
+    )
+    return Part.makeCompound([coupling, motor_shaft])
+
+
+def source_component_shapes():
+    """Read leaf shapes from the clean pre-change FCStd template."""
+
+    template_path = TEMPLATE_FCSTD_PATH
+    if not os.path.isfile(template_path):
+        candidates = sorted(
+            glob.glob(os.path.join(BASE_DIR, "LibreIncu_Rediseno_Despiece.*.FCBak"))
+        )
+        if not candidates:
+            raise RuntimeError("No existe la plantilla FCStd: %s" % TEMPLATE_FCSTD_PATH)
+        template_path = candidates[-1]
+    source_doc = App.openDocument(template_path)
+    try:
+        source_root = source_doc.getObject("despiece_libreincu")
+        if source_root is None:
+            raise RuntimeError("La plantilla no contiene despiece_libreincu")
+        result = {}
+        for component in source_root.Group:
+            result[component.Name] = [
+                obj.Shape.copy()
+                for obj in component.Group
+                if obj.TypeId == "Part::Feature" and not obj.Shape.isNull()
+            ]
+        return result
+    finally:
+        App.closeDocument(source_doc.Name)
+
+
+def make_cuna(center_z):
+    """Four L10x10x3.2 profiles joined into a cradle; nominal 400 mm depth."""
+    t, leg = STEEL_THICKNESS, CUNA_LEG
+    y0 = PIVOT_Y - CUNA_DEPTH / 2.0
+    z0 = center_z - leg
+    width = CUNA_X_MAX - CUNA_X_MIN
+    profiles = []
+    for x, mirrored in ((CUNA_X_MIN, False), (CUNA_X_MAX - leg, True)):
+        outer = Part.makeBox(leg, CUNA_DEPTH, leg, App.Vector(x, y0, z0))
+        cavity_x = x if mirrored else x + t
+        cavity = Part.makeBox(leg - t, CUNA_DEPTH + 2, leg - t,
+                              App.Vector(cavity_x, y0 - 1, z0 + t))
+        profiles.append(outer.cut(cavity))
+    for y, mirrored in ((y0, False), (y0 + CUNA_DEPTH - leg, True)):
+        outer = Part.makeBox(width, leg, leg, App.Vector(CUNA_X_MIN, y, z0))
+        cavity_y = y if mirrored else y + t
+        cavity = Part.makeBox(width + 2, leg - t, leg - t,
+                              App.Vector(CUNA_X_MIN - 1, cavity_y, z0 + t))
+        profiles.append(outer.cut(cavity))
+    result = profiles[0]
+    for profile in profiles[1:]:
+        result = result.fuse(profile)
+    return result.removeSplitter()
+
+
+def make_flat_linkage():
+    """Flat linkage 20x260x3.2, three pivot holes at measured axis levels."""
+    z0 = (AXIS_ZS[0] + AXIS_ZS[-1] - LINKAGE_LENGTH) / 2.0
+    strip = Part.makeBox(STEEL_THICKNESS, LINKAGE_WIDTH, LINKAGE_LENGTH,
+                         App.Vector(LINKAGE_X, LINKAGE_Y - LINKAGE_WIDTH / 2.0, z0))
+    parts = []
+    for axis_z in AXIS_ZS:
+        hole = Part.makeCylinder(4.0, STEEL_THICKNESS + 2,
+                                App.Vector(LINKAGE_X - 1, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
+        strip = strip.cut(hole)
+        # Keep previous nominal pin/bushing sizes pending measurement.
+        bushing = Part.makeCylinder(9.0, 12.0,
+                    App.Vector(LINKAGE_X, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
+        bore = Part.makeCylinder(4.0, 14.0,
+                    App.Vector(LINKAGE_X - 1, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
+        parts.append(bushing.cut(bore))
+        parts.append(Part.makeCylinder(4.0, 26.0,
+                    App.Vector(420.0, LINKAGE_Y, axis_z), App.Vector(1, 0, 0)))
+    return Part.makeCompound([strip.removeSplitter()] + parts)
+
+
+def make_fan_support():
+    """Inclined sheet defined by measured upper/lower edge positions.
+
+    Fan is centred on the sheet and projects downwards, into the chamber.
+    The old unmeasured horizontal plenum is superseded by this support.
+    """
+    width, length, t = FAN_SUPPORT_WIDTH, FAN_SUPPORT_LENGTH, FAN_SUPPORT_THICKNESS
+    sheet = Part.makeBox(width, length, t, App.Vector(-width / 2, 0, -t))
+    opening = Part.makeCylinder(FAN_DIAMETER / 2, t + 2,
+                               App.Vector(0, length / 2, -t - 1))
+    sheet = sheet.cut(opening)
+    fan = Part.makeCylinder(FAN_DIAMETER / 2, FAN_DEPTH,
+                           App.Vector(0, length / 2, -t), App.Vector(0, 0, -1))
+    for shape in (sheet, fan):
+        shape.rotate(App.Vector(), App.Vector(1, 0, 0), FAN_SUPPORT_ANGLE)
+        shape.translate(App.Vector(CHAMBER_WIDTH / 2,
+                                  CHAMBER_DEPTH - FAN_LOWER_FROM_DOOR,
+                                  CHAMBER_HEIGHT - FAN_LOWER_FROM_ROOF))
+    return Part.makeCompound([sheet, fan])
+
+
+# Deflector inferior: datos del manual LibreIncu 150 --------------------------
+DEFLECTOR_REAR_Z = 333.35  # altura del paño principal en su borde del fondo
+DEFLECTOR_BACK_GAP = 78.52  # distancia de ese borde al fondo
+DEFLECTOR_SEGMENTS = (115.0, 60.0, 50.0)
+DEFLECTOR_INCLINATION = 1.0  # el paño de 115 mm baja hacia la puerta
+# Los tres valores de arriba reproducen el ajuste que Pablo hizo en el dibujo el
+# 11/11/2026 (giro de 19° sobre X y traslado). El manual dice 300 / 70 / 20°.
+DEFLECTOR_BENDS = (60.0, 30.0)
+DEFLECTOR_THICKNESS = 0.5
+DEFLECTOR_TAB = 15.0
+
+
+def make_deflector():
+    """Deflector en forma de bandeja: el paño de 115 mm queda abajo, casi horizontal.
+
+    Su borde del fondo queda en DEFLECTOR_BACK_GAP y DEFLECTOR_REAR_Z, y baja
+    hacia la puerta DEFLECTOR_INCLINATION grados. Los paños de 60 y 50 mm suben
+    desde ese borde y las lengüetas laterales se pliegan hacia arriba, del
+    lado cóncavo. Devuelve nueve sólidos: por cada paño, el paño y sus dos
+    lengüetas.
+    """
+
+    def unit(angle):
+        rad = math.radians(angle)
+        return App.Vector(0, math.cos(rad), math.sin(rad))
+
+    rear = App.Vector(0, DEFLECTOR_BACK_GAP, DEFLECTOR_REAR_Z)
+    main_dir = unit(-DEFLECTOR_INCLINATION)
+    rise_1 = unit(180.0 - DEFLECTOR_INCLINATION - DEFLECTOR_BENDS[0])
+    rise_2 = unit(180.0 - DEFLECTOR_INCLINATION - DEFLECTOR_BENDS[0] - DEFLECTOR_BENDS[1])
+    knee = rear + rise_1 * DEFLECTOR_SEGMENTS[1]
+    segments = [
+        (rear, rear + main_dir * DEFLECTOR_SEGMENTS[0], App.Vector(0, -main_dir.z, main_dir.y)),
+        (rear, knee, App.Vector(0, rise_1.z, -rise_1.y)),
+        (knee, knee + rise_2 * DEFLECTOR_SEGMENTS[2], App.Vector(0, rise_2.z, -rise_2.y)),
+    ]
+
+    def prism(points, x0, width):
+        pts = [App.Vector(x0, q.y, q.z) for q in points]
+        return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(App.Vector(width, 0, 0))
+
+    solids = []
+    tabs = {0.0: [], CHAMBER_WIDTH - DEFLECTOR_THICKNESS: []}
+    for start, end, inner in segments:
+        back = inner * -DEFLECTOR_THICKNESS
+        solids.append(prism([start, end, end + back, start + back], 0.0, CHAMBER_WIDTH))
+        for x0, previous in tabs.items():
+            tab = prism([start, end, end + inner * DEFLECTOR_TAB, start + inner * DEFLECTOR_TAB],
+                        x0, DEFLECTOR_THICKNESS)
+            for other in previous:  # corte en V donde se pisan dos lengüetas vecinas
+                trimmed = tab.cut(other)
+                if trimmed.Solids:
+                    tab = max(trimmed.Solids, key=lambda solid: solid.Volume)
+            previous.append(tab)
+            solids.append(tab)
+    return solids
+
+
+# Carro del husillo: chapa plana de carro_portatuercas_corredera.FCStd, plegada.
+CARRIAGE_FLAT_PATH = os.path.join(BASE_DIR, "carro_portatuercas_corredera.FCStd")
+CARRIAGE_FOLD_Y = 31.0  # [S] líneas de plegado de las dos orejas, desde el eje de la ranura
+CARRIAGE_RING_X = 68.0  # centro de los agujeros Ø10,5 en el plano de la chapa
+CARRIAGE_RING_Y = 45.0
+CARRIAGE_TRAY = 3  # la bandeja superior es la única dentro del recorrido del husillo
+CARRIAGE_PIN_RADIUS = 180.0  # [S] distancia del perno al eje de la bandeja; medir
+CARRIAGE_PIN_DIAMETER = 7.8  # la ranura mide 8 mm
+T8_FLANGE_DIAMETER = 22.0
+T8_FLANGE_THICKNESS = 3.5
+T8_BODY_DIAMETER = 10.2
+T8_LENGTH = 15.0
+
+
+def make_carriage():
+    """Carro plegado, tuerca T8 antijuego y perno de la cuna, con la bandeja horizontal.
+
+    La chapa plana (ranura a lo largo de X, orejas en Y = ±45) se parte en las
+    dos líneas de plegado y las orejas giran 90° hacia el husillo. El alma
+    queda vertical y paralela al lateral; la ranura queda horizontal, hacia
+    el eje de la bandeja, como en la foto de la unidad real.
+    """
+
+    source = App.openDocument(CARRIAGE_FLAT_PATH, True)
+    try:
+        flat = source.getObject("Body").Shape.copy()
+    finally:
+        App.closeDocument(source.Name)
+    t = flat.BoundBox.ZLength
+    big = 400.0
+    web = flat.common(Part.makeBox(big, 2 * CARRIAGE_FOLD_Y, big,
+                                   App.Vector(-big / 2, -CARRIAGE_FOLD_Y, -big / 2)))
+    parts = [web]
+    for side in (1, -1):
+        y0 = CARRIAGE_FOLD_Y if side > 0 else -CARRIAGE_FOLD_Y - big
+        ear = flat.common(Part.makeBox(big, big, big, App.Vector(-big / 2, y0, -big / 2)))
+        for angle in (90.0, -90.0):  # hacia -Z de la chapa, el lado del husillo
+            candidate = ear.copy()
+            candidate.rotate(App.Vector(0, side * CARRIAGE_FOLD_Y, 0), App.Vector(1, 0, 0), angle)
+            if candidate.BoundBox.ZMin < -t - 1.0:
+                parts.append(candidate)
+    carriage = parts[0].fuse(parts[1:]).removeSplitter()
+    ring_offset = CARRIAGE_RING_Y - CARRIAGE_FOLD_Y  # del alma al eje del husillo
+
+    # Tuerca antijuego en dos mitades: una sobre la oreja superior y la otra
+    # bajo la inferior, con las bridas hacia afuera.
+    nuts = []
+    for side in (1, -1):
+        ear = max(parts[1:], key=lambda shape: side * shape.BoundBox.Center.y)
+        seat = ear.BoundBox.YMax if side > 0 else ear.BoundBox.YMin
+        axis_point = App.Vector(CARRIAGE_RING_X, seat, -ring_offset)
+        outward = App.Vector(0, side, 0)
+        nut = Part.makeCylinder(T8_FLANGE_DIAMETER / 2, T8_FLANGE_THICKNESS, axis_point, outward)
+        nut = nut.fuse(Part.makeCylinder(T8_BODY_DIAMETER / 2, T8_LENGTH - T8_FLANGE_THICKNESS,
+                                         axis_point, outward * -1))
+        nut = nut.cut(Part.makeCylinder(SCREW_DIAMETER / 2, 2 * T8_LENGTH,
+                                        axis_point - outward * T8_LENGTH, outward))
+        nuts.append(nut.removeSplitter())
+
+    axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
+    # Chapa (x, y, z) -> cámara: X = alma - z, Y = husillo + 68 - x, Z = eje + y.
+    to_chamber = App.Matrix(0, 0, -1, SCREW_X - ring_offset,
+                            -1, 0, 0, SCREW_Y + CARRIAGE_RING_X,
+                            0, 1, 0, axis_z,
+                            0, 0, 0, 1)
+    placement = App.Placement(to_chamber)
+    carriage.Placement = placement
+    for nut in nuts:
+        nut.Placement = placement
+    pin = Part.makeCylinder(CARRIAGE_PIN_DIAMETER / 2, 20.0,
+                            App.Vector(CUNA_X_MAX - 6.0, PIVOT_Y - CARRIAGE_PIN_RADIUS, axis_z),
+                            App.Vector(1, 0, 0))
+    return [carriage] + nuts + [pin]
+
+
+def precise_overrides():
+    """Return replacement shapes keyed by editable component name."""
+
+    axes = AXIS_ZS
+    overrides = {}
+    for index, axis_z in enumerate(axes, start=1):
+        overrides["cuna_brazo_bandeja_%d" % index] = [make_cuna(axis_z)]
+        overrides["soporte_KL08_%d_izquierda" % index] = [
+            make_kl08_support(axis_z, "izquierda")
+        ]
+        overrides["soporte_KL08_%d_derecha" % index] = [
+            make_kl08_support(axis_z, "derecha")
+        ]
+    overrides["husillo_8mm_400mm"] = [make_threaded_screw()]
+    overrides["soporte_KP08_superior"] = [make_kp08_support(KP08_UPPER_Z)]
+    overrides["soporte_KP08_inferior"] = [make_kp08_support(KP08_LOWER_Z)]
+    overrides["acople_8x8_motor"] = [make_8x8_coupling()]
+    overrides["varilla_tres_bujes_tres_pernos"] = [make_flat_linkage()]
+    overrides["plenum_superior_ventilador"] = [make_fan_support()]
+    overrides["deflector_inferior_bandejas_0p5mm"] = make_deflector()
+    overrides["carro_plegado_corredera_perno"] = make_carriage()
+    return overrides
+
+
+def component_properties(component, name):
+    if name == "plenum_superior_ventilador":
+        component.Label = "Ventilador Ø160 / chapa soporte inclinada"
+        component.Descripcion = "Borde superior a 80 mm puerta y techo; borde inferior a 250 mm puerta y 150 mm techo; ventilador centrado bajo la chapa"
+        for prop, value in (("DiametroVentilador", FAN_DIAMETER), ("EspesorVentiladorProvisional", FAN_DEPTH),
+                            ("BordeSuperiorDesdePuerta", FAN_UPPER_FROM_DOOR), ("BordeInferiorDesdePuerta", FAN_LOWER_FROM_DOOR),
+                            ("BordeInferiorDesdeTecho", FAN_LOWER_FROM_ROOF), ("AnchoChapaProvisional", FAN_SUPPORT_WIDTH),
+                            ("EspesorChapaProvisional", FAN_SUPPORT_THICKNESS), ("LargoInclinadoChapa", FAN_SUPPORT_LENGTH)):
+            add_property(component, "App::PropertyLength", prop, "Ventilador y soporte", value)
+        add_property(component, "App::PropertyAngle", "InclinacionRespectoTecho", "Ventilador y soporte", FAN_SUPPORT_ANGLE)
+    if name.startswith("cuna_brazo_bandeja_") or name == "varilla_tres_bujes_tres_pernos":
+        add_property(component, "App::PropertyLength", "EspesorAcero", "Cotas mecánicas", STEEL_THICKNESS)
+        if name.startswith("cuna_"):
+            add_property(component, "App::PropertyLength", "AlaPerfilL", "Cotas mecánicas", CUNA_LEG)
+            component.Descripcion = "Cuna de perfiles L10x10x3.2; largo de brazos nominal 400 mm pendiente de confirmar"
+        else:
+            add_property(component, "App::PropertyLength", "BrazoPalanca", "Cotas mecánicas", 100.0)
+            add_property(component, "App::PropertyLength", "AnchoPlanchuela", "Cotas mecánicas", LINKAGE_WIDTH)
+            add_property(component, "App::PropertyLength", "LargoPlanchuela", "Cotas mecánicas", LINKAGE_LENGTH)
+            component.Descripcion = "Planchuela interpretada 20x260x3.2; agujeros y pernos nominales Ø8; datum lateral pendiente"
+    if name == "husillo_8mm_400mm":
+        add_property(component, "App::PropertyLength", "Diametro", "Cotas mecánicas", SCREW_DIAMETER)
+        add_property(component, "App::PropertyLength", "Longitud", "Cotas mecánicas", SCREW_LENGTH)
+        add_property(component, "App::PropertyLength", "InicioDesdeTecho", "Posicionamiento", SCREW_START_FROM_ROOF)
+        add_property(component, "App::PropertyLength", "ZInicio", "Posicionamiento", SCREW_BOTTOM_Z)
+        add_property(component, "App::PropertyLength", "ZFin", "Posicionamiento", SCREW_TOP_Z)
+    elif name == "soporte_KP08_superior":
+        add_property(component, "App::PropertyLength", "DistanciaDesdeTecho", "Posicionamiento", KP08_UPPER_FROM_ROOF)
+        add_property(component, "App::PropertyLength", "CentroZ", "Posicionamiento", KP08_UPPER_Z)
+        add_property(component, "App::PropertyLength", "DiametroEje", "Cotas mecánicas", SCREW_DIAMETER)
+    elif name == "soporte_KP08_inferior":
+        add_property(component, "App::PropertyLength", "DistanciaDesdeTecho", "Posicionamiento", KP08_LOWER_FROM_ROOF)
+        add_property(component, "App::PropertyLength", "CentroZ", "Posicionamiento", KP08_LOWER_Z)
+        add_property(component, "App::PropertyLength", "DiametroEje", "Cotas mecánicas", SCREW_DIAMETER)
+    elif name == "acople_8x8_motor":
+        add_property(component, "App::PropertyLength", "DiametroHusillo", "Cotas mecánicas", SCREW_DIAMETER)
+        add_property(component, "App::PropertyLength", "DiametroMotor", "Cotas mecánicas", SCREW_DIAMETER)
+        add_property(component, "App::PropertyLength", "CentroZ", "Posicionamiento", COUPLING_CENTER_Z)
+
+
+# Ajustes hechos a mano por Pablo en el dibujo (11/11/2026) -------------------
+CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
+HAND_PLACEMENTS = {  # nombre de la pieza: (base, cuaternión)
+    "dos_finales_de_carrera_pieza_001": ((450.779, 10.55, 640.042), (0.0, 0.0, 0.0, 1.0)),
+    "dos_finales_de_carrera_pieza_002": ((448.841, 9.126, 886.624), (0.0, 0.0, 0.0, 1.0)),
+    "plenum_superior_ventilador_pieza_002": ((235.0, 224.8584, 848.4938), (0.353668, 0.0, 0.0, 0.935371)),
+}
+
+
+def build():
+    template = source_component_shapes()
+    # Locate the source axes rather than accumulating offsets on each rebuild.
+    for index, axis_z in enumerate(AXIS_ZS, start=1):
+        axis = Part.makeCompound(template["eje_bandeja_%d" % index]).BoundBox
+        delta = App.Vector(0, PIVOT_Y - (axis.YMin + axis.YMax) / 2.0,
+                           axis_z - (axis.ZMin + axis.ZMax) / 2.0)
+        for prefix in ("eje_bandeja_", "bandeja_", "cuna_brazo_bandeja_"):
+            for shape in template[prefix + str(index)]:
+                shape.translate(delta)
+    overrides = precise_overrides()
+    doc = App.newDocument("LibreIncu_Rediseno_Despiece")
+
+    root = doc.addObject("App::Part", "despiece_libreincu")
+    root.Label = "LibreIncu rediseño — despiece editable preciso"
+    add_property(root, "App::PropertyString", "TipoEntrega", "Documentación", "Despiece editable en FreeCAD con datums mecánicos actualizados")
+    template_candidates = sorted(
+        glob.glob(os.path.join(BASE_DIR, "LibreIncu_Rediseno_Despiece.*.FCBak"))
+    )
+    template_label = os.path.relpath(TEMPLATE_FCSTD_PATH, BASE_DIR) if os.path.isfile(TEMPLATE_FCSTD_PATH) else os.path.basename(template_candidates[-1])
+    add_property(root, "App::PropertyString", "FuentePlantilla", "Documentación", template_label)
+    add_property(root, "App::PropertyString", "AcopleImportado", "Documentación", "vendor/beam_coupling_bore8_to_8.step; SHA-256 verificado")
+    add_property(root, "App::PropertyString", "SistemaRotacion", "Documentación", "Husillo vertical Ø8 mm con KP08; bandejas con KFL08/KL08 ovalados")
+    add_property(root, "App::PropertyString", "DimensionesCamara", "Documentación", "470 mm ancho libre x 500 mm profundidad x 970 mm alto")
+    add_property(root, "App::PropertyString", "DatumsMecanicos", "Documentación", "Husillo x=455 y=40 z=560..960; KP08 z=940/605; ejes y=260 z=475/595/715")
+    add_property(root, "App::PropertyString", "PendienteMedicion", "Documentación", "Carro y finales de carrera pendientes de ajuste; confirmar planchuela 20x260, largos de cunas y posición lateral del vínculo, diámetros de pernos/bujes")
+    add_property(root, "App::PropertyString", "STEPNeutral", "Documentación", os.path.basename(PRECISO_STEP_PATH))
+
+    total_leaves = 0
+    for index, (name, label, family, description) in enumerate(COMPONENTS):
+        component = doc.addObject("App::Part", name)
+        component.Label = label
+        root.addObject(component)
+        add_property(component, "App::PropertyString", "Familia", "Identificación", family)
+        add_property(component, "App::PropertyString", "Descripcion", "Identificación", description)
+        add_property(component, "App::PropertyInteger", "IndiceSTEP", "Identificación", index)
+        add_property(component, "App::PropertyInteger", "CantidadPiezas", "Identificación", 0)
+        component_properties(component, name)
+        if family.startswith("Bandeja "):
+            tray_index = int(family.split()[-1]) - 1
+            add_property(component, "App::PropertyLength", "EjeDesdeTecho", "Posicionamiento", CHAMBER_HEIGHT - AXIS_ZS[tray_index])
+            add_property(component, "App::PropertyLength", "EjeDesdeFondo", "Posicionamiento", PIVOT_Y)
+            if name.startswith("eje_bandeja_"):
+                component.Descripcion = "Eje medido; z=%g mm; y=%g mm" % (AXIS_ZS[tray_index], PIVOT_Y)
+        if name in ("husillo_8mm_400mm", "soporte_KP08_superior", "soporte_KP08_inferior", "acople_8x8_motor"):
+            add_property(component, "App::PropertyLength", "EjeDesdeLateral", "Posicionamiento", SCREW_FROM_SIDE)
+            add_property(component, "App::PropertyLength", "EjeDesdeFondo", "Posicionamiento", SCREW_Y)
+
+        shapes = overrides.get(name, template.get(name, []))
+        if not shapes:
+            raise RuntimeError("No hay geometría para el componente %s" % name)
+        leaves = []
+        for shape in shapes:
+            leaves.extend(leaf_solids(shape))
+        if name == "camara_referencia" and CHAMBER_OMIT_LEFT_WALL:
+            leaves = [leaf for leaf in leaves if leaf.BoundBox.XMax > 5.0]
+        component.CantidadPiezas = len(leaves)
+        total_leaves += len(leaves)
+        color = COLORS.get(family, (0.75, 0.75, 0.75))
+        for leaf_index, leaf in enumerate(leaves, start=1):
+            obj = doc.addObject("Part::Feature", "%s_pieza_%03d" % (name, leaf_index))
+            obj.Label = "%s / pieza %03d" % (label, leaf_index)
+            obj.Shape = leaf
+            if obj.Name in HAND_PLACEMENTS:
+                base, quaternion = HAND_PLACEMENTS[obj.Name]
+                obj.Placement = App.Placement(App.Vector(*base), App.Rotation(*quaternion))
+            component.addObject(obj)
+            add_property(obj, "App::PropertyString", "Componente", "Identificación", name)
+            add_property(obj, "App::PropertyString", "Familia", "Identificación", family)
+            add_property(obj, "App::PropertyInteger", "IndiceSTEP", "Identificación", index)
+            add_property(obj, "App::PropertyInteger", "IndicePieza", "Identificación", leaf_index)
+            add_property(obj, "App::PropertyString", "EditableComo", "Identificación", "Part::Feature independiente; posición global conservada")
+            if obj.ViewObject is not None:
+                obj.ViewObject.ShapeColor = color
+                obj.ViewObject.LineColor = (0.18, 0.18, 0.18)
+
+    # Fuente de calor: módulo calefactor + budinera (posición estimada del plano ALT-INC001-00).
+    import sys
+    if BASE_DIR not in sys.path:
+        sys.path.insert(0, BASE_DIR)
+    import fuente_calor
+    fuente_calor.add_to_document(doc, root, fuente_calor.chamber_origin())
+
+    add_property(root, "App::PropertyInteger", "Subconjuntos", "Documentación", len(COMPONENTS))
+    add_property(root, "App::PropertyInteger", "PiezasFragmentadas", "Documentación", total_leaves)
+    doc.recompute()
+
+    features = [
+        obj for obj in doc.Objects
+        if obj.TypeId == "Part::Feature" and not obj.Shape.isNull()
+    ]
+    Part.export(features, PRECISO_STEP_PATH)
+    doc.saveAs(FCSTD_PATH)
+    print("FCStd generado: %s" % FCSTD_PATH)
+    print("STEP preciso generado: %s" % PRECISO_STEP_PATH)
+    print("Subconjuntos: %d; piezas fragmentadas: %d" % (len(COMPONENTS), total_leaves))
+    return doc
+
+
+if __name__ == "__main__":
+    build()

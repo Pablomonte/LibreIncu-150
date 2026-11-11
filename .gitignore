@@ -1,0 +1,8 @@
+__pycache__/
+__cadgen__/
+*.FCBak
+
+# Modelos de referencia pesados (50-220 MB)
+Incubadora-Final.*
+LibreIncu.stl
+LibreIncu.FCStd

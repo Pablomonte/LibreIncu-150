@@ -1,0 +1,492 @@
+"""Módulo calefactor de LibreIncu: resistencia plana apretada bajo la bandeja de agua.
+
+Dibuja el diseño de FUENTE_CALOR_HANDOFF.md y lo agrega al despiece
+(LibreIncu_Rediseno_Despiece.FCStd) o lo guarda solo. También escribe los DXF
+de corte del difusor y de la contraplaca.
+
+Dos perfiles L de 20x20 sostienen el conjunto; su altura (L_SUPPORT_Z) es la
+que Pablo dejó en el dibujo el 11/11/2026. La bandeja de agua apoya por peso
+sobre el difusor, que asoma 1 mm entre las alas de los perfiles.
+
+Coordenadas locales: X = largo de la bandeja (ancho de la cámara), Y = ancho,
+Z = alto desde el piso de la cámara, origen en el centro de la huella.
+
+Marcas: [U] dato de Pablo, [P] plano INTI ALT-INC001-12, [S] supuesto, [E] estimación.
+"""
+
+from __future__ import annotations
+
+import math
+import os
+
+import FreeCAD as App
+import Part
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(BASE_DIR, "fuente_calor")
+
+# Resistencia: cables centrados en los dos lados cortos [U] ------------------
+HEATER_L = 180.0  # [U]
+HEATER_W = 65.0  # [U]
+HEATER_T = 4.0  # [S] medir
+GRAPHITE_T = 0.3
+
+# Difusor de aluminio --------------------------------------------------------
+DIFF_L = 280.0  # deja lugar al klixon fuera de la contraplaca
+DIFF_W = 70.0  # entra entre las alas de los perfiles L
+DIFF_T = 6.0
+
+# Contraplaca de acero plegada en U (pestañas hacia abajo) -------------------
+BACK_L = 240.0
+BACK_T = 1.5
+BACK_FLANGE = 10.0
+BACK_BEND_R = 1.5  # [S]
+BACK_K = 0.4  # [S]
+LEAD_HOLE_X = HEATER_L / 2 + 7.0  # paso de cables, uno por punta
+LEAD_HOLE_LX = 12.0
+LEAD_HOLE_LY = 16.0
+
+# Tornillos M5 en las puntas -------------------------------------------------
+SCREW_X = HEATER_L / 2 + 15.0
+SCREW_Y = 24.0
+SCREW_D = 5.0
+SCREW_TAP_DRILL = 4.2
+SCREW_CLEAR = 5.5
+SLOT_LEN = 8.0
+BUSH_OD = 10.0
+BUSH_H = HEATER_T + GRAPHITE_T - 0.2
+SCREW_LEN = 12.0
+
+# Klixon KSD301 bajo el difusor, más allá de la punta de la contraplaca ------
+KLIXON_X = BACK_L / 2 + 8.0
+KLIXON_BODY_D = 16.0
+KLIXON_BODY_H = 10.0
+KLIXON_HOLE_SPACING = 24.0
+KLIXON_TAP_DRILL = 2.5
+
+# Perfiles L de apoyo [U] ----------------------------------------------------
+L_SUPPORT_Z = 25.0  # [U] ajustado en el dibujo el 11/11/2026 (antes 55: soportes de la nacedora)
+L_LEG = 20.0  # [U]
+L_T = 2.0  # [S]
+L_LENGTH = 470.0  # [S] de lateral a lateral
+PAN_OVER_L = 1.0  # la bandeja queda 1 mm sobre las alas: apoya en el difusor
+
+# Bandeja de agua [P] --------------------------------------------------------
+PAN_TOP_L = 340.0
+PAN_TOP_W = 130.0
+PAN_H = 62.0
+PAN_BASE_L = 325.0  # [E] medir la huella
+PAN_BASE_W = 115.0  # [E] el soporte del plano 12-01 mide 120 interior
+PAN_T = 1.0  # [S]
+WATER_LEVEL = 35.0
+L_GAP = 3.0  # juego entre la base de la bandeja y el ala vertical del perfil
+
+# Cuna colgante: chapa de cierre, tacos, lana y 4 tensores M4 ----------------
+# [U] Pablo las quitó del dibujo el 11/11/2026: con los perfiles a 25 mm no entran.
+WITH_CRADLE = False
+TRAY_L = 370.0
+TRAY_W = 120.0
+TRAY_T = 1.0
+TRAY_RIM = 15.0
+WOOL_T = 20.0
+BLOCK_L = 20.0
+BLOCK_X = 95.0
+HANG_X = 175.0  # fuera del largo de la bandeja
+HANG_D = 4.0
+
+# Chapa de impacto del agua, plano ALT-INC001-12-02 [P] ----------------------
+SPLASH_T = 2.0
+SPLASH_BACK = [(-47.5, 40.0), (47.5, 40.0), (105.0, 275.0), (-105.0, 275.0)]
+SPLASH_WING = [(47.5, 40.0), (217.5, 0.0), (217.5, 210.0), (115.0, 275.0), (105.0, 275.0)]
+SPLASH_INSET = 8.0  # [E] distancia del respaldo a la punta de la base
+SPLASH_EDGE_Z = 61.0  # [U] borde inferior del respaldo, como quedó en el dibujo
+
+# Posición en la cámara ------------------------------------------------------
+# [E] A escala del plano ALT-INC001-00 (corte A-A): al fondo, largo a lo ancho.
+MODULE_X = 235.0
+MODULE_Y = 115.0
+MODULE_Z = 0.0
+
+# Alturas del apilado, desde arriba ------------------------------------------
+Z_L_TOP = L_SUPPORT_Z + L_T
+Z_PAN = Z_L_TOP + PAN_OVER_L
+Z_TOP = Z_PAN + PAN_H
+Z_DIFF = Z_PAN - DIFF_T
+Z_GRAPHITE = Z_DIFF - GRAPHITE_T
+Z_HEATER = Z_GRAPHITE - HEATER_T
+Z_BACK = Z_HEATER - BACK_T
+Z_FLANGE = Z_HEATER - BACK_FLANGE
+Z_WOOL = Z_FLANGE - WOOL_T
+Z_TRAY = Z_WOOL - TRAY_T
+L_Y = PAN_BASE_W / 2 + L_GAP  # cara interior del ala vertical
+HANG_Y = L_Y + L_T - L_LEG / 2
+
+SCREW_POINTS = [(sx * SCREW_X, sy * SCREW_Y) for sx in (-1, 1) for sy in (-1, 1)]
+KLIXON_HOLES = [(KLIXON_X, s * KLIXON_HOLE_SPACING / 2) for s in (-1, 1)]
+HANG_POINTS = [(sx * HANG_X, sy * HANG_Y) for sx in (-1, 1) for sy in (-1, 1)]
+
+
+def box(length, width, height, z, cx=0.0, cy=0.0):
+    return Part.makeBox(length, width, height,
+                        App.Vector(cx - length / 2, cy - width / 2, z))
+
+
+def cyl(diameter, height, x, y, z):
+    return Part.makeCylinder(diameter / 2, height, App.Vector(x, y, z))
+
+
+def slot(length, diameter, height, x, y, z):
+    """Agujero ovalado a lo largo de X."""
+    body = box(length - diameter, diameter, height, z, x, y)
+    for s in (-1, 1):
+        body = body.fuse(cyl(diameter, height, x + s * (length - diameter) / 2, y, z))
+    return body.removeSplitter()
+
+
+def make_diffuser():
+    shape = box(DIFF_L, DIFF_W, DIFF_T, Z_DIFF)
+    for x, y in SCREW_POINTS:
+        shape = shape.cut(cyl(SCREW_TAP_DRILL, DIFF_T, x, y, Z_DIFF))
+    for x, y in KLIXON_HOLES:
+        shape = shape.cut(cyl(KLIXON_TAP_DRILL, 4.0, x, y, Z_DIFF))
+    return shape
+
+
+def make_backplate():
+    web = box(BACK_L, DIFF_W, BACK_T, Z_BACK)
+    for s in (-1, 1):
+        web = web.fuse(box(BACK_L, BACK_T, BACK_FLANGE, Z_FLANGE,
+                           cy=s * (DIFF_W - BACK_T) / 2))
+    web = web.removeSplitter()
+    for x, y in SCREW_POINTS:
+        if x < 0:
+            web = web.cut(slot(SLOT_LEN, SCREW_CLEAR, BACK_T, x, y, Z_BACK))
+        else:
+            web = web.cut(cyl(SCREW_CLEAR, BACK_T, x, y, Z_BACK))
+    for s in (-1, 1):
+        web = web.cut(box(LEAD_HOLE_LX, LEAD_HOLE_LY, BACK_T, Z_BACK, cx=s * LEAD_HOLE_X))
+    return web
+
+
+def make_bushings():
+    return [cyl(BUSH_OD, BUSH_H, x, y, Z_HEATER).cut(cyl(SCREW_CLEAR, BUSH_H, x, y, Z_HEATER))
+            for x, y in SCREW_POINTS]
+
+
+def make_screws():
+    screws = []
+    for x, y in SCREW_POINTS:
+        shank = cyl(SCREW_D, SCREW_LEN, x, y, Z_BACK - 1.2)
+        washers = cyl(10.0, 1.2, x, y, Z_BACK - 1.2).cut(cyl(SCREW_CLEAR, 1.2, x, y, Z_BACK - 1.2))
+        head = cyl(8.5, 5.0, x, y, Z_BACK - 6.2)
+        screws.append(shank.fuse(head).fuse(washers).removeSplitter())
+    return screws
+
+
+def make_klixon():
+    top = Z_DIFF
+    flange = box(8.0, KLIXON_HOLE_SPACING + 7.0, 0.5, top - 0.5, KLIXON_X, 0)
+    body = cyl(KLIXON_BODY_D, KLIXON_BODY_H, KLIXON_X, 0, top - KLIXON_BODY_H)
+    return body.fuse(flange).removeSplitter()
+
+
+def make_tray():
+    outer = box(TRAY_L, TRAY_W, TRAY_T + TRAY_RIM, Z_TRAY)
+    inner = box(TRAY_L - 2 * TRAY_T, TRAY_W - 2 * TRAY_T, TRAY_RIM, Z_WOOL)
+    shape = outer.cut(inner)
+    for x, y in HANG_POINTS:
+        shape = shape.cut(cyl(HANG_D + 0.5, TRAY_T, x, y, Z_TRAY))
+    return shape
+
+
+def make_l_profiles():
+    profiles = []
+    for s in (-1, 1):
+        horizontal = box(L_LENGTH, L_LEG, L_T, L_SUPPORT_Z, cy=s * (L_Y + L_T - L_LEG / 2))
+        vertical = box(L_LENGTH, L_T, L_LEG, L_SUPPORT_Z, cy=s * (L_Y + L_T / 2))
+        shape = horizontal.fuse(vertical).removeSplitter()
+        for x, y in HANG_POINTS if WITH_CRADLE else []:
+            if y * s > 0:
+                shape = shape.cut(cyl(HANG_D + 0.5, L_T, x, y, L_SUPPORT_Z))
+        profiles.append(shape)
+    return profiles
+
+
+def make_hangers():
+    hangers = []
+    for x, y in HANG_POINTS:
+        rod = cyl(HANG_D, Z_L_TOP - (Z_TRAY - 8.0), x, y, Z_TRAY - 8.0)
+        parts = [cyl(8.0, 3.0, x, y, Z_L_TOP),  # cabeza sobre el ala del perfil
+                 cyl(8.0, 3.2, x, y, L_SUPPORT_Z - 3.2),  # tuerca bajo el perfil
+                 cyl(8.0, 3.2, x, y, Z_WOOL),  # tuerca sobre la cuna
+                 cyl(8.0, 3.2, x, y, Z_TRAY - 3.2)]  # tuerca bajo la cuna
+        for part in parts:
+            rod = rod.fuse(part)
+        hangers.append(rod.removeSplitter())
+    return hangers
+
+
+def make_blocks():
+    return [box(BLOCK_L, DIFF_W + 10, WOOL_T, Z_WOOL, cx=s * BLOCK_X) for s in (-1, 1)]
+
+
+def make_wool(hard_parts):
+    lower = box(BACK_L + 10, DIFF_W + 10, WOOL_T, Z_WOOL)
+    upper = box(BACK_L, DIFF_W - 2 * BACK_T, BACK_FLANGE - BACK_T, Z_FLANGE)
+    wool = lower.fuse(upper)
+    for part in hard_parts:
+        wool = wool.cut(part)
+    return wool.removeSplitter()
+
+
+def pan_loft(base_l, base_w, top_l, top_w, z0, z1):
+    wires = []
+    for length, width, z in ((base_l, base_w, z0), (top_l, top_w, z1)):
+        wires.append(Part.makePolygon([
+            App.Vector(sx * length / 2, sy * width / 2, z)
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]))
+    return Part.makeLoft(wires, True, True)
+
+
+def pan_size_at(height):
+    f = height / PAN_H
+    return (PAN_BASE_L + (PAN_TOP_L - PAN_BASE_L) * f,
+            PAN_BASE_W + (PAN_TOP_W - PAN_BASE_W) * f)
+
+
+def make_pan():
+    outer = pan_loft(PAN_BASE_L, PAN_BASE_W, PAN_TOP_L, PAN_TOP_W, Z_PAN, Z_TOP)
+    l0, w0 = pan_size_at(PAN_T)
+    inner = pan_loft(l0 - 2 * PAN_T, w0 - 2 * PAN_T,
+                     PAN_TOP_L - 2 * PAN_T, PAN_TOP_W - 2 * PAN_T, Z_PAN + PAN_T, Z_TOP)
+    return outer.cut(inner)
+
+
+def make_water():
+    l0, w0 = pan_size_at(PAN_T)
+    l1, w1 = pan_size_at(WATER_LEVEL)
+    return pan_loft(l0 - 2 * PAN_T, w0 - 2 * PAN_T, l1 - 2 * PAN_T, w1 - 2 * PAN_T,
+                    Z_PAN + PAN_T, Z_PAN + WATER_LEVEL)
+
+
+def make_splash_plate():
+    """Chapa de impacto plegada: respaldo en la punta +X, alas hacia -X."""
+    x_back = PAN_BASE_L / 2 - SPLASH_INSET
+    z0 = SPLASH_EDGE_Z - SPLASH_BACK[0][1]
+
+    def face(points):
+        pts = [App.Vector(*p) for p in points]
+        return Part.Face(Part.makePolygon(pts + [pts[0]]))
+
+    back = face([(x_back, u, z0 + v) for u, v in SPLASH_BACK]).extrude(App.Vector(SPLASH_T, 0, 0))
+    solids = [back]
+    fu, fv = SPLASH_WING[0]
+    tu, tv = SPLASH_WING[-1]
+    length = math.hypot(tu - fu, tv - fv)
+    au, av = (tu - fu) / length, (tv - fv) / length  # eje de plegado
+    nu, nv = av, -au  # normal al eje dentro del desarrollo, hacia afuera
+    for side in (-1, 1):
+        points = []
+        for u, v in SPLASH_WING:
+            s = (u - fu) * au + (v - fv) * av
+            d = (u - fu) * nu + (v - fv) * nv
+            points.append((x_back - d, side * (fu + s * au), z0 + fv + s * av))
+        normal = App.Vector(0, side * nu, nv)
+        solids.append(face(points).extrude(normal * SPLASH_T))
+    return Part.makeCompound(solids)
+
+
+def build_parts():
+    """Lista de (nombre, etiqueta, material, forma, color, transparencia)."""
+    backplate = make_backplate()
+    screws = make_screws()
+    klixon = make_klixon()
+    blocks = make_blocks() if WITH_CRADLE else []
+    steel, inox, alu = (0.45, 0.47, 0.50), (0.75, 0.76, 0.78), (0.80, 0.82, 0.85)
+    parts = [
+        ("bandeja_agua", "Bandeja de aluminio %gx%gx%g (apoyada, removible)" % (PAN_TOP_L, PAN_TOP_W, PAN_H),
+         "Comercial, plano ALT-INC001-12-00; base %gx%g [E]" % (PAN_BASE_L, PAN_BASE_W),
+         make_pan(), (0.86, 0.86, 0.88), 55),
+        ("agua_referencia", "Agua (referencia)", "Nivel %g mm" % WATER_LEVEL,
+         make_water(), (0.25, 0.55, 0.90), 70),
+        ("chapa_impacto", "Chapa de impacto del agua", "Aluminio 2 mm, plano ALT-INC001-12-02",
+         make_splash_plate(), (0.78, 0.80, 0.84), 30),
+        ("difusor", "Difusor de aluminio %gx%gx%g" % (DIFF_L, DIFF_W, DIFF_T),
+         "Aluminio 6061/6063; cara superior lijada plana", make_diffuser(), alu, 0),
+        ("grafito", "Lámina de grafito flexible %g mm" % GRAPHITE_T, "Grafito flexible",
+         box(HEATER_L, HEATER_W, GRAPHITE_T, Z_GRAPHITE), (0.15, 0.15, 0.17), 0),
+        ("resistencia", "Resistencia plana 200 W %gx%g" % (HEATER_L, HEATER_W),
+         "Espesor %g [S]; cables centrados en los lados cortos, con enchufe a la toma de la carcasa" % HEATER_T,
+         box(HEATER_L, HEATER_W, HEATER_T, Z_HEATER), (0.85, 0.35, 0.15), 0),
+        ("contraplaca", "Contraplaca de acero en U %g mm" % BACK_T,
+         "Acero %g mm, pestañas %g mm hacia abajo, paso de cables en cada punta" % (BACK_T, BACK_FLANGE),
+         backplate, steel, 0),
+        ("klixon", "Klixon KSD301 120-150 °C", "En serie con la resistencia", klixon,
+         (0.10, 0.10, 0.10), 0),
+    ]
+    if WITH_CRADLE:
+        wool = make_wool([backplate, klixon] + screws + blocks)
+        parts.append(("cuna", "Cuna colgante (chapa de cierre con borde)", "Acero %g mm" % TRAY_T,
+                      make_tray(), steel, 0))
+        parts.append(("lana_ceramica", "Lana cerámica", "Manta de fibra cerámica", wool,
+                      (0.95, 0.93, 0.85), 60))
+    for i, shape in enumerate(make_l_profiles(), 1):
+        parts.append(("perfil_L_%d" % i, "Perfil L plegado %gx%g" % (L_LEG, L_LEG),
+                      "Ala horizontal a %g mm del piso" % L_SUPPORT_Z,
+                      shape, (0.55, 0.57, 0.60), 0))
+    for i, shape in enumerate(make_hangers() if WITH_CRADLE else [], 1):
+        parts.append(("tensor_M4_%d" % i, "Tensor M4 inox con tuercas", "Regula la altura de la cuna",
+                      shape, inox, 0))
+    for i, shape in enumerate(make_bushings(), 1):
+        parts.append(("buje_%d" % i, "Buje limitador Ø%g x %.1f" % (BUSH_OD, BUSH_H),
+                      "Acero o aluminio; alto = resistencia + grafito - 0,2", shape, inox, 0))
+    for i, shape in enumerate(screws, 1):
+        parts.append(("tornillo_M5_%d" % i, "Tornillo M5x%g inox con Belleville" % SCREW_LEN,
+                      "Inox A2", shape, inox, 0))
+    for i, shape in enumerate(blocks, 1):
+        parts.append(("taco_%d" % i, "Taco rígido aislante", "Silicato de calcio o fibrocemento",
+                      shape, (0.70, 0.66, 0.58), 0))
+    return parts
+
+
+def chamber_origin():
+    return App.Vector(MODULE_X, MODULE_Y, MODULE_Z)
+
+
+def add_to_document(doc, parent=None, origin=App.Vector(0, 0, 0), group_name="fuente_calor"):
+    """Agrega el módulo como App::Part; reemplaza uno anterior del mismo nombre."""
+    old = doc.getObject(group_name)
+    if old is not None:
+        for child in list(old.Group):
+            doc.removeObject(child.Name)
+        doc.removeObject(group_name)
+    group = doc.addObject("App::Part", group_name)
+    group.Label = "Fuente de calor: módulo calefactor + bandeja de agua"
+    for prop, value in (
+        ("Familia", "Fuente de calor"),
+        ("Descripcion", "Resistencia plana apretada entre difusor y contraplaca; cuelga de dos perfiles L; "
+                        "la bandeja apoya por peso sobre el difusor"),
+        ("Fuente", "fuente_calor.py / FUENTE_CALOR_HANDOFF.md / planos ALT-INC001-12"),
+        ("PendienteMedicion", "Huella de la base de la bandeja, espesor de la resistencia, espesor y largo de "
+                              "los perfiles L, distancia al fondo"),
+    ):
+        group.addProperty("App::PropertyString", prop, "Identificación")
+        setattr(group, prop, value)
+    group.addProperty("App::PropertyLength", "AlturaBordeBandeja", "Posicionamiento")
+    group.AlturaBordeBandeja = Z_TOP
+    group.addProperty("App::PropertyLength", "LuzAlPiso", "Posicionamiento")
+    group.LuzAlPiso = Z_TRAY
+    if parent is not None:
+        parent.addObject(group)
+    for name, label, material, shape, color, transparency in build_parts():
+        obj = doc.addObject("Part::Feature", "fc_" + name)
+        obj.Label = label
+        moved = shape.copy()
+        moved.translate(origin)
+        obj.Shape = moved
+        obj.addProperty("App::PropertyString", "Material", "Identificación")
+        obj.Material = material
+        group.addObject(obj)
+        if obj.ViewObject is not None:
+            obj.ViewObject.ShapeColor = color
+            obj.ViewObject.Transparency = transparency
+            obj.ViewObject.LineColor = (0.18, 0.18, 0.18)
+    doc.recompute()
+    return group
+
+
+# DXF de corte ---------------------------------------------------------------
+class Dxf:
+    """DXF R12 mínimo: líneas, círculos, arcos y texto."""
+
+    def __init__(self):
+        self.rows = []
+
+    def _add(self, *pairs):
+        for code, value in pairs:
+            self.rows.append("%d\n%s" % (code, value))
+
+    def line(self, x1, y1, x2, y2, layer="CORTE"):
+        self._add((0, "LINE"), (8, layer), (10, x1), (20, y1), (11, x2), (21, y2))
+
+    def rect(self, x1, y1, x2, y2, layer="CORTE"):
+        for a, b in (((x1, y1), (x2, y1)), ((x2, y1), (x2, y2)), ((x2, y2), (x1, y2)), ((x1, y2), (x1, y1))):
+            self.line(a[0], a[1], b[0], b[1], layer)
+
+    def circle(self, x, y, d, layer="CORTE"):
+        self._add((0, "CIRCLE"), (8, layer), (10, x), (20, y), (40, d / 2))
+
+    def slot(self, x, y, length, d, layer="CORTE"):
+        h = (length - d) / 2
+        self.line(x - h, y + d / 2, x + h, y + d / 2, layer)
+        self.line(x - h, y - d / 2, x + h, y - d / 2, layer)
+        self._add((0, "ARC"), (8, layer), (10, x + h), (20, y), (40, d / 2), (50, -90), (51, 90))
+        self._add((0, "ARC"), (8, layer), (10, x - h), (20, y), (40, d / 2), (50, 90), (51, 270))
+
+    def text(self, x, y, value, height=3.0, layer="NOTAS"):
+        self._add((0, "TEXT"), (8, layer), (10, x), (20, y), (40, height), (1, value))
+
+    def save(self, path):
+        with open(path, "w", encoding="ascii", errors="replace") as fh:
+            fh.write("0\nSECTION\n2\nENTITIES\n" + "\n".join(self.rows) + "\n0\nENDSEC\n0\nEOF\n")
+
+
+def backplate_flat_width():
+    setback = BACK_BEND_R + BACK_T
+    allowance = math.pi / 2 * (BACK_BEND_R + BACK_K * BACK_T)
+    web = DIFF_W - 2 * setback
+    return web + 2 * (BACK_FLANGE - setback) + 2 * allowance, web / 2 + allowance / 2
+
+
+def export_dxf(out_dir=OUT_DIR):
+    os.makedirs(out_dir, exist_ok=True)
+    paths = []
+
+    d = Dxf()
+    d.rect(-DIFF_L / 2, -DIFF_W / 2, DIFF_L / 2, DIFF_W / 2)
+    for x, y in SCREW_POINTS:
+        d.circle(x, y, SCREW_TAP_DRILL)
+    for x, y in KLIXON_HOLES:
+        d.circle(x, y, KLIXON_TAP_DRILL, "CIEGOS")
+    d.rect(-HEATER_L / 2, -HEATER_W / 2, HEATER_L / 2, HEATER_W / 2, "REFERENCIA")
+    d.text(-DIFF_L / 2, DIFF_W / 2 + 12, "DIFUSOR Al 6061/6063 %gx%gx%g - vista desde abajo" % (DIFF_L, DIFF_W, DIFF_T))
+    d.text(-DIFF_L / 2, DIFF_W / 2 + 6, "4x broca %.1f pasante, rosca M5 / 2x broca %.1f ciego 4 mm, rosca M3 (klixon)"
+           % (SCREW_TAP_DRILL, KLIXON_TAP_DRILL))
+    paths.append(os.path.join(out_dir, "difusor.dxf"))
+    d.save(paths[-1])
+
+    width, bend_y = backplate_flat_width()
+    d = Dxf()
+    d.rect(-BACK_L / 2, -width / 2, BACK_L / 2, width / 2)
+    for s in (-1, 1):
+        d.line(-BACK_L / 2, s * bend_y, BACK_L / 2, s * bend_y, "PLEGADO")
+        d.rect(s * LEAD_HOLE_X - LEAD_HOLE_LX / 2, -LEAD_HOLE_LY / 2,
+               s * LEAD_HOLE_X + LEAD_HOLE_LX / 2, LEAD_HOLE_LY / 2)
+    for x, y in SCREW_POINTS:
+        if x < 0:
+            d.slot(x, y, SLOT_LEN, SCREW_CLEAR)
+        else:
+            d.circle(x, y, SCREW_CLEAR)
+    d.text(-BACK_L / 2, width / 2 + 12, "CONTRAPLACA acero %g mm - desarrollo %gx%.1f" % (BACK_T, BACK_L, width))
+    d.text(-BACK_L / 2, width / 2 + 6, "2 plegados 90 grados hacia abajo, radio int. %g, K=%g: ajustar a la plegadora"
+           % (BACK_BEND_R, BACK_K))
+    d.text(-BACK_L / 2, width / 2 + 18, "2 pasos de cable %gx%g: redondear esquinas y poner pasacable" % (LEAD_HOLE_LX, LEAD_HOLE_LY))
+    paths.append(os.path.join(out_dir, "contraplaca_desarrollo.dxf"))
+    d.save(paths[-1])
+    return paths
+
+
+def build_standalone():
+    os.makedirs(OUT_DIR, exist_ok=True)
+    doc = App.newDocument("fuente_calor_modulo")
+    add_to_document(doc)
+    fcstd = os.path.join(OUT_DIR, "fuente_calor_modulo.FCStd")
+    step = os.path.join(OUT_DIR, "fuente_calor_modulo.step")
+    Part.export([o for o in doc.Objects if o.TypeId == "Part::Feature"], step)
+    doc.saveAs(fcstd)
+    return [fcstd, step] + export_dxf()
+
+
+if __name__ == "__main__":
+    for path in build_standalone():
+        print(path)
