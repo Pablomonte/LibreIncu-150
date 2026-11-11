@@ -369,7 +369,7 @@ def add_to_document(doc, parent=None, origin=App.Vector(0, 0, 0), group_name="fu
 
 # DXF de corte ---------------------------------------------------------------
 class Dxf:
-    """DXF R12 mínimo: líneas y texto."""
+    """DXF R12 mínimo: líneas, arcos, círculos y texto."""
 
     def __init__(self):
         self.rows = []
@@ -384,6 +384,24 @@ class Dxf:
     def rect(self, x1, y1, x2, y2, layer="CORTE"):
         for a, b in (((x1, y1), (x2, y1)), ((x2, y1), (x2, y2)), ((x2, y2), (x1, y2)), ((x1, y2), (x1, y1))):
             self.line(a[0], a[1], b[0], b[1], layer)
+
+    def edges(self, edges, layer="CORTE"):
+        """Líneas, arcos y círculos de un contorno de FreeCAD en el plano XY."""
+        for e in edges:
+            curve = e.Curve
+            if isinstance(curve, Part.Circle):
+                c, r = curve.Center, curve.Radius
+                if e.isClosed():
+                    self._add((0, "CIRCLE"), (8, layer), (10, c.x), (20, c.y), (40, r))
+                    continue
+                p0, p1 = e.valueAt(e.FirstParameter), e.valueAt(e.LastParameter)
+                if curve.Axis.z < 0:  # el DXF dibuja los arcos en sentido antihorario
+                    p0, p1 = p1, p0
+                a0, a1 = (math.degrees(math.atan2(p.y - c.y, p.x - c.x)) % 360 for p in (p0, p1))
+                self._add((0, "ARC"), (8, layer), (10, c.x), (20, c.y), (40, r), (50, a0), (51, a1))
+            else:
+                p0, p1 = e.Vertexes[0].Point, e.Vertexes[-1].Point
+                self.line(p0.x, p0.y, p1.x, p1.y, layer)
 
     def text(self, x, y, value, height=3.0, layer="NOTAS"):
         self._add((0, "TEXT"), (8, layer), (10, x), (20, y), (40, height), (1, value))
