@@ -223,3 +223,10 @@ Conocido, no corregido: las lengüetas del deflector (500 mm) se meten en el lat
 - `Deflector_Aire.dxf` lo escribe `export_deflector_dxf()` de `LibreIncu_Rediseno_Despiece.py` (también al correr `build()`).
 - Borrados (recuperables del primer commit): `libreincu_redesign.py` y sus envoltorios, `Deflector_Aire*.step`, los respaldos `*.antes-v3*`, `fuente_calor/antes-v3/` y `_conHumidificador_deflector50-20.FCStd`. Las referencias a esos archivos en §14–§14.1 son históricas.
 - Quedan del generador anterior, sin fuente: `LibreIncu_Rediseno.step` y `LibreIncu_Rediseno_Layout.step` (diseño previo a v3).
+
+### 14.4 Paredes de referencia (2026-11-11)
+
+- `make_chamber()` dibuja fondo, puerta, laterales y piso de 3 mm **por fuera** de 0..470 × 0..500 × 0..970; la plantilla los tenía hacia adentro. `fuente_calor.py` apoya soportes y perfiles L en X = 0 y 470.
+- Desaparece el solape de las lengüetas del deflector. La contraplaca queda a 8,5 mm del piso.
+- Único choque restante: las orejas del carro entran 1,7 mm en el lateral derecho (husillo a 15 mm del lateral, punta de la oreja a 16,7 mm del eje). Falta medir la unidad real.
+- Pin del TRIAC: GPIO14 según `Proyecto-Incubadora/src/embedded/libs/credentials.lua` (resuelve la discrepancia del §1).
