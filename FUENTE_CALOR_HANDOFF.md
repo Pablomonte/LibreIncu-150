@@ -231,15 +231,14 @@ Conocido, no corregido: las lengüetas del deflector (500 mm) se meten en el lat
 - Único choque restante: las orejas del carro entran 1,7 mm en el lateral derecho (husillo a 15 mm del lateral, punta de la oreja a 16,7 mm del eje). Falta medir la unidad real.
 - Pin del TRIAC: GPIO14 según `Proyecto-Incubadora/src/embedded/libs/credentials.lua` (resuelve la discrepancia del §1).
 
-### 14.5 Carro nuevo (2026-11-11)
+### 14.5 Carro y finales de carrera (2026-11-11)
 
-- **[U]** Alma en el plano del husillo (ranura alineada) y orejas hacia el fondo para que los dedos pisen los finales de carrera.
-- `make_carriage()` ya no usa `carro_portatuercas_corredera.FCStd`. Desarrollo en `carro_desarrollo.dxf` (`export_carriage_dxf()`): alma u 90–118 × ±46, brazo de la ranura u 70–90 × ±12, ranura de 8 con el perno entre u 78 y 110, orejas de 22 mm con eje en v = ±35, torsión de 90° entre u 90 y 52 (38 mm), anillo de la T8 en u = 40 (agujero Ø10,5 + 4 × Ø2 en cuadro de 12,8), dedos de 7 mm hasta u = 15. Cotas de la chapa **[S]** salvo las del anillo, que vienen de la chapa anterior.
-- Verificado: carro en un solo sólido, volumen igual al del desarrollo; 3,9 mm de luz al lateral; sin choques salvo el perno anclado en la cuna de la bandeja 3 (como antes).
-- Recorrido: −30° (tope del plano) a +18° (tuerca inferior contra el KP08 de abajo; antes +20,9°). El carro sube 90 mm y baja 56 mm.
-- Finales de carrera (foto de Pablo): V-156-1C25 de plano contra el lateral derecho, detrás del husillo (y 0,5–16,4). Cuerpo de la serie V-15 (10,3 × 15,9 × 27,8); palanca, rodillo Ø4,8, 7 mm de rodillo libre y 2 mm de carrera hasta conmutar son **[S]**. `make_limit_switches()` reemplaza las posiciones a mano.
-  - Dedos de 7 mm corridos 7,5 mm hacia el lateral (sobre el rodillo) y alargados hasta y = 4.
-  - Abajo: cuerpo 1 mm sobre la base del KP08 inferior; conmuta con el carro 33 mm abajo (bandeja a +10,6°, el tope mecánico es +18°).
-  - Arriba: conmuta en el tope de −30° del plano del INTI (carro 90 mm arriba).
-  - Verificado: en cada punto de conmutación el dedo pisa el rodillo 2 mm.
-- La animación (`animacion_exportar.py`) toma la ranura de `CARRIAGE_SLOT`; no se volvió a exportar.
+- **[U]** Se usa la chapa original `carro_portatuercas_corredera.FCStd` sin cambiar medidas. Se agrega una torsión: el cuello de cada oreja (|fy| 17–31 del desarrollo, ancho 57,1–68) se tuerce 90° sobre el eje de la oreja (fx = 68) y la oreja se pliega 90° hacia el fondo. En planta, el eje de las orejas queda en el plano de la ranura; ese plano pasa por el husillo (alma en x 453,4–456,6), así que los anillos quedan centrados en él.
+  - **[S]** largo de la torsión (14 mm) y sección rectangular del cuello (se pierden los redondeos; el volumen igual coincide con la chapa plana).
+  - Orejas en z 680,8–749,2, como en la chapa original. La ranura lleva el perno entre y 65,8 y 118,8.
+- **[U]** Finales de carrera ubicados por el centro del rodillo: el de abajo a 40 mm del fondo y 350 mm del techo (z 620); el de arriba a 110 mm del techo (z 860), con y = 40 **[S]**. Cuerpo V-15 contra el lateral, detrás del husillo (y 0,5–16,4); palanca hasta el rodillo **[S]**. Los pisan las orejas.
+- Verificado (bandeja 3 con radio de perno 180 **[S]**):
+  - Abajo conmuta a +19,6° (carro −60,4 mm); el tope mecánico es +20,9° (tuerca contra el KP08 de abajo).
+  - Arriba conmuta a −37,8° (carro +110,4 mm); el perno llega al final de la ranura a −38,3°. Esto pasa el tope de 30° del plano del INTI que usa la animación (`MAX_ANGLE`).
+  - En los dos puntos la oreja pisa el rodillo 2 mm (carrera previa **[S]**). Carro a 4 mm del lateral; sin choques salvo el perno anclado en la cuna de la bandeja 3.
+- El desarrollo del carro sigue siendo `carro_portatuercas_corredera-Body.dxf`; falta marcar las zonas de torsión.
