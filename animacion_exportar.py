@@ -34,7 +34,7 @@ HTML_PATH = os.path.join(OUT_DIR, "rotacion_bandejas.html")
 TEMPLATE_PATH = os.path.join(BASE_DIR, "animacion_plantilla.html")
 THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
 
-MAX_ANGLE = 30.0  # plano ALT-INC001-00 del INTI: 25° y 30°
+MAX_ANGLE = 45.0  # tope de búsqueda; el giro lo cortan los finales de carrera
 CLEARANCE = 0.5  # mm entre tuerca y soporte KP08 al fijar el límite
 TESSELLATION = 0.4  # mm
 CARRIAGE = "carro_plegado_corredera_perno"
@@ -160,11 +160,16 @@ def kinematics(doc, groups):
         z = pin_arm[0] * math.sin(rad) + pin_arm[1] * math.cos(rad)
         return pivot[0] + y, z - pin_arm[1]
 
+    trip_low, trip_high = gen.limit_switch_trips()
+
     def limit(sign):
-        theta, reason = 0.0, "tope de %g° del plano del INTI" % MAX_ANGLE
+        theta, reason = 0.0, "tope de búsqueda de %g°" % MAX_ANGLE
         while theta < MAX_ANGLE:
             nxt = round(theta + 0.1, 1)
             pin_y, lift = pose(sign * nxt)
+            if not trip_low < lift < trip_high:
+                reason = "conmuta el final de carrera"
+                break
             if carriage_box.ZMin + lift < lower.ZMax + CLEARANCE:
                 reason = "la tuerca inferior llega al soporte KP08 de abajo"
                 break
