@@ -85,8 +85,9 @@ def main():
         return
     cmd = args.pop(0)
     if cmd == "ping":
-        print(ping() or "sin respuesta")
-        return
+        res = ping()
+        print(res or "sin respuesta")
+        sys.exit(0 if res else 1)
     if cmd == "launch":
         if not ping():
             subprocess.Popen([APPIMAGE, STARTUP], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
