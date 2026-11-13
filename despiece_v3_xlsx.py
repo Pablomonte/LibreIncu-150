@@ -49,7 +49,7 @@ row("Carcasa", "Pintura", None, "", "", E_CARC, "V1", "", None, None, "Sin canti
 row("Carcasa", "Sellador y pegamento", None, "", "Sin siliconas acéticas cerca de la fuente de calor", E_CARC, "V1", "", None, None, "Sin cantidad")
 
 sec("Estructura y bandejas")
-row("Estructura", "Soporte de bandeja nacedora", 2, "u", "Perfil L 20 x 20 x 3,2, 420 mm (ALT-INC001-02-02 partido en dos); a 55 mm del piso", E_EST, "CAD / INTI 02-02", "", None, None, "También sostienen los perfiles L de la budinera")
+row("Estructura", "Soporte de bandeja nacedora", 2, "u", "Perfil L 20 x 20 x 3,2, 420 mm; a 55 mm del piso", E_EST, "CAD", "", None, None, "También sostienen los perfiles L de la budinera")
 row("Estructura", "Bandeja nacedora (piso)", 1, "u", "Chapa galvanizada: lateral 0,9 mm + fondo 0,3 mm", E_EST, "INTI 11-00", "", None, None, "V1 decía 8 bandejas nacedoras: parece cantidad de lote")
 row("Bandejas", "Chapa ranurada de bandeja", 3, "u", "Chapa galvanizada 0,3 mm; DXF chapa_ranurada_bandeja.dxf", E_EST, "CAD", "", None, None, "V1 decía 30 bandejas hueveras: parece cantidad de lote")
 row("Bandejas", "Malla de bandeja", 3, "u", "Malla electrosoldada galvanizada 25 x 25 x Ø2, a medida de bandeja", E_EST, "INTI 09-02", "", None, None, "V1: 'tejido alambre' 20 (sin unidad)")
@@ -94,7 +94,7 @@ row("Humedad", "Chapa de impacto del agua", 1, "u", "Aluminio 2 mm; desarrollo 4
 row("Humedad", "Bomba de agua 12 V", 1, "u", "Comercial", E_CAL, "V1", ML + "bomba-presurizadora-kushiro-presion-25k-casa-rodante-color-negro-fase-electrica-12-vcc-frecuencia-1000/p/MLA19685226", 53600, 1, "")
 row("Humedad", "Electroválvula 12 V 1/2\"", 1, "u", "Comercial", E_CAL, "V1", ML + "valvula-solenoide-12v-rosca-macho-12-pulgada-para-riego/p/MLA2110445391", 30000, 1, "")
 row("Humedad", "Boquilla de niebla Ø6 (pack x3)", 1, "pack", "Comercial", E_CAL, "V1", ML + "boquilla-para-niebla-6mm-refrigeracion-sin-tee-06mm/up/MLAU396279771", 14016, 1, "")
-row("Humedad", "Ménsula del aspersor", 1, "u", "Sobre la carcasa", E_CAL, "V1", "", None, None, "V1: 'L para el aspersor'. Medida sin definir")
+row("Humedad", "Ménsula del aspersor", 1, "u", "Sobre la carcasa", E_CAL, "V1", "", None, None, "V1: 'L para el aspersor'. Reemplaza al INTI 12-03. Medida sin definir")
 row("Humedad", "Acople rápido macho 10 mm - hembra 6 mm", 1, "u", "Comercial", E_CAL, "V1", ML + "acople-rapido-neumatico-macho-10mm-conector-hembra-6mm/up/MLAU167120969", 5723, 1, "")
 row("Humedad", "Espiga 1/2\" rosca hembra", 1, "u", "Comercial", E_CAL, "V1", "", None, None, "")
 row("Humedad", "Manguera 10 mm", None, "m", "", E_CAL, "V1", "", None, None, "Sin largo. El INTI usa poliuretano 8 x 1,25, 700 mm")
