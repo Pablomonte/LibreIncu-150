@@ -63,7 +63,7 @@ gantt
 ## 3. Punto de partida (11/11/2026)
 
 - **Manual publicado:** `/home/pablo/repos/LibreIncu-150-manual/docs/index.md`. Dice "v1", solo cubre montaje. Las páginas `antes-de-fabricar.md`, `compra-y-corte.md`, `inventario.md`, `montaje-mecanico.md`, `instalacion-electrica.md`, `puesta-en-marcha.md` y `anexos.md` existen pero están vacías.
-- **CAD de referencia:** `LibreIncu_Rediseno_Despiece_conHumidificador.FCStd`. Tiene la misma geometría que `LibreIncu_Rediseno_Despiece.FCStd` regenerado.
+- **CAD de referencia:** `LibreIncu_Rediseno_Despiece_conHumidificador.FCStd`. Tiene la misma geometría que `LibreIncu_Rediseno_Despiece.FCStd` regenerado. (12/11: la fuente de v3 pasa a ser `LibreIncu_Rediseno_Despiece.FCStd`.)
   - Deflector (definido por Pablo, 11/11): pliegues de 50° y 20°. La parte superior va paralela al fondo de la carcasa y la inferior inclinada 20° hacia abajo. Su punto más bajo queda a 300 mm del piso, justo por encima de la chapa de impacto del agua (borde superior a 298 mm).
   - Corregido el 11/11 en `LibreIncu_Rediseno_Despiece_v3.FCStd` (generado por `LibreIncu_Rediseno_Despiece.py` + `fuente_calor.py`): z=300–446 mm, paño vertical a 60 mm del fondo, 4 mm sobre la chapa de impacto; la bandeja inferior pasa a 9,4 mm como mínimo en todo el recorrido. El original `_conHumidificador.FCStd` no se tocó. La inclinación de 20° del manual se mantiene; los pliegues todavía figuran como 60° y 30°.
 - **Lista de materiales:** `LibreIncu nuevo - Despiece V1.csv`. Total con precio: 646.497 $ por incubadora. Le falta:
@@ -108,7 +108,7 @@ Entregable: manual v3 con lista de materiales, tiempos por etapa y checklist de 
 - [x] Fusible térmico remachado en la punta +X de la budinera (solo junta goteo).
 - [ ] Verificar las medidas del fusible comprado contra el dibujo (KSD301A A313 de catálogo).
 - [x] Pasar los cambios a los generadores (`LibreIncu_Rediseno_Despiece.py`, `fuente_calor.py`): regenerar reproduce `_v3.FCStd`.
-- [ ] Declarar la fuente de v3: `LibreIncu_Rediseno_Despiece.FCStd` (salida del generador, versionada en git desde el 11/11). `_v3.FCStd` y `_conHumidificador.FCStd` quedan desactualizados (paredes de referencia adentro).
+- [x] Fuente de v3: `LibreIncu_Rediseno_Despiece.FCStd` (salida del generador, versionada en git desde el 11/11). `_v3.FCStd` y `_conHumidificador.FCStd` quedan desactualizados (paredes de referencia adentro).
 
 Terminado cuando: el FCStd no tiene interferencias y cada pendiente del handoff está resuelto o anotado como fuera de v3.
 
@@ -283,3 +283,4 @@ Las compras corren en paralelo desde el 11/11.
 | 11/11/2026 | Carro nuevo: alma en el plano del husillo, orejas torcidas hacia el fondo; recorrido −30° a +18°. Falta reubicar los finales de carrera. |
 | 11/11/2026 | Finales de carrera según la foto de Pablo: contra el lateral, los pisan los dedos del carro (+10,6° abajo, −30° arriba). |
 | 11/11/2026 | Carro: vuelve la chapa original, con torsión de las orejas. Finales de carrera por posición del rodillo: conmutan a +19,6° y −37,8°. |
+| 12/11/2026 | Fuente de v3: `LibreIncu_Rediseno_Despiece.FCStd`. Lista de materiales v3 en `LibreIncu_Despiece_v3.xlsx`. Rotación: 2 reed para posición + 2 V-156-1C25 para seguridad. |
