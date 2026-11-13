@@ -5,7 +5,6 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.worksheet.datavalidation import DataValidation
 
-SRC, DST = sys.argv[1], sys.argv[2]
 
 ML = "https://www.mercadolibre.com.ar/"
 ART = "https://articulo.mercadolibre.com.ar/"
@@ -33,9 +32,13 @@ row("Carcasa", "Placa inferior", 1, "u", "MDF melamina blanco 18 mm, 490 x 490; 
 row("Carcasa", "Placa lateral", 2, "u", "MDF melamina blanco 18 mm, 960 x 490; agujero Ø6,25 a 430 de abajo", E_CARC, "INTI 01-02", "", None, None, "")
 row("Carcasa", "Placa fondo", 1, "u", "MDF melamina blanco 18 mm, 995 x 490", E_CARC, "INTI 01-04", "", None, None, "")
 row("Carcasa", "Placa puerta", 1, "u", "MDF melamina blanco 18 mm, 995 x 490", E_CARC, "INTI 03-01", "", None, None, "")
-row("Carcasa", "Perfil U cuerpo (A y B)", 4, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 2 de 995 + 2 de 490", E_CARC, "INTI 01-05", "", None, None, "Reparto de largos A/B [S]: verificar en el plano")
-row("Carcasa", "Perfil L cuerpo (A, B y C)", 8, "u", "Chapa galvanizada 0,5 mm plegada; 4 A + 2 B + 2 C; largos 995 / 505 / 490", E_CARC, "INTI 01-06", "", None, None, "Reparto de largos A/B/C [S]: verificar en el plano")
-row("Carcasa", "Perfil U puerta (A y B)", 4, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 2 de 995 + 2 de 490", E_CARC, "INTI 03-02", "", None, None, "")
+row("Carcasa", "Perfil U cuerpo 995 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 995 mm", E_CARC, "INTI 01-05", "", None, None, "Reparto de largos A/B [S]: verificar en el plano")
+row("Carcasa", "Perfil U cuerpo 490 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 490 mm", E_CARC, "INTI 01-05", "", None, None, "Reparto de largos A/B [S]: verificar en el plano")
+row("Carcasa", "Perfil L cuerpo A", 4, "u", "Chapa galvanizada 0,5 mm plegada; 995 mm [S]", E_CARC, "INTI 01-06", "", None, None, "Reparto de largos A/B/C [S]: verificar en el plano")
+row("Carcasa", "Perfil L cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada; 505 mm [S]", E_CARC, "INTI 01-06", "", None, None, "Reparto de largos A/B/C [S]: verificar en el plano")
+row("Carcasa", "Perfil L cuerpo C", 2, "u", "Chapa galvanizada 0,5 mm plegada; 490 mm [S]", E_CARC, "INTI 01-06", "", None, None, "Reparto de largos A/B/C [S]: verificar en el plano")
+row("Carcasa", "Perfil U puerta 995 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 995 mm", E_CARC, "INTI 03-02", "", None, None, "")
+row("Carcasa", "Perfil U puerta 490 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 490 mm", E_CARC, "INTI 03-02", "", None, None, "")
 row("Carcasa", "Bisagra ficha 63 x 50 mm", 2, "u", "Comercial", E_CARC, "INTI 00", "", None, None, "V1 repetía 'Bisagras' dos veces")
 row("Carcasa", "Tirador rápido de tracción liviano", 1, "u", "Comercial (cierre de puerta)", E_CARC, "INTI 00", "", None, None, "")
 row("Carcasa", "Pata de goma Ø40 x 20 con arandela y autoperforante", 4, "u", "Comercial", E_CARC, "INTI 01-00", "", None, None, "")
@@ -68,7 +71,8 @@ row("Rotación", "Sensor magnético reed cableado (posición)", 2, "u", "Comerci
 row("Rotación", "Carro portatuercas / corredera", 1, "u", "Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas", E_ROT, "CAD", "", None, None, "Las orejas entran 1,7 mm en el lateral (pendiente)")
 row("Rotación", "Perno del carro", 1, "u", "Acero Ø8 (ranura de 8 mm)", E_ROT, "CAD", "", None, None, "Largo sin definir")
 row("Rotación", "Varilla de vínculo", 1, "u", "Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø8", E_ROT, "CAD", "", None, None, "Medida interpretada de '20x26cm': confirmar")
-row("Rotación", "Bujes y pernos de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "3 bujes + 3 pernos; medidas sin definir")
+row("Rotación", "Buje de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "Medidas sin definir")
+row("Rotación", "Perno de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "Medidas sin definir")
 row("Rotación", "Riel DIN 35 mm / chapa soporte motor", 1, "u", "Riel DIN 1 m", E_ROT, "V1", ML + "riel-din-1-metro-35mm-soporte-p-gabinete-pack-x10u-roker/p/MLA2130513234", 9978, 1, "El enlace es pack x10: elegir pack al comprar")
 
 sec("Aire")
@@ -94,7 +98,8 @@ row("Humedad", "Ménsula del aspersor", 1, "u", "Sobre la carcasa", E_CAL, "V1",
 row("Humedad", "Acople rápido macho 10 mm - hembra 6 mm", 1, "u", "Comercial", E_CAL, "V1", ML + "acople-rapido-neumatico-macho-10mm-conector-hembra-6mm/up/MLAU167120969", 5723, 1, "")
 row("Humedad", "Espiga 1/2\" rosca hembra", 1, "u", "Comercial", E_CAL, "V1", "", None, None, "")
 row("Humedad", "Manguera 10 mm", None, "m", "", E_CAL, "V1", "", None, None, "Sin largo. El INTI usa poliuretano 8 x 1,25, 700 mm")
-row("Humedad", "Abrazaderas 1/2\" y 3/8\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
+row("Humedad", "Abrazadera 1/2\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
+row("Humedad", "Abrazadera 3/8\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
 row("Humedad", "Kit de desagüe (aire acondicionado)", 1, "u", "Comercial", E_CAL, "V1", ML + "kit-para-desague-universal-aire-acond-split-58/up/MLAU3915315181", 10000, 1, "Desagote de la caja estanca de bomba y electroválvula")
 row("Humedad", "Caja estanca para bomba y electroválvula, con desagote", 1, "u", "Caja IP65, encima de la cámara; desagote en el punto más bajo con el kit de desagüe", E_CAL, "Pablo", "", None, None, "Nuevo. Medida según bomba y electroválvula")
 
@@ -115,7 +120,8 @@ row("Eléctrico", "Módulo relé 2 canales 5 V", 1, "u", "Comercial", E_ELEC, "V
 row("Eléctrico", "Puente H BTS7960", 1, "u", "Comercial", E_ELEC, "V1", ML + "driver-puente-h-bts7960-43a-motor-dc-para-arduino-raspberry/up/MLAU3893610927", 12000, 1, "")
 row("Eléctrico", "Sensor BME280", 1, "u", "Comercial", E_ELEC, "V1", ML + "modulo-sensor-bme280-presion-temperatura-humedad-arduino-5v/up/MLAU3925191885", 40000, 1, "Salen 15 trayendo de China")
 row("Eléctrico", "Cablecanal ranurado 20 x 20 (2 m)", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "cablecanal-ranurado-grueso--20x20mm--gris--2mts/up/MLAU158727130", 12708, 1, "")
-row("Eléctrico", "Cable 0,5 mm² + 0,75 mm²", None, "m", "", E_ELEC, "V1", "", None, None, "Sin largo")
+row("Eléctrico", "Cable 0,5 mm²", None, "m", "", E_ELEC, "V1", "", None, None, "Sin largo")
+row("Eléctrico", "Cable 0,75 mm²", None, "m", "", E_ELEC, "V1", "", None, None, "Sin largo")
 row("Eléctrico", "Termocontraible 6,4 mm (rollo 10 m)", 1, "rollo", "Comercial", E_ELEC, "COMPRAS", ML + "rollo-termocontraible-tacsa--64-mm-14--10-mtrs/up/MLAU621807312", None, None, "Nuevo en V1. Rinde para varias incubadoras")
 row("Eléctrico", "Conector plug 2,1 x 5,5 macho a bornera", 1, "u", "Comercial (conector de la fuente)", E_ELEC, "V1", ML + "adaptador-plug-macho-21x55-a-bornera-camaras-10-unidades/up/MLAU305287997", None, 10, "")
 row("Eléctrico", "Reflector LED 10 W 220 V", 1, "u", "Comercial (luz interior)", E_ELEC, "V1", ART + "MLA-862597264-reflector-led-10w-luz-fria-apto-exterior-800lm-_JM", 5818, 1, "Compras propone un listón T5 LED 30 cm: elegir uno")
@@ -130,7 +136,8 @@ row("Tornillería", "Tornillo cabeza en cruz M6 x 16", 6, "u", "", E_EST, "INTI 
 row("Tornillería", "Tornillo cabeza en cruz M6 x 12", 4, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
 row("Tornillería", "Tuerca hexagonal M6", 3, "u", "", E_EST, "INTI 00", "", None, None, "")
 row("Tornillería", "Arandela plana M6", 13, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
-row("Tornillería", "Tornillos KFL08 y KP08", 16, "u", "M4 [S]: 2 por soporte (6 KFL08 + 2 KP08)", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
+row("Tornillería", "Tornillo de soporte KFL08", 12, "u", "M4 [S]: 2 por soporte, 6 soportes", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
+row("Tornillería", "Tornillo de soporte KP08", 4, "u", "M4 [S]: 2 por soporte, 2 soportes", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
 row("Tornillería", "Tornillo autorroscante 2,9 x 9,5 (brida de la tuerca T8)", 8, "u", "4 por mitad de tuerca, en agujeros de Ø3 del carro; largo 9,5 [S]", E_ROT, "CAD", "", None, None, "Nuevo")
 row("Tornillería", "Precinto plástico 3,6 x 150", 4, "u", "", E_PM, "INTI 00", "", None, None, "")
 
@@ -176,7 +183,7 @@ for i, item in enumerate(R):
 assert not WEB, WEB
 
 
-def build():
+def build(SRC, DST):
     wb = openpyxl.load_workbook(SRC)
     if "Despiece v3" in wb.sheetnames:
         del wb["Despiece v3"]
@@ -263,4 +270,5 @@ def build():
     wb.save(DST)
 
 
-build()
+if __name__ == "__main__":
+    build(sys.argv[1], sys.argv[2])
