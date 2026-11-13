@@ -1,0 +1,223 @@
+"""Agrega la hoja 'Despiece v3' (y 'Notas v3') a una copia de LibreIncu nuevo.xlsx."""
+import sys
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Alignment
+from openpyxl.formatting.rule import FormulaRule
+from openpyxl.worksheet.datavalidation import DataValidation
+
+SRC, DST = sys.argv[1], sys.argv[2]
+
+ML = "https://www.mercadolibre.com.ar/"
+ART = "https://articulo.mercadolibre.com.ar/"
+
+# Etapas de fabricación (orden del manual)
+E_CARC = "1 Carcasa"
+E_EST = "2 Estructura y bandejas"
+E_ROT = "3 Rotación"
+E_AIRE = "4 Aire"
+E_CAL = "5 Calor y humedad"
+E_ELEC = "6 Tablero eléctrico"
+E_PM = "7 Puesta en marcha"
+
+# Cada fila: (módulo, ítem, cant, unidad, material / medida de corte, etapa, origen,
+#             enlace, precio compra, unidades x pack, notas)
+# origen: V1 = Despiece V1 · CAD = LibreIncu_Rediseno_Despiece.FCStd · INTI = planos ALT-INC001
+#         · COMPRAS = hoja Compras · [S] = supuesto, confirmar
+R = []
+def sec(name): R.append(name)
+def row(*a): R.append(a)
+
+sec("Carcasa")
+row("Carcasa", "Placa superior", 1, "u", "MDF melamina blanco 18 mm, 490 x 490; agujeros según plano", E_CARC, "INTI 01-01", "", None, None, "Medida corta [S]: el plano solo acota 490; confirmar")
+row("Carcasa", "Placa inferior", 1, "u", "MDF melamina blanco 18 mm, 490 x 490; 4 agujeros Ø8", E_CARC, "INTI 01-03", "", None, None, "")
+row("Carcasa", "Placa lateral", 2, "u", "MDF melamina blanco 18 mm, 960 x 490; agujero Ø6,25 a 430 de abajo", E_CARC, "INTI 01-02", "", None, None, "")
+row("Carcasa", "Placa fondo", 1, "u", "MDF melamina blanco 18 mm, 995 x 490", E_CARC, "INTI 01-04", "", None, None, "")
+row("Carcasa", "Placa puerta", 1, "u", "MDF melamina blanco 18 mm, 995 x 490", E_CARC, "INTI 03-01", "", None, None, "")
+row("Carcasa", "Perfil U cuerpo (A y B)", 4, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 2 de 995 + 2 de 490", E_CARC, "INTI 01-05", "", None, None, "Reparto de largos A/B [S]: verificar en el plano")
+row("Carcasa", "Perfil L cuerpo (A, B y C)", 8, "u", "Chapa galvanizada 0,5 mm plegada; 4 A + 2 B + 2 C; largos 995 / 505 / 490", E_CARC, "INTI 01-06", "", None, None, "Reparto de largos A/B/C [S]: verificar en el plano")
+row("Carcasa", "Perfil U puerta (A y B)", 4, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 2 de 995 + 2 de 490", E_CARC, "INTI 03-02", "", None, None, "")
+row("Carcasa", "Bisagra ficha 63 x 50 mm", 2, "u", "Comercial", E_CARC, "INTI 00", "", None, None, "V1 repetía 'Bisagras' dos veces")
+row("Carcasa", "Tirador rápido de tracción liviano", 1, "u", "Comercial (cierre de puerta)", E_CARC, "INTI 00", "", None, None, "")
+row("Carcasa", "Pata de goma Ø40 x 20 con arandela y autoperforante", 4, "u", "Comercial", E_CARC, "INTI 01-00", "", None, None, "")
+row("Carcasa", "Burlete autoadhesivo doble tipo D 18 mm", 2.9, "m", "2 x 490 + 2 x 960", E_CARC, "INTI 01-00", "", None, None, "")
+row("Carcasa", "Tarugo 8 x 40 mm", 16, "u", "Comercial", E_CARC, "INTI 01-00", "", None, None, "")
+row("Carcasa", "Ventana vertical", 1, "u", "", E_CARC, "V1", "", None, None, "Sin definir: material y medida")
+row("Carcasa", "Pintura", None, "", "", E_CARC, "V1", "", None, None, "Sin cantidad: ¿hace falta con MDF melamina?")
+row("Carcasa", "Sellador y pegamento", None, "", "Sin siliconas acéticas cerca de la fuente de calor", E_CARC, "V1", "", None, None, "Sin cantidad")
+
+sec("Estructura y bandejas")
+row("Estructura", "Soporte de bandeja nacedora", 2, "u", "Perfil L 20 x 20 x 3,2, 420 mm (ALT-INC001-02-02 partido en dos); a 55 mm del piso", E_EST, "CAD / INTI 02-02", "", None, None, "También sostienen los perfiles L de la budinera")
+row("Estructura", "Bandeja nacedora (piso)", 1, "u", "Chapa galvanizada: lateral 0,9 mm + fondo 0,3 mm", E_EST, "INTI 11-00", "", None, None, "V1 decía 8 bandejas nacedoras: parece cantidad de lote")
+row("Bandejas", "Chapa ranurada de bandeja", 3, "u", "Chapa galvanizada 0,3 mm; DXF chapa_ranurada_bandeja.dxf", E_EST, "CAD", "", None, None, "V1 decía 30 bandejas hueveras: parece cantidad de lote")
+row("Bandejas", "Malla de bandeja", 3, "u", "Malla electrosoldada galvanizada 25 x 25 x Ø2, a medida de bandeja", E_EST, "INTI 09-02", "", None, None, "V1: 'tejido alambre' 20 (sin unidad)")
+row("Bandejas", "Maple plástico 30 huevos", 6, "u", "Se cortan a medida: 1 bandeja de 50 + 2 de 58 = 166 huevos", E_EST, "INTI 09-00 / 10-00", "", None, None, "V1 decía 60 maples: parece cantidad de lote")
+row("Bandejas", "Fleje une cunas", 3, "u", "Ver fleje-une-cunas.stl", E_EST, "Rediseno", "", None, None, "Cantidad [S]: uno por bandeja")
+row("Bandejas", "Cuna / brazos de bandeja", 3, "conj", "Perfil L 10 x 10 x 3,2; brazos 400 mm nominal", E_EST, "CAD", "", None, None, "Largo de brazos pendiente de confirmar")
+row("Bandejas", "Eje de bandeja", 3, "u", "Barra de acero Ø8, ≈ 490 mm [S]", E_EST, "CAD", "", None, None, "Largo [S]: ancho de cámara 470 + KFL08 a cada lado; medir")
+row("Bandejas", "Soporte ovalado con rulemán KFL08 8 mm", 6, "u", "Comercial; 2 por eje", E_EST, "CAD / COMPRAS", ML + "soporte-ovalado-con-ruleman-klf08-8mm-x-2u/up/MLAU3043806222", 9500, 1, "Corregido: V1 decía 3. El enlace de Compras es pack x2: elegir pack al comprar")
+row("Bandejas", "Sunchos", None, "", "", E_EST, "V1", "", None, None, "Sin cantidad ni uso definido")
+
+sec("Rotación")
+row("Rotación", "Motorreductor 12 V 18 rpm GR-SP8", 1, "u", "Comercial", E_ROT, "V1", ML + "motorreductor-gr-sp8-12v-18-rpm-insumo-electrico-ideal/up/MLAU243588963", 78000, 1, "")
+row("Rotación", "Acople 8:8 motor - husillo", 1, "u", "Comercial, Ø8 a Ø8", E_ROT, "CAD", "", None, None, "Nuevo: no figuraba en V1")
+row("Rotación", "Husillo THSL 8 mm x 400 + tuerca antijuego", 1, "u", "Comercial", E_ROT, "V1 / COMPRAS", ML + "tornillo-y-tuerca-antijuego-thsl-8mm-largo-40cm-cnc-3d/up/MLAU135317821", 54900, 1, "")
+row("Rotación", "Tuerca THSL 8 mm antijuego", 2, "u", "Comercial", E_ROT, "COMPRAS", ML + "tuerca-antibacklash-varilla-tornillo-thsl-8mm-3d-acme-prusa/up/MLAU135053015", None, None, "¿Hacen falta además de la del kit? El CAD usa una tuerca T8 en dos mitades")
+row("Rotación", "Soporte KP08 8 mm", 2, "u", "Comercial; superior e inferior del husillo", E_ROT, "CAD / COMPRAS", ML + "rodamiento-kp08-para-tornillo-thsl-808-3d-kfl-08-8mm-cnc/up/MLAU135006623", 6700, 1, "Corregido: V1 decía 1")
+row("Rotación", "Final de carrera V-156-1C25 con rodillo (seguridad)", 2, "u", "Comercial; de plano contra el lateral, detrás del husillo; cortan el giro en los extremos", E_ROT, "CAD", "", None, None, "Nuevo en V1. Falta enlace: el de Compras es de un ME-8111")
+row("Rotación", "Sensor magnético reed cableado (posición)", 2, "u", "Comercial, 27 x 14 x 9, con imán", E_ROT, "V1 / INTI 00", ART + "MLA-878544727-sensor-magnetico-para-alarma-puerta-y-ventana-seguridad-_JM", 4200, 1, "Dan la posición de la bandeja; los V-156 quedan como seguridad")
+row("Rotación", "Carro portatuercas / corredera", 1, "u", "Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas", E_ROT, "CAD", "", None, None, "Las orejas entran 1,7 mm en el lateral (pendiente)")
+row("Rotación", "Perno del carro", 1, "u", "Acero Ø8 (ranura de 8 mm)", E_ROT, "CAD", "", None, None, "Largo sin definir")
+row("Rotación", "Varilla de vínculo", 1, "u", "Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø8", E_ROT, "CAD", "", None, None, "Medida interpretada de '20x26cm': confirmar")
+row("Rotación", "Bujes y pernos de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "3 bujes + 3 pernos; medidas sin definir")
+row("Rotación", "Riel DIN 35 mm / chapa soporte motor", 1, "u", "Riel DIN 1 m", E_ROT, "V1", ML + "riel-din-1-metro-35mm-soporte-p-gabinete-pack-x10u-roker/p/MLA2130513234", 9978, 1, "El enlace es pack x10: elegir pack al comprar")
+
+sec("Aire")
+row("Aire", "Turbina / ventilador 6\" 220 V con rulemán", 1, "u", "Comercial", E_AIRE, "V1", ART + "MLA-603230889-turbina-cooler-extractor-fan-220v-ruleman-6-pulgadas-_JM", 43898, 1, "")
+row("Aire", "Chapa soporte del ventilador (plenum superior)", 1, "u", "Chapa 0,5 mm, 464 x 227, inclinada 41°", E_AIRE, "CAD", "", None, None, "Espesor y ancho provisorios en el CAD")
+row("Aire", "Deflector inferior de bandejas", 1, "u", "Aluminio 0,5 mm; desarrollo 500 x 225 (paños 115 / 60 / 50, lengüetas de 15); pliegues 50° y 20°; DXF Deflector_Aire.dxf", E_AIRE, "CAD", "", None, None, "Nuevo")
+row("Aire", "L para el ventilador", None, "", "", E_AIRE, "V1", "", None, None, "Sin definir: ¿lo reemplaza la chapa soporte?")
+
+sec("Calor y humedad")
+row("Calor", "Resistencia plana 200 W 220 V", 1, "u", "Comercial, 180 x 65", E_CAL, "V1", ART + "MLA-913198984-resistencia-para-incubadora-de-huevos-electrica-200w-220v-_JM", 24000, 1, "Espesor pendiente (4 mm [S])")
+row("Calor", "Contraplaca de la resistencia", 1, "u", "Acero 1,5 mm; desarrollo 240 x 156,7; 2 plegados de 83° (pestañas de 20 arriba); DXF fuente_calor/contraplaca_desarrollo.dxf", E_CAL, "CAD", "", None, None, "Nuevo. Desarrollo con radio 1,5 y K=0,4 [S]: ajustar a la plegadora")
+row("Calor", "Budinera de aluminio 340 x 130 x 62", 1, "u", "Comercial", E_CAL, "V1 / INTI 12-00", ART + "MLA-849023158-budinera-budin-ingles-flanera-aluminio-34cm-pettish-online-_JM", 19800, 1, "Base real pendiente (325 x 115 [S])")
+row("Calor", "Perfil L de la budinera", 2, "u", "L 20 x 20 x 2 [S], 470 mm [S]; a lo ancho de la cámara", E_CAL, "CAD", "", None, None, "Nuevo. Espesor, largo y material pendientes")
+row("Calor", "Fusible térmico KSD301 NC 175 °C con orejas", 1, "u", "Comercial; remachado a la punta de la budinera", E_CAL, "V1 / CAD", ML + "protector-termico-termostato-nc-250v-10a-corte-fijo-175/p/MLA69086954", 4000, 1, "Precio: fila sin nombre de V1 en 'Humedad'. Verificar medidas contra la pieza comprada")
+row("Calor", "Remache pop aluminio 3,2 x 8", 10, "u", "Comercial; 2 fusible + 4 contraplaca [S] + 4 perfiles L [S]", E_CAL, "CAD", "", None, None, "Nuevo. Solo los 2 del fusible están dibujados")
+row("Calor", "Conector interlock macho (cable de la resistencia)", 1, "u", "Comercial", E_CAL, "V1", ML + "conector-macho-interlock-pc-220v-3-patas-cable-10-unidades/up/MLAU3919701742", 20959, 10, "Corregido: V1 decía 0,1 y calculaba con el precio del pack")
+row("Calor", "Conector interlock hembra de chasis (toma en carcasa)", 1, "u", "Comercial", E_CAL, "V1", ML + "conector-pc-220v-3-patas-chasis-hembra-interlock-10-unidades/up/MLAU3908377597", 19399, 10, "")
+row("Humedad", "Chapa de impacto del agua", 1, "u", "Aluminio 2 mm; desarrollo 435 x 275", E_CAL, "INTI 12-02 / CAD", "", None, None, "V1: 'alumnio 3mm'; se usa 2 mm como el plano. Roza el deflector en el CAD (borde a 298 mm)")
+row("Humedad", "Bomba de agua 12 V", 1, "u", "Comercial", E_CAL, "V1", ML + "bomba-presurizadora-kushiro-presion-25k-casa-rodante-color-negro-fase-electrica-12-vcc-frecuencia-1000/p/MLA19685226", 53600, 1, "")
+row("Humedad", "Electroválvula 12 V 1/2\"", 1, "u", "Comercial", E_CAL, "V1", ML + "valvula-solenoide-12v-rosca-macho-12-pulgada-para-riego/p/MLA2110445391", 30000, 1, "")
+row("Humedad", "Boquilla de niebla Ø6 (pack x3)", 1, "pack", "Comercial", E_CAL, "V1", ML + "boquilla-para-niebla-6mm-refrigeracion-sin-tee-06mm/up/MLAU396279771", 14016, 1, "")
+row("Humedad", "Ménsula del aspersor", 1, "u", "Sobre la carcasa", E_CAL, "V1", "", None, None, "V1: 'L para el aspersor'. Medida sin definir")
+row("Humedad", "Acople rápido macho 10 mm - hembra 6 mm", 1, "u", "Comercial", E_CAL, "V1", ML + "acople-rapido-neumatico-macho-10mm-conector-hembra-6mm/up/MLAU167120969", 5723, 1, "")
+row("Humedad", "Espiga 1/2\" rosca hembra", 1, "u", "Comercial", E_CAL, "V1", "", None, None, "")
+row("Humedad", "Manguera 10 mm", None, "m", "", E_CAL, "V1", "", None, None, "Sin largo. El INTI usa poliuretano 8 x 1,25, 700 mm")
+row("Humedad", "Abrazaderas 1/2\" y 3/8\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
+row("Humedad", "Kit de desagüe (aire acondicionado)", 1, "u", "Comercial", E_CAL, "V1", ML + "kit-para-desague-universal-aire-acond-split-58/up/MLAU3915315181", 10000, 1, "")
+
+sec("Tablero eléctrico")
+row("Eléctrico", "Caja estanca IP65 437 x 285 x 108", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "caja-de-pase-estanca-ip65-pvc-roker-pr1011108-437x285x108mm-color-blanco/p/MLA23904684", 44000, 1, "")
+row("Eléctrico", "Enchufe macho 10 A 3 patas", 1, "u", "Comercial", E_ELEC, "V1", ART + "MLA-1508200684-pack-x10-enchufe-ficha-macho-10a-3-patas-negro-_JM", 19795, 10, "")
+row("Eléctrico", "Cable TPR 3 x 2,5 mm²", 3, "m", "2 m + 1 m", E_ELEC, "V1", "", None, None, "")
+row("Eléctrico", "Prensacable PG13,5 (6 a 11 mm)", 2, "u", "Comercial", E_ELEC, "V1", ML + "prensacable-plastico-78-brinna-6-a-11mm-pg-135-pack-x20/up/MLAU3204751771", 16158, 20, "")
+row("Eléctrico", "Disyuntor diferencial 2 x 25 A", 1, "u", "Comercial", E_ELEC, "V1", ML + "disyuntor-diferencial-sica-2x25-amp/up/MLAU4362698034", 40000, 1, "V1: 'revisar link'")
+row("Eléctrico", "Térmica 5 A", 1, "u", "Comercial, riel DIN", E_ELEC, "V1", ML + "interruptor-automatico-miniatura-para-riel-din-sica-limit-782105/p/MLA11259424", 6105, 1, "")
+row("Eléctrico", "Térmica 1 A", 2, "u", "Comercial, riel DIN", E_ELEC, "V1", ART + "MLA-1364995926-termica-unipolar-termomagnetica-1a-1x1-sica-782101-_JM", 8160, 1, "")
+row("Eléctrico", "Bornera de neutros riel DIN", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "bornera-distribuidor-baw-barra-riel-din-7-contactos-colores/p/MLA42928031", 7000, 1, "Compras tiene otro enlace (Tosunlux TTK80)")
+row("Eléctrico", "PCB Olivia", 1, "u", "", E_ELEC, "V1", "", 40000, 1, "Represupuestar: 20 USD cada una + impuestos")
+row("Eléctrico", "Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10)", 1, "pack", "Bornes 220 V de la placa", E_ELEC, "COMPRAS", ML + "pack-x10-bornera-apilable-pcb-paso-762mm-2-bornes-20a-300v/up/MLAU213764024", None, None, "Nuevo en V1. ¿Cuántas por placa?")
+row("Eléctrico", "Fuente switching 12 V 10 A", 1, "u", "Comercial", E_ELEC, "V1", ML + "fuente-switching-metalica-12v-10a-tiras-de-led/up/MLAU140308058", 12900, 1, "")
+row("Eléctrico", "Step-down LM2596 (6 V)", 1, "u", "Comercial", E_ELEC, "V1", ART + "MLA-723761124-fuente-step-down-dc-dc-lm2596-125v-35v-3a-arduino-nubbeo-_JM", 5000, 1, "")
+row("Eléctrico", "Módulo relé 2 canales 5 V", 1, "u", "Comercial", E_ELEC, "V1", ML + "modulo-rele-relay-2-canales-5v-arduino-250v-10a/up/MLAU123667319", 5500, 1, "")
+row("Eléctrico", "Puente H BTS7960", 1, "u", "Comercial", E_ELEC, "V1", ML + "driver-puente-h-bts7960-43a-motor-dc-para-arduino-raspberry/up/MLAU3893610927", 12000, 1, "")
+row("Eléctrico", "Sensor BME280", 1, "u", "Comercial", E_ELEC, "V1", ML + "modulo-sensor-bme280-presion-temperatura-humedad-arduino-5v/up/MLAU3925191885", 40000, 1, "Salen 15 trayendo de China")
+row("Eléctrico", "Cablecanal ranurado 20 x 20 (2 m)", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "cablecanal-ranurado-grueso--20x20mm--gris--2mts/up/MLAU158727130", 12708, 1, "")
+row("Eléctrico", "Cable 0,5 mm² + 0,75 mm²", None, "m", "", E_ELEC, "V1", "", None, None, "Sin largo")
+row("Eléctrico", "Termocontraible 6,4 mm (rollo 10 m)", 1, "rollo", "Comercial", E_ELEC, "COMPRAS", ML + "rollo-termocontraible-tacsa--64-mm-14--10-mtrs/up/MLAU621807312", None, None, "Nuevo en V1. Rinde para varias incubadoras")
+row("Eléctrico", "Conector plug 2,1 x 5,5 macho a bornera", 1, "u", "Comercial (conector de la fuente)", E_ELEC, "V1", ML + "adaptador-plug-macho-21x55-a-bornera-camaras-10-unidades/up/MLAU305287997", None, 10, "")
+row("Eléctrico", "Reflector LED 10 W 220 V", 1, "u", "Comercial (luz interior)", E_ELEC, "V1", ART + "MLA-862597264-reflector-led-10w-luz-fria-apto-exterior-800lm-_JM", 5818, 1, "Compras propone un listón T5 LED 30 cm: elegir uno")
+row("Eléctrico", "Interruptor de iluminación", 1, "u", "Comercial", E_ELEC, "V1", "", None, None, "")
+
+sec("Tornillería")
+row("Tornillería", "Autoperforante 4,2 x 13", 84, "u", "52 cuerpo + 30 conjunto + 2 bandeja piso", E_CARC, "INTI 00 / 01-00 / 11-00", "", None, None, "Revisar contra v3: el humidificador ya no lleva sus 9")
+row("Tornillería", "Autoperforante 4,2 x 19", 3, "u", "", E_CARC, "INTI 00 / 02-00", "", None, None, "")
+row("Tornillería", "Autoperforante avellanado 3,2 x 13", 4, "u", "", E_CARC, "INTI 00", "", None, None, "")
+row("Tornillería", "Tornillo cabeza en cruz M6 x 60", 2, "u", "", E_EST, "INTI 00", "", None, None, "")
+row("Tornillería", "Tornillo cabeza en cruz M6 x 16", 6, "u", "", E_EST, "INTI 02-00", "", None, None, "")
+row("Tornillería", "Tornillo cabeza en cruz M6 x 12", 4, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
+row("Tornillería", "Tuerca hexagonal M6", 3, "u", "", E_EST, "INTI 00", "", None, None, "")
+row("Tornillería", "Arandela plana M6", 13, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
+row("Tornillería", "Tornillos KFL08 y KP08", 16, "u", "M4 [S]: 2 por soporte (6 KFL08 + 2 KP08)", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
+row("Tornillería", "Precinto plástico 3,6 x 150", 4, "u", "", E_PM, "INTI 00", "", None, None, "")
+
+
+def build():
+    wb = openpyxl.load_workbook(SRC)
+    if "Despiece v3" in wb.sheetnames:
+        del wb["Despiece v3"]
+    ws = wb.create_sheet("Despiece v3", 0)
+    head = ["módulo", "ítem", "cant x incu", "unidad", "material / medida de corte", "etapa de fabricación",
+            "origen", "enlace", "precio de compra", "unidades x compra", "precio unitario",
+            "precio x incubadora", "precio", "notas"]
+    ws.append(head)
+    bold = Font(bold=True)
+    for c in ws[1]:
+        c.font = bold
+        c.fill = PatternFill("solid", fgColor="DDDDDD")
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+    ws.freeze_panes = "C2"
+
+    first = 2
+    for item in R:
+        r = ws.max_row + 1
+        if isinstance(item, str):
+            ws.cell(r, 1, item).font = Font(bold=True, size=12)
+            continue
+        mod, it, cant, uni, mat, etapa, origen, link, precio, pack, nota = item
+        vals = [mod, it, cant, uni, mat, etapa, origen, link, precio, pack]
+        for col, v in enumerate(vals, 1):
+            if v not in (None, ""):
+                ws.cell(r, col, v)
+        ws.cell(r, 11, '=IF(I{0}="","",I{0}/IF(J{0}="",1,J{0}))'.format(r))
+        ws.cell(r, 12, '=IF(OR(K{0}="",C{0}=""),"",K{0}*C{0})'.format(r))
+        ws.cell(r, 13, '=IF(C{0}="","SIN CANTIDAD",IF(I{0}="","SIN PRECIO","ok"))'.format(r))
+        if nota:
+            ws.cell(r, 14, nota)
+    last = ws.max_row
+
+    t = last + 2
+    ws.cell(t, 2, "Total con precio, por incubadora").font = bold
+    ws.cell(t, 12, "=SUM(L{}:L{})".format(first, last)).font = bold
+    ws.cell(t + 1, 2, "Filas sin precio")
+    ws.cell(t + 1, 12, '=COUNTIF(M{}:M{},"SIN PRECIO")'.format(first, last))
+    ws.cell(t + 2, 2, "Filas sin cantidad")
+    ws.cell(t + 2, 12, '=COUNTIF(M{}:M{},"SIN CANTIDAD")'.format(first, last))
+    ws.cell(t + 3, 2, "Total para 2 incubadoras (solo con precio)")
+    ws.cell(t + 3, 12, "=2*L{}".format(t))
+
+    money = '#,##0'
+    for r in range(first, t + 4):
+        for col in (9, 11, 12):
+            ws.cell(r, col).number_format = money
+        for col in range(1, 15):
+            ws.cell(r, col).alignment = Alignment(wrap_text=col in (2, 5, 14), vertical="top")
+
+    rng = "A{}:N{}".format(first, last)
+    ws.conditional_formatting.add(rng, FormulaRule(formula=['$M{}="SIN PRECIO"'.format(first)],
+                                                  fill=PatternFill("solid", fgColor="FFE8A8")))
+    ws.conditional_formatting.add(rng, FormulaRule(formula=['$M{}="SIN CANTIDAD"'.format(first)],
+                                                  fill=PatternFill("solid", fgColor="F8C8C8")))
+
+    for col, w in zip("ABCDEFGHIJKLMN", (12, 38, 9, 7, 48, 20, 16, 30, 12, 9, 11, 12, 13, 50)):
+        ws.column_dimensions[col].width = w
+    ws.auto_filter.ref = "A1:N{}".format(last)
+
+    # Notas
+    if "Notas v3" in wb.sheetnames:
+        del wb["Notas v3"]
+    n = wb.create_sheet("Notas v3", 1)
+    notes = [
+        ("Referencias", ""),
+        ("V1", "Hoja 'Despiece V1' de este archivo: precios y enlaces."),
+        ("COMPRAS", "Hoja 'Compras' de este archivo."),
+        ("CAD", "Rediseno/LibreIncu_Rediseno_Despiece.py y fuente_calor.py (salida: LibreIncu_Rediseno_Despiece.FCStd)."),
+        ("INTI", "Planos ALT-INC001 (OT 216-7256), Proyecto-Incubadora/HardWare/Mecanica."),
+        ("[S]", "Supuesto: medir o confirmar antes de comprar o cortar."),
+        ("", ""),
+        ("Uso", ""),
+        ("Colores", "Amarillo: falta precio. Rojo: falta cantidad."),
+        ("Precio", "precio unitario = precio de compra / unidades x compra; precio x incubadora = unitario x cantidad."),
+        ("Packs", "El pack se elige al comprar; ajustar 'unidades x compra' y 'precio de compra' con lo que se compre."),
+    ]
+    for a, b in notes:
+        n.append([a, b])
+        if b == "" and a:
+            n.cell(n.max_row, 1).font = bold
+    n.column_dimensions["A"].width = 26
+    n.column_dimensions["B"].width = 120
+    wb.save(DST)
+
+
+build()
