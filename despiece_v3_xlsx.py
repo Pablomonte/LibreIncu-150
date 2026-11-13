@@ -95,8 +95,8 @@ row("Humedad", "Acople rápido macho 10 mm - hembra 6 mm", 1, "u", "Comercial", 
 row("Humedad", "Espiga 1/2\" rosca hembra", 1, "u", "Comercial", E_CAL, "V1", "", None, None, "")
 row("Humedad", "Manguera 10 mm", None, "m", "", E_CAL, "V1", "", None, None, "Sin largo. El INTI usa poliuretano 8 x 1,25, 700 mm")
 row("Humedad", "Abrazaderas 1/2\" y 3/8\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
-row("Humedad", "Kit de desagüe (aire acondicionado)", 1, "u", "Comercial", E_CAL, "V1", ML + "kit-para-desague-universal-aire-acond-split-58/up/MLAU3915315181", 10000, 1, "")
-row("Humedad", "Caja estanca para bomba y electroválvula, con desagote", 1, "u", "Caja IP65; espiga o pasacable de desagote en el punto más bajo", E_CAL, "Pablo", "", None, None, "Nuevo. Medida según bomba y electroválvula")
+row("Humedad", "Kit de desagüe (aire acondicionado)", 1, "u", "Comercial", E_CAL, "V1", ML + "kit-para-desague-universal-aire-acond-split-58/up/MLAU3915315181", 10000, 1, "Desagote de la caja estanca de bomba y electroválvula")
+row("Humedad", "Caja estanca para bomba y electroválvula, con desagote", 1, "u", "Caja IP65, encima de la cámara; desagote en el punto más bajo con el kit de desagüe", E_CAL, "Pablo", "", None, None, "Nuevo. Medida según bomba y electroválvula")
 
 sec("Tablero eléctrico")
 row("Eléctrico", "Caja estanca IP65 437 x 285 x 108", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "caja-de-pase-estanca-ip65-pvc-roker-pr1011108-437x285x108mm-color-blanco/p/MLA23904684", 44000, 1, "")
