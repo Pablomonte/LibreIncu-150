@@ -55,8 +55,8 @@ row("Bandejas", "Chapa ranurada de bandeja", 3, "u", "Chapa galvanizada 0,3 mm; 
 row("Bandejas", "Malla de bandeja", 3, "u", "Malla electrosoldada galvanizada 25 x 25 x Ø2, a medida de bandeja", E_EST, "INTI 09-02", "", None, None, "V1: 'tejido alambre' 20 (sin unidad)")
 row("Bandejas", "Maple plástico 30 huevos", 6, "u", "Se cortan a medida: 1 bandeja de 50 + 2 de 58 = 166 huevos", E_EST, "INTI 09-00 / 10-00", "", None, None, "V1 decía 60 maples: parece cantidad de lote")
 row("Bandejas", "Fleje une cunas", 3, "u", "Ver fleje-une-cunas.stl", E_EST, "Rediseno", "", None, None, "Cantidad [S]: uno por bandeja")
-row("Bandejas", "Cuna / brazos de bandeja", 3, "conj", "Perfil L 10 x 10 x 3,2; brazos 400 mm nominal", E_EST, "CAD", "", None, None, "Largo de brazos pendiente de confirmar")
-row("Bandejas", "Eje de bandeja", 3, "u", "Barra de acero Ø8, ≈ 490 mm [S]", E_EST, "CAD", "", None, None, "Largo [S]: ancho de cámara 470 + KFL08 a cada lado; medir")
+row("Bandejas", "Cuna / brazos de bandeja", 3, "conj", "Perfil L 10 x 10 x 3,2; brazos 400 mm nominal; agujeros Ø8 a 4,5 mm del borde inferior del ala (muñones y perno de la varilla)", E_EST, "CAD", "", None, None, "Largo de brazos pendiente de confirmar")
+row("Bandejas", "Muñón del eje de bandeja", 6, "u", "Barra de acero Ø8: 3 de 28,2 mm (lado opuesto) y 3 de 38,2 mm (lado del husillo), soldados al ala de la cuna; terminan dentro del KFL08", E_EST, "CAD", "", None, None, "Reemplaza al eje entero de 490 mm: no atraviesa la bandeja")
 row("Bandejas", "Soporte ovalado con rulemán KFL08 8 mm", 6, "u", "Comercial; 2 por eje", E_EST, "CAD / COMPRAS", ML + "soporte-ovalado-con-ruleman-klf08-8mm-x-2u/up/MLAU3043806222", 9500, 1, "Corregido: V1 decía 3. El enlace de Compras es pack x2: elegir pack al comprar")
 row("Bandejas", "Sunchos", None, "", "", E_EST, "V1", "", None, None, "Sin cantidad ni uso definido")
 
@@ -67,17 +67,19 @@ row("Rotación", "Husillo THSL 8 mm x 400 + tuerca antijuego", 1, "u", "Comercia
 row("Rotación", "Tuerca THSL 8 mm antijuego", 2, "u", "Comercial", E_ROT, "COMPRAS", ML + "tuerca-antibacklash-varilla-tornillo-thsl-8mm-3d-acme-prusa/up/MLAU135053015", None, None, "¿Hacen falta además de la del kit? El CAD usa una tuerca T8 en dos mitades")
 row("Rotación", "Soporte KP08 8 mm", 2, "u", "Comercial; superior e inferior del husillo", E_ROT, "CAD / COMPRAS", ML + "rodamiento-kp08-para-tornillo-thsl-808-3d-kfl-08-8mm-cnc/up/MLAU135006623", 6700, 1, "Corregido: V1 decía 1")
 row("Rotación", "Final de carrera V-156-1C25 con rodillo (seguridad)", 2, "u", "Comercial; de plano contra el lateral, detrás del husillo; cortan el giro en los extremos", E_ROT, "CAD", "", None, None, "Nuevo en V1. Falta enlace: el de Compras es de un ME-8111")
-row("Rotación", "Sensor magnético reed cableado (posición)", 2, "u", "Comercial, 27 x 14 x 9, con imán", E_ROT, "V1 / INTI 00", ART + "MLA-878544727-sensor-magnetico-para-alarma-puerta-y-ventana-seguridad-_JM", 4200, 1, "Dan la posición de la bandeja; los V-156 quedan como seguridad")
+row("Rotación", "Sensor magnético reed cableado (posición)", 2, "u", "Comercial, 27 x 14 x 9, con imán; reed sobre taco de 10 mm, imán pegado a la cuna superior", E_ROT, "V1 / INTI 00", ART + "MLA-878544727-sensor-magnetico-para-alarma-puerta-y-ventana-seguridad-_JM", 4200, 1, "Dan la posición de la bandeja; los V-156 quedan como seguridad")
 row("Rotación", "Carro portatuercas / corredera", 1, "u", "Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas", E_ROT, "CAD", "", None, None, "Las orejas entran 1,7 mm en el lateral (pendiente)")
-row("Rotación", "Perno del carro", 1, "u", "Acero Ø8 (ranura de 8 mm)", E_ROT, "CAD", "", None, None, "Largo sin definir")
+row("Rotación", "Taco de los reed", 2, "u", "Madera o plástico, 27 x 14 x 10 [S]", E_ROT, "CAD", "", None, None, "Nuevo: separa el reed del lateral y deja 8 mm al imán")
+row("Rotación", "Perno del carro", 1, "u", "Acero Ø8 (ranura de 8 mm), 22,4 mm, soldado a la planchuela", E_ROT, "CAD", "", None, None, "")
+row("Rotación", "Planchuela del perno del carro", 1, "u", "Planchuela 10 x 3,2 [S], 49,5 mm con punta redondeada; soldada al brazo del husillo de la cuna superior, con el perno 40 mm sobre el eje", E_ROT, "CAD", "", None, None, "Nuevo")
 row("Rotación", "Varilla de vínculo", 1, "u", "Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø8", E_ROT, "CAD", "", None, None, "Medida interpretada de '20x26cm': confirmar")
 row("Rotación", "Buje de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "Medidas sin definir")
-row("Rotación", "Perno de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "Medidas sin definir")
+row("Rotación", "Perno de la varilla", 3, "u", "Barra de acero Ø8, 33,2 mm, soldada al ala del brazo del husillo; sale 30 mm", E_ROT, "CAD", "", None, None, "Misma barra que los muñones del eje")
 row("Rotación", "Riel DIN 35 mm / chapa soporte motor", 1, "u", "Riel DIN 1 m", E_ROT, "V1", ML + "riel-din-1-metro-35mm-soporte-p-gabinete-pack-x10u-roker/p/MLA2130513234", 9978, 1, "El enlace es pack x10: elegir pack al comprar")
 
 sec("Aire")
 row("Aire", "Turbina / ventilador 6\" 220 V con rulemán", 1, "u", "Comercial", E_AIRE, "V1", ART + "MLA-603230889-turbina-cooler-extractor-fan-220v-ruleman-6-pulgadas-_JM", 43898, 1, "")
-row("Aire", "Chapa soporte del ventilador (plenum superior)", 1, "u", "Chapa 0,5 mm, 464 x 227, inclinada 41°", E_AIRE, "CAD", "", None, None, "Espesor y ancho provisorios en el CAD")
+row("Aire", "Chapa soporte del ventilador (plenum superior)", 1, "u", "Chapa 0,5 mm, 500 x 227 [S]: 470 de ancho más pestañas de 15 mm plegadas hacia arriba; inclinada 41°", E_AIRE, "CAD", "", None, None, "Espesor provisorio; las pestañas se fijan a los laterales con 3 autoperforantes por lado")
 row("Aire", "Deflector inferior de bandejas", 1, "u", "Aluminio 0,5 mm; desarrollo 500 x 225 (paños 115 / 60 / 50, lengüetas de 15); pliegues 50° y 20°; DXF Deflector_Aire.dxf", E_AIRE, "CAD", "", None, None, "Nuevo")
 row("Aire", "L para el ventilador", None, "", "", E_AIRE, "V1", "", None, None, "Sin definir: ¿lo reemplaza la chapa soporte?")
 
@@ -128,7 +130,7 @@ row("Eléctrico", "Reflector LED 10 W 220 V", 1, "u", "Comercial (luz interior)"
 row("Eléctrico", "Interruptor de iluminación", 1, "u", "Comercial", E_ELEC, "V1", "", None, None, "")
 
 sec("Tornillería")
-row("Tornillería", "Autoperforante 4,2 x 13", 84, "u", "52 cuerpo + 30 conjunto + 2 bandeja piso", E_CARC, "INTI 00 / 01-00 / 11-00", "", None, None, "Revisar contra v3: el humidificador ya no lleva sus 9")
+row("Tornillería", "Autoperforante 4,2 x 13", 102, "u", "52 cuerpo + 30 conjunto + 2 bandeja piso + 18 de las plantillas (soportes de la nacedora, deflector y chapa del ventilador)", E_CARC, "INTI 00 / 01-00 / 11-00", "", None, None, "Revisar contra v3: el humidificador ya no lleva sus 9")
 row("Tornillería", "Autoperforante 4,2 x 19", 3, "u", "", E_CARC, "INTI 00 / 02-00", "", None, None, "")
 row("Tornillería", "Autoperforante avellanado 3,2 x 13", 4, "u", "", E_CARC, "INTI 00", "", None, None, "")
 row("Tornillería", "Tornillo cabeza en cruz M6 x 60", 2, "u", "", E_EST, "INTI 00", "", None, None, "")
@@ -162,7 +164,7 @@ WEB = {
     "Tarugo 8 x 40 mm": ("https://tienda.santafemateriales.com.ar/productos/tarugo-no-8-s-cabeza-bolsa-x-100-un/", 3622.34, 100, "Bolsa x100, largo 50 mm"),
     "Malla de bandeja": ("https://ferroscarp.com.ar/categoria-producto/hierros-de-construccion-y-mallas/mallas/mallas-soldadas-galvanizadas-en-rollo/", 13702, 4, "1 m de rollo; 4 piezas por metro [S]"),
     "Maple plástico 30 huevos": ("https://www.avicolarosarossa.com.ar/canastos-plasticos-maples/maples-plasticos-30-huevos-x-unidad-azul", 3000, 1, ""),
-    "Eje de bandeja": ("https://www.tubocenter.com.ar/product/barras-trafiladas-redondas-8mm-x-4mts/", 5294.24, 8, "Barra trefilada Ø8 x 4 m: 8 ejes por barra"),
+    "Muñón del eje de bandeja": ("https://www.tubocenter.com.ar/product/barras-trafiladas-redondas-8mm-x-4mts/", 5294.24, 100, "Barra trefilada Ø8 x 4 m: unos 100 tramos de 40 mm por barra"),
     "Acople 8:8 motor - husillo": ("https://3dinsumos.com.ar/Producto/3DPrinter-AcopleAlu8-8", 7349.75, 1, ""),
     "Tuerca THSL 8 mm antijuego": ("https://www.mecatronix.com.ar/productos/tuerca-anti-backlash-thsl-8mm-paso-8mm/", 7114.84, 1, ""),
     "Espiga 1/2\" rosca hembra": ("https://www.prodin.com.ar/productos/VE-2601/", 3479.96, 1, "Racord bronce rosca hembra BSP 1/2\""),
