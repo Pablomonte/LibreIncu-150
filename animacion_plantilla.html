@@ -44,6 +44,19 @@
   #limit.hit { color: var(--warn); }
   #hint { position: fixed; top: 12px; left: 16px; color: var(--muted); font-size: 13px; }
   #error { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; }
+  #full { display: none; color: var(--accent); font-size: 13px; text-decoration: none; }
+  /* ?embebido: dentro de otra página (inicio del manual). Sin velocidad, panel compacto,
+     la rueda solo acerca con Ctrl y el gesto vertical desplaza la página. */
+  body.embebido { font-size: 13px; }
+  body.embebido #view { touch-action: pan-y; }
+  body.embebido #panel { left: 10px; right: 10px; bottom: 10px; padding: 8px 10px; border-radius: 10px; }
+  body.embebido #panel h1, body.embebido #speedLabel { display: none; }
+  body.embebido button { padding: 4px 9px; }
+  body.embebido #slider { margin-top: 6px; }
+  body.embebido #readout { min-width: 150px; }
+  body.embebido #limit { font-size: 12px; margin-top: 4px; }
+  body.embebido #hint { top: 8px; left: 10px; font-size: 12px; }
+  body.embebido #full { display: inline; margin-left: auto; }
 </style>
 </head>
 <body>
@@ -53,12 +66,13 @@
   <div id="top">
     <h1>Volteo de bandejas</h1>
     <button id="play" class="primary">Pausar</button>
-    <label>Velocidad
+    <label id="speedLabel">Velocidad
       <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
     </label>
     <button id="viewAll">Vista general</button>
     <button id="viewCarriage">Ver carro</button>
     <label><input type="checkbox" id="walls" checked> Paredes</label>
+    <a id="full" target="_blank" rel="noopener">Abrir visor completo ↗</a>
   </div>
   <div id="slider">
     <input type="range" id="theta" step="0.1">
@@ -71,6 +85,25 @@
 <script>
 const DATA = /*__DATA__*/null;
 (function () {
+  const query = new URLSearchParams(location.search);
+  const embedded = query.has("embebido");
+  if (embedded) {
+    document.body.classList.add("embebido");
+    document.getElementById("hint").textContent = "Arrastrar: girar · Ctrl + rueda: acercar";
+    document.getElementById("full").href = location.pathname;
+    // Seguir el tema claro u oscuro del manual (MkDocs Material), si la página es del mismo origen.
+    const syncTheme = () => {
+      try {
+        const scheme = window.parent.document.body.getAttribute("data-md-color-scheme");
+        if (scheme) document.documentElement.dataset.theme = scheme === "slate" ? "dark" : "light";
+      } catch (e) { /* otro origen o archivo local: queda el tema del sistema */ }
+    };
+    syncTheme();
+    try {
+      new MutationObserver(syncTheme).observe(window.parent.document.body,
+        { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+    } catch (e) { /* sin acceso a la página contenedora */ }
+  }
   const fail = () => { document.getElementById("error").style.display = "grid"; };
   if (typeof THREE === "undefined") return fail();
   let renderer;
@@ -170,7 +203,9 @@ const DATA = /*__DATA__*/null;
   }
   const [W, D, H] = kin.chamber;
   // La puerta está en y = profundidad; el husillo, cerca de x = ancho.
-  const viewAll = () => setView([W / 2, D / 2, H / 2], 2900, 0.62, 1.32);
+  // Embebido: más cerca y con el modelo algo más arriba, para que el panel no lo tape.
+  const viewAll = () => embedded ? setView([W / 2, D / 2, H * 0.36], 2650, 0.62, 1.32)
+                                 : setView([W / 2, D / 2, H / 2], 2900, 0.62, 1.32);
   const viewCarriage = () => setView(kin.carriageFocus, 620, 0.25, 1.25);
 
   const pointers = new Map();
@@ -201,6 +236,7 @@ const DATA = /*__DATA__*/null;
     placeCamera();
   });
   canvas.addEventListener("wheel", (e) => {
+    if (embedded && !e.ctrlKey && !e.metaKey) return;  // dejar desplazar la página
     e.preventDefault();
     orbit.radius = Math.min(9000, Math.max(120, orbit.radius * Math.exp(e.deltaY * 0.001)));
     placeCamera();
@@ -222,6 +258,7 @@ const DATA = /*__DATA__*/null;
   document.getElementById("viewCarriage").addEventListener("click", viewCarriage);
   document.getElementById("walls").addEventListener("change", (e) => { groups.paredes.visible = e.target.checked; });
   const speed = document.getElementById("speed");
+  const speedFactor = () => embedded ? 1 : parseFloat(speed.value);
 
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -230,7 +267,6 @@ const DATA = /*__DATA__*/null;
   }
   window.addEventListener("resize", resize);
   // Para revisar una pose fija: ?angulo=-30&vista=carro
-  const query = new URLSearchParams(location.search);
   resize();
   if (query.get("vista") === "carro") viewCarriage(); else viewAll();
   if (query.has("angulo")) {
@@ -239,13 +275,20 @@ const DATA = /*__DATA__*/null;
   } else {
     pose(mid);
   }
+  // Sin dibujar mientras el visor no se ve (fuera de pantalla en la página contenedora).
+  let visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(canvas);
+  }
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (playing) {
-      phase += dt * parseFloat(speed.value) * 2 * Math.PI / 9;  // un ciclo cada 9 s
-      pose(mid + amp * Math.sin(phase));
+    if (visible) {
+      if (playing) {
+        phase += dt * speedFactor() * 2 * Math.PI / 9;  // un ciclo cada 9 s
+        pose(mid + amp * Math.sin(phase));
+      }
+      renderer.render(scene, camera);
     }
-    renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -37,7 +37,10 @@ python3 $B job herramientas/jobs/capturas.py SRC=$M/fuentes/LibreIncu_Rediseno_D
 python3 $B job herramientas/jobs/dxf_generadores.py RED=$PWD OUT=/tmp/dxf LOG=/tmp/dxf.log
 cmp /tmp/dxf/Deflector_Aire.dxf Deflector_Aire.dxf; cmp /tmp/dxf/contraplaca_desarrollo.dxf fuente_calor/contraplaca_desarrollo.dxf
 cp Deflector_Aire.dxf fuente_calor/contraplaca_desarrollo.dxf carro_portatuercas_corredera-Body.dxf chapa_ranurada_bandeja.dxf $M/docs/cad/
-# 6. En el manual: desarrollos acotados (matplotlib), sitio y PDF (markdown, pymdown-extensions, pyyaml, pillow, LibreOffice)
+# 6. Visor del volteo (plantilla animacion_plantilla.html) y copia al manual
+python3 $B job herramientas/jobs/animacion.py RED=$PWD OUT=$PWD/animacion/rotacion_bandejas.html LOG=/tmp/anim.log
+cp animacion/rotacion_bandejas.html $M/docs/animacion/
+# 7. En el manual: desarrollos acotados (matplotlib), sitio y PDF (markdown, pymdown-extensions, pyyaml, pillow, LibreOffice)
 cd $M && python scripts/render_desarrollos.py && mkdocs build --strict && python docs/build_doc.py
 ```
 
