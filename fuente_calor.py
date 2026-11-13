@@ -369,7 +369,7 @@ def add_to_document(doc, parent=None, origin=App.Vector(0, 0, 0), group_name="fu
 
 # DXF de corte ---------------------------------------------------------------
 class Dxf:
-    """DXF R12 mínimo: líneas, arcos, círculos y texto."""
+    """DXF R12 con encabezado y tablas: líneas, arcos, círculos y texto."""
 
     def __init__(self):
         self.rows = []
@@ -379,7 +379,7 @@ class Dxf:
             self.rows.append("%d\n%s" % (code, value))
 
     def line(self, x1, y1, x2, y2, layer="CORTE"):
-        self._add((0, "LINE"), (8, layer), (10, x1), (20, y1), (11, x2), (21, y2))
+        self._add((0, "LINE"), (8, layer), (10, x1), (20, y1), (30, 0.0), (11, x2), (21, y2), (31, 0.0))
 
     def rect(self, x1, y1, x2, y2, layer="CORTE"):
         for a, b in (((x1, y1), (x2, y1)), ((x2, y1), (x2, y2)), ((x2, y2), (x1, y2)), ((x1, y2), (x1, y1))):
@@ -392,23 +392,47 @@ class Dxf:
             if isinstance(curve, Part.Circle):
                 c, r = curve.Center, curve.Radius
                 if e.isClosed():
-                    self._add((0, "CIRCLE"), (8, layer), (10, c.x), (20, c.y), (40, r))
+                    self._add((0, "CIRCLE"), (8, layer), (10, c.x), (20, c.y), (30, 0.0), (40, r))
                     continue
                 p0, p1 = e.valueAt(e.FirstParameter), e.valueAt(e.LastParameter)
                 if curve.Axis.z < 0:  # el DXF dibuja los arcos en sentido antihorario
                     p0, p1 = p1, p0
                 a0, a1 = (math.degrees(math.atan2(p.y - c.y, p.x - c.x)) % 360 for p in (p0, p1))
-                self._add((0, "ARC"), (8, layer), (10, c.x), (20, c.y), (40, r), (50, a0), (51, a1))
+                self._add((0, "ARC"), (8, layer), (10, c.x), (20, c.y), (30, 0.0), (40, r), (50, a0), (51, a1))
             else:
                 p0, p1 = e.Vertexes[0].Point, e.Vertexes[-1].Point
                 self.line(p0.x, p0.y, p1.x, p1.y, layer)
 
     def text(self, x, y, value, height=3.0, layer="NOTAS"):
-        self._add((0, "TEXT"), (8, layer), (10, x), (20, y), (40, height), (1, value))
+        self._add((0, "TEXT"), (8, layer), (10, x), (20, y), (30, 0.0), (40, height), (1, value), (7, "STANDARD"))
+
+    # Colores ACI por capa; las capas que no estén acá van en blanco/negro (7).
+    LAYER_COLORS = {"CORTE": 7, "PLEGADO": 5, "REFERENCIA": 8, "NOTAS": 3}
 
     def save(self, path):
+        """R12 completo (encabezado y tablas de tipo de línea, capas y estilo de texto):
+        los lectores de FreeCAD descartan los TEXT de un DXF que solo trae ENTITIES."""
+        layers = []
+        for row in self.rows:
+            code, value = row.split("\n", 1)
+            if code == "8" and value not in layers:
+                layers.append(value)
+        head = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "0", "ENDSEC",
+                "0", "SECTION", "2", "TABLES",
+                "0", "TABLE", "2", "LTYPE", "70", "1",
+                "0", "LTYPE", "2", "CONTINUOUS", "70", "0", "3", "Solid line", "72", "65", "73", "0", "40", "0.0",
+                "0", "ENDTAB",
+                "0", "TABLE", "2", "LAYER", "70", str(len(layers))]
+        for name in layers:
+            head += ["0", "LAYER", "2", name, "70", "0", "62", str(self.LAYER_COLORS.get(name, 7)), "6", "CONTINUOUS"]
+        head += ["0", "ENDTAB",
+                 "0", "TABLE", "2", "STYLE", "70", "1",
+                 "0", "STYLE", "2", "STANDARD", "70", "0", "40", "0.0", "41", "1.0", "50", "0.0",
+                 "71", "0", "42", "2.5", "3", "txt", "4", "",
+                 "0", "ENDTAB", "0", "ENDSEC",
+                 "0", "SECTION", "2", "ENTITIES"]
         with open(path, "w", encoding="ascii", errors="replace") as fh:
-            fh.write("0\nSECTION\n2\nENTITIES\n" + "\n".join(self.rows) + "\n0\nENDSEC\n0\nEOF\n")
+            fh.write("\n".join(head) + "\n" + "\n".join(self.rows) + "\n0\nENDSEC\n0\nEOF\n")
 
 
 def backplate_bend_angle():
