@@ -79,6 +79,8 @@ MATERIALS = {
     "acople": ("#c8473d", 1.0, "metal"),
     "plastico_rojo": ("#d9442c", 1.0, "plastico"),
     "plastico_negro": ("#2a2e33", 1.0, "plastico"),
+    "plastico_blanco": ("#eef0f2", 1.0, "plastico"),
+    "madera": ("#c9a46a", 1.0, "mate"),
     "bandeja_1": ("#d99a3a", 1.0, "mate"),
     "bandeja_2": ("#e2ad50", 1.0, "mate"),
     "bandeja_3": ("#eac067", 1.0, "mate"),
@@ -100,6 +102,7 @@ PALETTE = {
     "acople_8x8_motor": "acople",
     "carro_plegado_corredera_perno": "chapa_negra",
     "dos_finales_de_carrera": "plastico_rojo",
+    "dos_reed": "plastico_blanco",
     "varilla_tres_bujes_tres_pernos": "acero_oscuro",
     "plenum_superior_ventilador": "aluminio",
     "deflector_inferior_bandejas_0p5mm": "aluminio",
@@ -110,6 +113,9 @@ PALETTE_PIECES = {
     "carro_plegado_corredera_perno_pieza_003": "bronce",
     "carro_plegado_corredera_perno_pieza_004": "acero",
     "plenum_superior_ventilador_pieza_002": "plastico_negro",
+    "cuna_brazo_bandeja_%d_pieza_002" % gen.REED_TRAY: "plastico_blanco",  # imán de los reed
+    "dos_reed_pieza_001": "madera",  # tacos
+    "dos_reed_pieza_003": "madera",
     "fc_bandeja_agua": "budinera",
     "fc_agua_referencia": "agua",
     "fc_chapa_impacto": "chapa_impacto",
