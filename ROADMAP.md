@@ -115,7 +115,7 @@ Terminado cuando: el FCStd no tiene interferencias y cada pendiente del handoff 
 ### 1.2 Estructura del manual (16–20/11)
 
 - [x] Repartir `index.md` en las páginas por etapa que ya existen (rama `manual-v3` del repo del manual, sin publicar).
-- [x] Renombrar a v3 en `mkdocs.yml` y títulos. El PDF se regenera en 1.6.
+- [x] Renombrar a v3 en `mkdocs.yml`, títulos y PDF.
 - [x] Rehacer la sección del deflector con la geometría nueva: desarrollo, pliegues de 50° y 20° (hoy dice 60° y 30° en la tabla de dimensiones y en el paso 4) y altura de 300 mm.
 - [x] Agregar las secciones que faltan: resistencia con contraplaca, carro plegado, chapa de impacto. Los datos sin confirmar quedan en recuadros "Pendiente".
 
@@ -154,10 +154,10 @@ Terminado cuando: la planilla se puede completar sin consultar otro documento.
 
 ### 1.6 Figuras, STEP y PDF (30/11 – 3/12)
 
-- [ ] Traer la carpeta `scripts/` del repo del manual: está en git (`export_manual.py`, `render_manual.FCMacro`, `test_export_manual.py`) pero no en la carpeta de trabajo.
-- [ ] Regenerar capturas y STEP desde el FCStd congelado con esos scripts.
-- [ ] Actualizar `fuentes/cad-exportacion.json` con los SHA-256.
-- [ ] Generar el PDF con `docs/build_doc.py`.
+- [x] Traer la carpeta `scripts/` del repo del manual (`git sparse-checkout add scripts`).
+- [x] Regenerar capturas y STEP desde el FCStd congelado (`fuentes/LibreIncu_Rediseno_Despiece.FCStd`, SHA-256 `b8745aab…`), por el bridge MCP: `herramientas/README.md`. Se agregan vistas y STEP del deflector, la fuente de calor y el carro, y desarrollos acotados del deflector, la contraplaca y el carro (DXF publicados en `docs/cad/`).
+- [x] Actualizar `fuentes/cad-exportacion.json` con los SHA-256.
+- [x] Generar el PDF con `docs/build_doc.py` (36 páginas, rama `manual-v3`, sin publicar).
 
 Terminado cuando: el PDF está generado y los SHA-256 coinciden.
 
@@ -284,3 +284,4 @@ Las compras corren en paralelo desde el 11/11.
 | 11/11/2026 | Finales de carrera según la foto de Pablo: contra el lateral, los pisan los dedos del carro (+10,6° abajo, −30° arriba). |
 | 11/11/2026 | Carro: vuelve la chapa original, con torsión de las orejas. Finales de carrera por posición del rodillo: conmutan a +19,6° y −37,8°. |
 | 12/11/2026 | Fuente de v3: `LibreIncu_Rediseno_Despiece.FCStd`. Lista de materiales v3 en `LibreIncu_Despiece_v3.xlsx`. Rotación: 2 reed para posición + 2 V-156-1C25 para seguridad. |
+| 12/11/2026 | Manual v3 por etapas en la rama `manual-v3`: fuente CAD congelada, STEP, capturas, desarrollos DXF y PDF regenerados. Chapa de impacto con autoperforantes o remaches; final de carrera A arriba (IN1, giro a la derecha), B abajo (IN2, giro a la izquierda). |
