@@ -130,6 +130,7 @@ row("Tornillería", "Tornillo cabeza en cruz M6 x 12", 4, "u", "", E_EST, "INTI 
 row("Tornillería", "Tuerca hexagonal M6", 3, "u", "", E_EST, "INTI 00", "", None, None, "")
 row("Tornillería", "Arandela plana M6", 13, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
 row("Tornillería", "Tornillos KFL08 y KP08", 16, "u", "M4 [S]: 2 por soporte (6 KFL08 + 2 KP08)", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
+row("Tornillería", "Tornillo autorroscante 2,9 x 9,5 (brida de la tuerca T8)", 8, "u", "4 por mitad de tuerca, en agujeros de Ø3 del carro; largo 9,5 [S]", E_ROT, "CAD", "", None, None, "Nuevo")
 row("Tornillería", "Precinto plástico 3,6 x 150", 4, "u", "", E_PM, "INTI 00", "", None, None, "")
 
 
