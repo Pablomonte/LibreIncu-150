@@ -123,12 +123,14 @@ Terminado cuando: la navegación de `mkdocs.yml` sigue el orden de fabricación.
 
 ### 1.3 Lista de materiales (16–25/11)
 
-- [ ] Agregar las piezas del rediseño al despiece.
-- [ ] Completar la sección Carcasa.
-- [ ] Corregir cantidades contra el CAD (KFL08, KP08, finales de carrera).
-- [ ] Completar precios y enlaces faltantes.
-- [ ] Agregar columnas: material/medida de corte, etapa de fabricación.
-- [ ] Volcar a `inventario.md` y a una planilla.
+Planilla: `LibreIncu_Despiece_v3.xlsx`, hoja "Despiece v3", generada por `despiece_v3_xlsx.py` desde `LibreIncu nuevo.xlsx`. Total con precio (12/11): 867.445 $ por incubadora.
+
+- [x] Agregar las piezas del rediseño al despiece.
+- [x] Completar la sección Carcasa (planos del INTI).
+- [x] Corregir cantidades contra el CAD: 6 KFL08, 2 KP08, 2 finales de carrera V-156-1C25 (seguridad) + 2 reed (posición).
+- [ ] Completar precios y enlaces faltantes: 29 filas sin precio (16 piezas a medida, 13 comerciales) y 7 sin cantidad. Los averigua Pablo. 23 precios son de tiendas web, no de ML.
+- [x] Agregar columnas: material/medida de corte, etapa de fabricación.
+- [ ] Volcar a `inventario.md` (la planilla ya está).
 
 Terminado cuando: cada pieza del CAD tiene fila y el total por incubadora no tiene filas en 0.
 
