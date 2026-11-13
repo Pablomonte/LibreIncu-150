@@ -285,3 +285,4 @@ Las compras corren en paralelo desde el 11/11.
 | 11/11/2026 | Carro: vuelve la chapa original, con torsión de las orejas. Finales de carrera por posición del rodillo: conmutan a +19,6° y −37,8°. |
 | 12/11/2026 | Fuente de v3: `LibreIncu_Rediseno_Despiece.FCStd`. Lista de materiales v3 en `LibreIncu_Despiece_v3.xlsx`. Rotación: 2 reed para posición + 2 V-156-1C25 para seguridad. |
 | 12/11/2026 | Manual v3 por etapas en la rama `manual-v3`: fuente CAD congelada, STEP, capturas, desarrollos DXF y PDF regenerados. Chapa de impacto con autoperforantes o remaches; final de carrera A arriba (IN1, giro a la derecha), B abajo (IN2, giro a la izquierda). |
+| 12/11/2026 | Carro: agujeros de la brida de Ø3 para tornillos autorroscantes de 2,9 mm (8 en la lista de materiales). El sólido del carro pasa a ser el Pad del sketch, igual al DXF: se quitan los redondeos 3D rotos. Despiece, STEP, capturas, desarrollo y PDF regenerados. |
