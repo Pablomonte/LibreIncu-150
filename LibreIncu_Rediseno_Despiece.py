@@ -5,7 +5,7 @@ finales de carrera) y reconstruye con cotas explícitas el mecanismo de
 rotación, el soporte del ventilador, el deflector y el carro del husillo.
 La fuente de calor la agrega fuente_calor.py.
 
-Salidas: el FCStd editable, un STEP plano del conjunto y el desarrollo del
+Salidas: el FCStd editable, un STEP plano del conjunto (con colores si corre con interfaz) y el desarrollo del
 deflector (Deflector_Aire.dxf). Cotas en mm;
 X = ancho, Y = profundidad desde el fondo, Z = altura desde el piso.
 """
@@ -220,6 +220,47 @@ COMPONENTS = [
     ("dos_reed", "Dos sensores reed", "Husillo", "Reed A (posición superior) y B (posición inferior), %g x %g x %g, sobre tacos de %g mm contra el lateral del husillo, del lado del fondo del eje de la bandeja superior; imán en el brazo de esa cuna, a %g mm del eje" % (
         REED_BODY[0], REED_BODY[1], REED_BODY[2], REED_SPACER, -MAGNET_FROM_AXIS)),
 ]
+
+
+# Colores por pieza, los mismos de la animación; las bandejas usan los de su familia.
+COMPONENT_COLORS = {  # prefijo del componente: color sRGB
+    "camara_referencia": "#cfd6dd",
+    "eje_bandeja_": "#9aa3ad",
+    "cuna_brazo_bandeja_": "#5f6872",
+    "soporte_KL08_": "#bfc5cb",
+    "husillo_8mm_400mm": "#9aa3ad",
+    "soporte_KP08_": "#bfc5cb",
+    "acople_8x8_motor": "#c8473d",
+    "carro_plegado_corredera_perno": "#2f343a",
+    "dos_finales_de_carrera": "#d9442c",
+    "varilla_tres_bujes_tres_pernos": "#5f6872",
+    "plenum_superior_ventilador": "#d3d9df",
+    "deflector_inferior_bandejas_0p5mm": "#d3d9df",
+    "dos_reed": "#eef0f2",
+}
+PIECE_COLORS = {  # piezas de otro material dentro de su componente
+    "carro_plegado_corredera_perno_pieza_002": "#c99a3c",  # tuerca T8
+    "carro_plegado_corredera_perno_pieza_003": "#c99a3c",
+    "carro_plegado_corredera_perno_pieza_004": "#9aa3ad",  # perno
+    "plenum_superior_ventilador_pieza_002": "#2a2e33",  # ventilador
+    "cuna_brazo_bandeja_%d_pieza_002" % REED_TRAY: "#eef0f2",  # imán de los reed
+    "dos_reed_pieza_001": "#c9a46a",  # tacos
+    "dos_reed_pieza_003": "#c9a46a",
+}
+WALL_TRANSPARENCY = 85  # paredes de referencia, para ver adentro
+
+
+def rgb(hex_color):
+    return tuple(int(hex_color[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+
+
+def piece_color(component_name, piece_name, family):
+    if piece_name in PIECE_COLORS:
+        return rgb(PIECE_COLORS[piece_name])
+    for prefix, color in COMPONENT_COLORS.items():
+        if component_name.startswith(prefix):
+            return rgb(color)
+    return COLORS.get(family, (0.75, 0.75, 0.75))
 
 
 COLORS = {
@@ -897,7 +938,6 @@ def build():
             leaves = [leaf for leaf in leaves if leaf.BoundBox.XMax > 0.0]
         component.CantidadPiezas = len(leaves)
         total_leaves += len(leaves)
-        color = COLORS.get(family, (0.75, 0.75, 0.75))
         for leaf_index, leaf in enumerate(leaves, start=1):
             obj = doc.addObject("Part::Feature", "%s_pieza_%03d" % (name, leaf_index))
             obj.Label = "%s / pieza %03d" % (label, leaf_index)
@@ -912,8 +952,10 @@ def build():
             add_property(obj, "App::PropertyInteger", "IndicePieza", "Identificación", leaf_index)
             add_property(obj, "App::PropertyString", "EditableComo", "Identificación", "Part::Feature independiente; posición global conservada")
             if obj.ViewObject is not None:
-                obj.ViewObject.ShapeColor = color
+                obj.ViewObject.ShapeColor = piece_color(name, obj.Name, family)
                 obj.ViewObject.LineColor = (0.18, 0.18, 0.18)
+                if name == "camara_referencia":
+                    obj.ViewObject.Transparency = WALL_TRANSPARENCY
 
     fuente_calor.add_to_document(doc, root, fuente_calor.chamber_origin())
 
@@ -925,7 +967,11 @@ def build():
         obj for obj in doc.Objects
         if obj.TypeId == "Part::Feature" and not obj.Shape.isNull()
     ]
-    Part.export(features, PRECISO_STEP_PATH)
+    if App.GuiUp:  # con interfaz, el STEP lleva los colores de cada pieza
+        import ImportGui
+        ImportGui.export(features, PRECISO_STEP_PATH)
+    else:
+        Part.export(features, PRECISO_STEP_PATH)
     doc.saveAs(FCSTD_PATH)
     print("FCStd generado: %s" % FCSTD_PATH)
     print("STEP preciso generado: %s" % PRECISO_STEP_PATH)
