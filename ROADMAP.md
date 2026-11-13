@@ -114,10 +114,10 @@ Terminado cuando: el FCStd no tiene interferencias y cada pendiente del handoff 
 
 ### 1.2 Estructura del manual (16–20/11)
 
-- [ ] Repartir `index.md` en las páginas por etapa que ya existen.
-- [ ] Renombrar a v3 en `mkdocs.yml`, títulos y PDF.
-- [ ] Rehacer la sección del deflector con la geometría nueva: desarrollo, pliegues de 50° y 20° (hoy dice 60° y 30° en la tabla de dimensiones y en el paso 4) y altura de 300 mm.
-- [ ] Agregar las secciones que faltan: resistencia con contraplaca, carro plegado, chapa de impacto.
+- [x] Repartir `index.md` en las páginas por etapa que ya existen (rama `manual-v3` del repo del manual, sin publicar).
+- [x] Renombrar a v3 en `mkdocs.yml` y títulos. El PDF se regenera en 1.6.
+- [x] Rehacer la sección del deflector con la geometría nueva: desarrollo, pliegues de 50° y 20° (hoy dice 60° y 30° en la tabla de dimensiones y en el paso 4) y altura de 300 mm.
+- [x] Agregar las secciones que faltan: resistencia con contraplaca, carro plegado, chapa de impacto. Los datos sin confirmar quedan en recuadros "Pendiente".
 
 Terminado cuando: la navegación de `mkdocs.yml` sigue el orden de fabricación.
 
