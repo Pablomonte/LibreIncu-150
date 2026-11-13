@@ -64,6 +64,15 @@ CUNA_LEG = 10.0
 CUNA_X_MIN = 26.0
 CUNA_X_MAX = 434.0
 CUNA_DEPTH = 400.0
+# Muñones del eje y pernos de la varilla: barra Ø8 cortada que pasa por el ala
+# vertical del brazo, casi en su borde inferior, y va soldada. El eje no atraviesa
+# la bandeja: cada muñón termina dentro de su KFL08, sin sobresalir hacia el
+# lateral (unos 3 cm afuera de la cuna). El perno de la varilla sale 30 mm.
+CUNA_HOLE_FROM_BOTTOM = 4.5  # [S] centro del agujero sobre el borde inferior del ala
+STUB_DIAMETER = 8.0
+STUB_END_INSET = 1.0  # [S] el muñón termina antes de la cara del KFL08 que apoya en el lateral
+LINK_PIN_OUT = 30.0
+CUNA_RISE = CUNA_LEG - CUNA_HOLE_FROM_BOTTOM  # cuna y bandeja más altas que en la plantilla base
 LINKAGE_ARM = 100.0
 LINKAGE_Y = PIVOT_Y - LINKAGE_ARM
 LINKAGE_X = 440.0  # Original lateral datum, still awaiting measurement.
@@ -82,11 +91,11 @@ FAN_SUPPORT_ANGLE = math.degrees(math.atan2(FAN_LOWER_FROM_ROOF, FAN_SUPPORT_RUN
 
 # KFL08 tray support dimensions read from the supplied catalog image.
 # The user called these parts KL08; KFL08 is the catalog designation shown in
-# the reference. H=48, L=27, A=8.5, J=34.8, N=4.8 and d=8 mm.
+# the reference. H=48, L=27, A=8.5, J=37, N=4.8 and d=8 mm.
 KFL08_PLATE_THICKNESS = 8.5
 KFL08_PLATE_LENGTH = 48.0
 KFL08_PLATE_HEIGHT = 27.0
-KFL08_HOLE_CENTER_SPACING = 34.8
+KFL08_HOLE_CENTER_SPACING = 37.0
 KFL08_BORE_DIAMETER = 8.0
 KFL08_MOUNT_HOLE_DIAMETER = 4.8
 KFL08_BEARING_OUTER_DIAMETER = 27.0
@@ -129,6 +138,8 @@ CARRIAGE_SLOT_FX = (0.0, 53.0)  # recorrido del centro del perno en el desarroll
 CARRIAGE_T = 3.2  # espesor de la chapa; se verifica contra el FCStd
 CARRIAGE_PIN_RADIUS = 180.0  # [S] distancia del perno al eje de la bandeja; medir
 CARRIAGE_PIN_DIAMETER = 7.8  # la ranura mide 8 mm
+CARRIAGE_PIN_RISE = 40.0  # el perno va soldado en una planchuela de la cuna que lo sube 40 mm sobre el eje
+CARRIAGE_PLATE = (10.0, STEEL_THICKNESS)  # planchuela del perno: ancho, espesor [S]
 CARRIAGE_WEB_X = SCREW_X + CARRIAGE_T / 2  # cara del alma del lado de la pared: plano medio en el husillo
 CARRIAGE_Y0 = SCREW_Y + CARRIAGE_RING_FY - CARRIAGE_TWIST[1] - CARRIAGE_T  # eje de torsión: anillos en el husillo
 CARRIAGE_SLOT = tuple(sorted(CARRIAGE_Y0 + CARRIAGE_EAR_AXIS_FX - fx for fx in CARRIAGE_SLOT_FX))  # Y del perno
@@ -148,15 +159,34 @@ LIMIT_KP08_GAP = 1.0  # del final de abajo a la base del KP08 inferior
 LIMIT_ROLLER = 4.8  # diámetro y ancho del rodillo
 LIMIT_PRETRAVEL = 2.0  # [S] carrera del rodillo hasta que conmuta
 
+# Reed de posición: contra el lateral del husillo, del lado del fondo del eje de
+# la bandeja superior, sobre un taco; el imán va pegado a la cara exterior del
+# brazo de esa cuna. Centros medidos por Pablo. Inclinación del largo del reed
+# en el plano del lateral (+ sube hacia la puerta); None: en línea con el eje.
+REED_TRAY = CARRIAGE_TRAY
+REED_BODY = (27.0, 14.0, 9.0)  # largo, ancho, espesor (reed y su imán)
+REED_CENTERS = (  # (nombre, función, desde el fondo, desde el techo, inclinación)
+    ("A", "posición superior", 210.0, 210.0, -30.0),
+    ("B", "posición inferior", 210.0, 305.0, None),
+)
+REED_SPACER = 10.0  # [S] taco bajo el reed: deja 8 mm entre reed e imán
+MAGNET_FROM_AXIS = -55.0  # centro del imán desde el eje, hacia el fondo
+MAGNET_FROM_TOP = REED_BODY[1] / 2  # canto del imán contra el borde superior del brazo
+
 # Ajustes hechos a mano por Pablo en el dibujo.
 CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
 HAND_PLACEMENTS = {  # nombre de la pieza: (base, cuaternión)
     "plenum_superior_ventilador_pieza_002": ((235.0, 224.8584, 848.4938), (0.353668, 0.0, 0.0, 0.935371)),
 }
 
-AXIS_DESCRIPTION = "Eje medido; z=%%g mm; y=%g mm" % PIVOT_Y
-CUNA_DESCRIPTION = "Cuna de perfiles L%gx%gx%g; largo de brazos nominal %g mm pendiente de confirmar" % (
-    CUNA_LEG, CUNA_LEG, STEEL_THICKNESS, CUNA_DEPTH)
+AXIS_DESCRIPTION = ("Dos muñones Ø%g soldados a la cuna, terminan dentro de los KFL08: salen %g mm del lado opuesto "
+                    "y %g mm del lado del husillo; eje z=%%g mm; y=%g mm" % (
+                        STUB_DIAMETER, CUNA_X_MIN - STUB_END_INSET, CHAMBER_WIDTH - STUB_END_INSET - CUNA_X_MAX,
+                        PIVOT_Y))
+CUNA_DESCRIPTION = ("Cuna de perfiles L%gx%gx%g; largo de brazos nominal %g mm pendiente de confirmar; agujeros Ø%g a "
+                    "%g mm del borde inferior del ala" % (CUNA_LEG, CUNA_LEG, STEEL_THICKNESS, CUNA_DEPTH,
+                                                         STUB_DIAMETER, CUNA_HOLE_FROM_BOTTOM))
+KFL08_DESCRIPTION = "Brida de dos orejas KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm, agujeros Ø4,8 a 37 mm"
 KP08_DESCRIPTION = "Centro a %g mm del techo; z=%g mm"
 
 COMPONENTS = [
@@ -164,29 +194,31 @@ COMPONENTS = [
     ("eje_bandeja_1", "Eje de bandeja 1", "Bandeja 1", AXIS_DESCRIPTION % AXIS_ZS[0]),
     ("bandeja_1", "Bandeja 1", "Bandeja 1", "Bandeja nominal 400 x 400 mm"),
     ("cuna_brazo_bandeja_1", "Cuna / brazos de bandeja 1", "Bandeja 1", CUNA_DESCRIPTION),
-    ("soporte_KL08_1_izquierda", "Soporte KFL08/KL08 1 izquierda", "Bandeja 1", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
-    ("soporte_KL08_1_derecha", "Soporte KFL08/KL08 1 derecha", "Bandeja 1", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("soporte_KL08_1_izquierda", "Soporte KFL08/KL08 1 izquierda", "Bandeja 1", KFL08_DESCRIPTION),
+    ("soporte_KL08_1_derecha", "Soporte KFL08/KL08 1 derecha", "Bandeja 1", KFL08_DESCRIPTION),
     ("eje_bandeja_2", "Eje de bandeja 2", "Bandeja 2", AXIS_DESCRIPTION % AXIS_ZS[1]),
     ("bandeja_2", "Bandeja 2", "Bandeja 2", "Bandeja nominal 400 x 400 mm"),
     ("cuna_brazo_bandeja_2", "Cuna / brazos de bandeja 2", "Bandeja 2", CUNA_DESCRIPTION),
-    ("soporte_KL08_2_izquierda", "Soporte KFL08/KL08 2 izquierda", "Bandeja 2", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
-    ("soporte_KL08_2_derecha", "Soporte KFL08/KL08 2 derecha", "Bandeja 2", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("soporte_KL08_2_izquierda", "Soporte KFL08/KL08 2 izquierda", "Bandeja 2", KFL08_DESCRIPTION),
+    ("soporte_KL08_2_derecha", "Soporte KFL08/KL08 2 derecha", "Bandeja 2", KFL08_DESCRIPTION),
     ("eje_bandeja_3", "Eje de bandeja 3", "Bandeja 3", AXIS_DESCRIPTION % AXIS_ZS[2]),
     ("bandeja_3", "Bandeja 3", "Bandeja 3", "Bandeja nominal 400 x 400 mm"),
     ("cuna_brazo_bandeja_3", "Cuna / brazos de bandeja 3", "Bandeja 3", CUNA_DESCRIPTION),
-    ("soporte_KL08_3_izquierda", "Soporte KFL08/KL08 3 izquierda", "Bandeja 3", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
-    ("soporte_KL08_3_derecha", "Soporte KFL08/KL08 3 derecha", "Bandeja 3", "Brida ovalada KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm"),
+    ("soporte_KL08_3_izquierda", "Soporte KFL08/KL08 3 izquierda", "Bandeja 3", KFL08_DESCRIPTION),
+    ("soporte_KL08_3_derecha", "Soporte KFL08/KL08 3 derecha", "Bandeja 3", KFL08_DESCRIPTION),
     ("husillo_8mm_400mm", "Husillo Ø8 x 400 mm", "Husillo", "Desde z=%g mm hasta z=%g mm; inicio a %g mm del techo" % (SCREW_BOTTOM_Z, SCREW_TOP_Z, SCREW_START_FROM_ROOF)),
     ("soporte_KP08_superior", "Soporte KP08 superior", "KP08", KP08_DESCRIPTION % (KP08_UPPER_FROM_ROOF, KP08_UPPER_Z)),
     ("soporte_KP08_inferior", "Soporte KP08 inferior", "KP08", KP08_DESCRIPTION % (KP08_LOWER_FROM_ROOF, KP08_LOWER_Z)),
     ("acople_8x8_motor", "Acople 8:8 con motor", "Acople", "Modelo importado; eje del husillo y eje del motor Ø8 mm"),
-    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd con el alma en el plano del husillo; cuellos torcidos 90° y orejas plegadas hacia el fondo; tuerca T8 antijuego en dos mitades y perno de la cuna de la bandeja 3 en la ranura"),
+    ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd con el alma en el plano del husillo; cuellos torcidos 90° y orejas plegadas hacia el fondo; tuerca T8 antijuego en dos mitades; perno soldado a la planchuela de la cuna de la bandeja 3, 40 mm sobre el eje, en la ranura"),
     ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; las orejas del carro pisan los rodillos"),
-    ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros y pernos nominales Ø8; datum lateral pendiente" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS)),
+    ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros Ø8; pernos: muñones Ø8 soldados a la cuna como los del eje; datum lateral pendiente" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
     ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; %g mm total / %g mm libres + lengüetas de %g mm plegadas hacia arriba; paño de %g mm a %g° hacia abajo, pliegues de %g° y %g°; paño superior vertical a %g mm del fondo; punto más bajo a %g mm del piso" % (
         CHAMBER_WIDTH + 2 * DEFLECTOR_TAB, CHAMBER_WIDTH, DEFLECTOR_TAB, DEFLECTOR_SEGMENTS[0],
         DEFLECTOR_INCLINATION, DEFLECTOR_BENDS[0], DEFLECTOR_BENDS[1], DEFLECTOR_UPRIGHT_GAP, DEFLECTOR_LOWEST_Z)),
+    ("dos_reed", "Dos sensores reed", "Husillo", "Reed A (posición superior) y B (posición inferior), %g x %g x %g, sobre tacos de %g mm contra el lateral del husillo, del lado del fondo del eje de la bandeja superior; imán en el brazo de esa cuna, a %g mm del eje" % (
+        REED_BODY[0], REED_BODY[1], REED_BODY[2], REED_SPACER, -MAGNET_FROM_AXIS)),
 ]
 
 
@@ -262,50 +294,40 @@ def make_chamber():
 
 
 def make_kl08_support(center_z, side):
-    """Vertical capsule/oval KFL08 flange, bore and two mounting holes."""
+    """KFL08 de catálogo: brida de dos orejas (cuerpo Ø27, orejas R5,5), agujeros a 37 mm uno sobre otro."""
 
     x = 0.0 if side == "izquierda" else CHAMBER_WIDTH - KFL08_PLATE_THICKNESS
     y = PIVOT_Y
     t = KFL08_PLATE_THICKNESS
-    length = KFL08_PLATE_LENGTH
-    width = KFL08_PLATE_HEIGHT
-    radius = width / 2.0
-    straight = length - width
-    plate = Part.makeBox(
-        t,
-        width,
-        straight,
-        App.Vector(x, y - width / 2.0, center_z - straight / 2.0),
-    )
-    for end_z in (center_z - straight / 2.0, center_z + straight / 2.0):
-        plate = plate.fuse(
-            Part.makeCylinder(radius, t, App.Vector(x, y, end_z), App.Vector(1, 0, 0))
-        )
-    bearing_boss = Part.makeCylinder(
-        KFL08_BEARING_OUTER_DIAMETER / 2.0,
-        t,
-        App.Vector(x, y, center_z),
-        App.Vector(1, 0, 0),
-    )
-    support = plate.fuse(bearing_boss)
-    support = support.cut(
+    R = KFL08_PLATE_HEIGHT / 2.0  # cuerpo redondo, L = 27
+    d = KFL08_HOLE_CENTER_SPACING / 2.0  # J / 2
+    r = (KFL08_PLATE_LENGTH - KFL08_HOLE_CENTER_SPACING) / 2.0  # orejas: H = J + 2 r
+    sb = (R - r) / d  # tangente exterior entre el cuerpo y cada oreja
+    cb = math.sqrt(1.0 - sb * sb)
+    axis = App.Vector(1, 0, 0)
+    plate = Part.makeCylinder(R, t, App.Vector(x, y, center_z), axis)
+    for k in (1, -1):
+        ear_z = center_z + k * d
+        plate = plate.fuse(Part.makeCylinder(r, t, App.Vector(x, y, ear_z), axis))
+        pts = [App.Vector(x, y + sy * R * cb, center_z + k * R * sb) for sy in (1, -1)]
+        pts += [App.Vector(x, y - sy * r * cb, ear_z + k * r * sb) for sy in (1, -1)]
+        web = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(App.Vector(t, 0, 0))
+        plate = plate.fuse(web)
+    support = plate.cut(
         Part.makeCylinder(
             KFL08_BORE_DIAMETER / 2.0,
             t + 2.0,
             App.Vector(x - 1.0, y, center_z),
-            App.Vector(1, 0, 0),
+            axis,
         )
     )
-    for hole_z in (
-        center_z - KFL08_HOLE_CENTER_SPACING / 2.0,
-        center_z + KFL08_HOLE_CENTER_SPACING / 2.0,
-    ):
+    for hole_z in (center_z - d, center_z + d):
         support = support.cut(
             Part.makeCylinder(
                 KFL08_MOUNT_HOLE_DIAMETER / 2.0,
                 t + 2.0,
                 App.Vector(x - 1.0, y, hole_z),
-                App.Vector(1, 0, 0),
+                axis,
             )
         )
     return support.removeSplitter()
@@ -417,11 +439,44 @@ def source_component_shapes():
         App.closeDocument(source_doc.Name)
 
 
-def make_cuna(center_z):
-    """Four L10x10x3.2 profiles joined into a cradle; nominal 400 mm depth."""
+def cuna_bottom(center_z):
+    """Cara de abajo de la cuna: los agujeros del eje quedan casi en el borde inferior del ala."""
+    return center_z - CUNA_HOLE_FROM_BOTTOM
+
+
+def stub_out(side):
+    """Largo del muñón del eje afuera de la cuna: termina dentro del KFL08 de ese lado."""
+    if side == "izquierda":
+        return CUNA_X_MIN - STUB_END_INSET
+    return CHAMBER_WIDTH - STUB_END_INSET - CUNA_X_MAX
+
+
+def make_stub(y, z, side, out=None):
+    """Barra Ø8 desde la cara interior del ala vertical hasta `out` afuera de la cuna (muñón si no se da)."""
+    out = stub_out(side) if out is None else out
+    if side == "izquierda":
+        x0 = CUNA_X_MIN - out
+    else:
+        x0 = CUNA_X_MAX - STEEL_THICKNESS
+    return Part.makeCylinder(STUB_DIAMETER / 2.0, out + STEEL_THICKNESS, App.Vector(x0, y, z),
+                             App.Vector(1, 0, 0))
+
+
+def carriage_pin_point():
+    """(Y, Z) del perno del carro con la bandeja horizontal."""
+    return PIVOT_Y - CARRIAGE_PIN_RADIUS, AXIS_ZS[CARRIAGE_TRAY - 1] + CARRIAGE_PIN_RISE
+
+
+def make_cuna(center_z, index):
+    """Four L10x10x3.2 profiles joined into a cradle; nominal 400 mm depth.
+
+    Agujeros Ø8 en el ala vertical para los muñones del eje (los dos brazos) y el
+    perno de la varilla (brazo del husillo). La cuna del carro lleva soldada la
+    planchuela del perno.
+    """
     t, leg = STEEL_THICKNESS, CUNA_LEG
     y0 = PIVOT_Y - CUNA_DEPTH / 2.0
-    z0 = center_z - leg
+    z0 = cuna_bottom(center_z)
     width = CUNA_X_MAX - CUNA_X_MIN
     profiles = []
     for x, mirrored in ((CUNA_X_MIN, False), (CUNA_X_MAX - leg, True)):
@@ -439,11 +494,24 @@ def make_cuna(center_z):
     result = profiles[0]
     for profile in profiles[1:]:
         result = result.fuse(profile)
+    for y, x0 in ((PIVOT_Y, CUNA_X_MIN - 1.0), (PIVOT_Y, CUNA_X_MAX - t), (LINKAGE_Y, CUNA_X_MAX - t)):
+        result = result.cut(Part.makeCylinder(STUB_DIAMETER / 2.0, t + 1.0, App.Vector(x0, y, center_z),
+                                              App.Vector(1, 0, 0)))
+    if index == CARRIAGE_TRAY:
+        pin_y, pin_z = carriage_pin_point()
+        w, pt = CARRIAGE_PLATE
+        plate = Part.makeBox(pt, w, pin_z - z0, App.Vector(CUNA_X_MAX, pin_y - w / 2.0, z0))
+        plate = plate.fuse(Part.makeCylinder(w / 2.0, pt, App.Vector(CUNA_X_MAX, pin_y, pin_z),
+                                             App.Vector(1, 0, 0)))
+        result = result.fuse(plate)
     return result.removeSplitter()
 
 
 def make_flat_linkage():
-    """Flat linkage 20x260x3.2, three pivot holes at measured axis levels."""
+    """Flat linkage 20x260x3.2, three pivot holes at measured axis levels.
+
+    Los pernos son muñones Ø8 soldados a la cuna, iguales a los del eje.
+    """
     z0 = (AXIS_ZS[0] + AXIS_ZS[-1] - LINKAGE_LENGTH) / 2.0
     strip = Part.makeBox(STEEL_THICKNESS, LINKAGE_WIDTH, LINKAGE_LENGTH,
                          App.Vector(LINKAGE_X, LINKAGE_Y - LINKAGE_WIDTH / 2.0, z0))
@@ -452,14 +520,13 @@ def make_flat_linkage():
         hole = Part.makeCylinder(4.0, STEEL_THICKNESS + 2,
                                 App.Vector(LINKAGE_X - 1, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
         strip = strip.cut(hole)
-        # Nominal pin/bushing sizes, pending measurement.
+        # Nominal bushing size, pending measurement.
         bushing = Part.makeCylinder(9.0, 12.0,
                     App.Vector(LINKAGE_X, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
         bore = Part.makeCylinder(4.0, 14.0,
                     App.Vector(LINKAGE_X - 1, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
         parts.append(bushing.cut(bore))
-        parts.append(Part.makeCylinder(4.0, 26.0,
-                    App.Vector(420.0, LINKAGE_Y, axis_z), App.Vector(1, 0, 0)))
+        parts.append(make_stub(LINKAGE_Y, axis_z, "derecha", LINK_PIN_OUT))
     return Part.makeCompound([strip.removeSplitter()] + parts)
 
 
@@ -573,7 +640,7 @@ def make_carriage():
     t = flat.BoundBox.ZLength
     if abs(t - CARRIAGE_T) > 0.01:
         raise RuntimeError("La chapa del carro mide %.2f mm, se esperaba %.2f" % (t, CARRIAGE_T))
-    axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
+    axis_z = carriage_pin_point()[1]  # altura del carro: la del perno, con la bandeja horizontal
     f0, f1 = CARRIAGE_TWIST
     ax = CARRIAGE_EAR_AXIS_FX
     y0 = CARRIAGE_Y0
@@ -625,22 +692,24 @@ def make_carriage():
         nut = nut.cut(Part.makeCylinder(SCREW_DIAMETER / 2, 2 * T8_LENGTH, seat - outward * T8_LENGTH, outward))
         nuts.append(nut.removeSplitter())
 
-    pin_x0 = CUNA_X_MAX - 6.0
+    pin_x0 = CUNA_X_MAX + CARRIAGE_PLATE[1]  # soldado a la cara exterior de la planchuela
+    pin_y, pin_z = carriage_pin_point()
     pin = Part.makeCylinder(CARRIAGE_PIN_DIAMETER / 2, CARRIAGE_WEB_X + 3.0 - pin_x0,
-                            App.Vector(pin_x0, PIVOT_Y - CARRIAGE_PIN_RADIUS, axis_z), App.Vector(1, 0, 0))
+                            App.Vector(pin_x0, pin_y, pin_z), App.Vector(1, 0, 0))
     return [carriage] + nuts + [pin]
 
 
 def carriage_ear_faces():
     """Cara de abajo de la oreja inferior y de arriba de la superior, con la bandeja horizontal."""
-    axis_z = AXIS_ZS[CARRIAGE_TRAY - 1]
+    carriage_z = carriage_pin_point()[1]
     reach = CARRIAGE_TWIST[1] + CARRIAGE_T
-    return axis_z - reach, axis_z + reach
+    return carriage_z - reach, carriage_z + reach
 
 
 def carriage_lift(angle):
     """Desplazamiento vertical del carro con la bandeja girada (positivo hacia arriba)."""
-    return -CARRIAGE_PIN_RADIUS * math.sin(math.radians(angle))
+    a = math.radians(angle)
+    return -CARRIAGE_PIN_RADIUS * math.sin(a) + CARRIAGE_PIN_RISE * (math.cos(a) - 1.0)
 
 
 def limit_switch_trips():
@@ -670,13 +739,50 @@ def make_limit_switches():
     return switches
 
 
+def reed_positions():
+    """(nombre, función, inclinación, centro (Y, Z)) de cada reed."""
+    axis = (PIVOT_Y, AXIS_ZS[REED_TRAY - 1])
+    out = []
+    for name, func, y, v, incl in REED_CENTERS:
+        c = (y, CHAMBER_HEIGHT - v)
+        if incl is None:
+            incl = math.degrees(math.atan2(axis[1] - c[1], axis[0] - c[0]))
+        out.append((name, func, incl, c))
+    return out
+
+
+def make_reeds():
+    """Taco y reed de cada sensor, contra el lateral del husillo y girados según su inclinación."""
+    length, width, thick = REED_BODY
+    shapes = []
+    for _, _, incl, (y, z) in reed_positions():
+        for x0, dx in ((CHAMBER_WIDTH - REED_SPACER, REED_SPACER),
+                       (CHAMBER_WIDTH - REED_SPACER - thick, thick)):
+            box = Part.makeBox(dx, length, width, App.Vector(x0, -length / 2.0, -width / 2.0))
+            box.rotate(App.Vector(0, 0, 0), App.Vector(1, 0, 0), incl)
+            box.translate(App.Vector(0, y, z))
+            shapes.append(box)
+    return shapes
+
+
+def make_magnet():
+    """Imán de los reed en la cara exterior del brazo del husillo de la cuna superior, bandeja horizontal."""
+    length, width, thick = REED_BODY
+    top = cuna_bottom(AXIS_ZS[REED_TRAY - 1]) + CUNA_LEG
+    y = PIVOT_Y + MAGNET_FROM_AXIS
+    return Part.makeBox(thick, length, width,
+                        App.Vector(CUNA_X_MAX, y - length / 2.0, top - 2.0 * MAGNET_FROM_TOP))
+
+
 def precise_overrides():
     """Return replacement shapes keyed by editable component name."""
 
     axes = AXIS_ZS
     overrides = {"camara_referencia": make_chamber()}
     for index, axis_z in enumerate(axes, start=1):
-        overrides["cuna_brazo_bandeja_%d" % index] = [make_cuna(axis_z)]
+        overrides["cuna_brazo_bandeja_%d" % index] = [make_cuna(axis_z, index)] + (
+            [make_magnet()] if index == REED_TRAY else [])
+        overrides["eje_bandeja_%d" % index] = [make_stub(PIVOT_Y, axis_z, side) for side in ("izquierda", "derecha")]
         overrides["soporte_KL08_%d_izquierda" % index] = [
             make_kl08_support(axis_z, "izquierda")
         ]
@@ -692,6 +798,7 @@ def precise_overrides():
     overrides["deflector_inferior_bandejas_0p5mm"] = make_deflector()
     overrides["carro_plegado_corredera_perno"] = make_carriage()
     overrides["dos_finales_de_carrera"] = make_limit_switches()
+    overrides["dos_reed"] = make_reeds()
     return overrides
 
 
@@ -745,6 +852,8 @@ def build():
         for prefix in ("eje_bandeja_", "bandeja_", "cuna_brazo_bandeja_"):
             for shape in template[prefix + str(index)]:
                 shape.translate(delta)
+        for shape in template["bandeja_%d" % index]:  # la bandeja sube con la cuna
+            shape.translate(App.Vector(0, 0, CUNA_RISE))
     overrides = precise_overrides()
     doc = App.newDocument("LibreIncu_Rediseno_Despiece")
 
