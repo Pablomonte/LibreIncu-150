@@ -40,35 +40,31 @@ VERSION = "v1"
 FECHA = datetime.date.today().strftime("%d/%m/%Y")
 MM = 1 / 25.4
 
-# Cunas: el muñón del eje (corto, soldado, sale 30 mm de cada lado) y los pernos
-# pasan por el ala vertical del brazo, casi en el borde superior.
-CUNA_HOLE_FROM_TOP = 5.0  # [S] centro del agujero bajo el borde superior del ala
-CUNA_HOLE_D = 8.0
+# Cunas: los muñones del eje y los pernos de la varilla son la misma pieza (barra
+# Ø8 cortada y soldada, sale 30 mm); pasan por el ala vertical del brazo, casi en
+# el borde inferior. El perno del carro va soldado en una planchuela.
+CUNA_HOLE_FROM_TOP = G.CUNA_LEG - G.CUNA_HOLE_FROM_BOTTOM  # centro del agujero bajo el borde superior
+CUNA_HOLE_D = G.STUB_DIAMETER
 CUNA_BACK = G.PIVOT_Y - G.CUNA_DEPTH / 2  # cara exterior del travesaño del fondo
 CUNA_HOLES = (  # (distancia desde el extremo del fondo, rótulo, solo en)
-    (G.PIVOT_Y - G.CARRIAGE_PIN_RADIUS - CUNA_BACK, "Perno del carro", "solo cuna superior"),
     (G.LINKAGE_Y - CUNA_BACK, "Perno de la varilla", "las 3 cunas"),
     (G.PIVOT_Y - CUNA_BACK, "Muñón del eje", "las 3 cunas"),
 )
+CARRO_PLATE_AT = G.PIVOT_Y - G.CARRIAGE_PIN_RADIUS - CUNA_BACK  # centro de la planchuela del perno del carro
 
 # Techo: pasa el acople 8:8 (Ø24) del husillo al motor.
 ACOPLE_D = 24.0
 TECHO_HOLE_D = 28.0  # [S] queda a 1 mm del lateral
 
-# Reed de posición: imán en el brazo de la cuna superior del lado del husillo,
-# reed en el lateral donde queda el imán en cada extremo del giro. Ángulo
-# positivo: baja el carro y sube el extremo de la puerta de la bandeja.
-REED_BODY = (27.0, 14.0, 9.0)  # largo, ancho, espesor (reed y su imán)
-REED_ANGLES = (("A", "posición superior", -30.0), ("B", "posición inferior", 18.0))
-MAGNET_FROM_AXIS = 170.0  # [S] centro del imán desde el eje, hacia la puerta: 30 mm del extremo
-MAGNET_FROM_TOP = REED_BODY[1] / 2  # imán con su canto contra el borde superior del brazo
-REED_SPACER = 10.0  # [S] taco bajo el reed: deja 8 mm entre reed e imán
-CUNA_TOP_TRAY = 3
+# Reed e imán: cotas en LibreIncu_Rediseno_Despiece.py (REED_*, MAGNET_*).
+REED_BODY, REED_SPACER = G.REED_BODY, G.REED_SPACER
+MAGNET_FROM_AXIS, MAGNET_FROM_TOP = G.MAGNET_FROM_AXIS, G.MAGNET_FROM_TOP
+reed_positions = G.reed_positions
 
 # Fijaciones propuestas (autoperforantes 4,2 mm), no dibujadas en el CAD.
 SCREW_D = 4.2
 NURSERY_SCREWS_FROM_END = 30.0  # 3 por soporte: a 30 mm de cada punta y al centro
-FAN_TAB = 15.0  # [S] pestaña plegada hacia abajo en cada costado de la chapa del ventilador
+FAN_TAB = 15.0  # [S] pestaña plegada hacia arriba en cada costado: no se ve desde la puerta
 FAN_SCREW_FRACTIONS = (1 / 6, 1 / 2, 5 / 6)
 
 
@@ -163,7 +159,7 @@ class Sheet:
 
     def write_pdf_full(self, path, margin=10):
         fig = self._page(self.w + 2 * margin, self.h + 2 * margin, -margin, -margin)
-        fig.savefig(path)
+        fig.savefig(path, metadata={"CreationDate": None})
         plt.close(fig)
 
     def write_pdf_tiles(self, path, page=(210.0, 297.0), margin=10.0, overlap=10.0):
@@ -174,7 +170,7 @@ class Sheet:
         cw, ch = pw - 2 * margin, ph - 2 * margin
         cols = 1 if self.w <= cw else math.ceil((self.w - overlap) / (cw - overlap))
         rows = 1 if self.h <= ch else math.ceil((self.h - overlap) / (ch - overlap))
-        with PdfPages(path) as pdf:
+        with PdfPages(path, metadata={"CreationDate": None}) as pdf:
             for r in range(rows):
                 for c in range(cols):
                     x0 = c * (cw - overlap) if cols > 1 else (self.w - cw) / 2
@@ -233,16 +229,20 @@ class Sheet:
 
 
 # Geometría de piezas que se fijan al lateral ---------------------------------
-def arm_point(r, h, angle):
-    """Punto del brazo de la cuna superior (r desde el eje hacia la puerta, h vertical) girado."""
-    a = math.radians(angle)
-    axis_z = G.AXIS_ZS[CUNA_TOP_TRAY - 1]
-    return (G.PIVOT_Y + r * math.cos(a) - h * math.sin(a), axis_z + r * math.sin(a) + h * math.cos(a))
-
-
-def reed_positions():
-    """(nombre, función, ángulo, centro (Y, Z)) de cada reed."""
-    return [(n, f, a, arm_point(MAGNET_FROM_AXIS, -MAGNET_FROM_TOP, a)) for n, f, a in REED_ANGLES]
+def kfl08_outline(sh, c):
+    """Brida de dos orejas del KFL08 (catálogo): cuerpo Ø L y orejas en las puntas, agujeros vertical."""
+    R = G.KFL08_PLATE_HEIGHT / 2  # cuerpo redondo, L = 27
+    d = G.KFL08_HOLE_CENTER_SPACING / 2  # J / 2
+    r = (G.KFL08_PLATE_LENGTH - G.KFL08_HOLE_CENTER_SPACING) / 2  # oreja: H = J + 2 r
+    b = math.degrees(math.asin((R - r) / d))  # tangente exterior entre cuerpo y oreja
+    cb, sb = math.cos(math.radians(b)), math.sin(math.radians(b))
+    for k in (1, -1):  # oreja de arriba y de abajo
+        e = (c[0], c[1] + k * d)
+        sh.arc(e, r, b if k > 0 else 180 + b, 180 - b if k > 0 else 360 - b, dash=True)
+        for sx in (1, -1):
+            sh.line((c[0] + sx * R * cb, c[1] + k * R * sb), (e[0] + sx * r * cb, e[1] + k * r * sb), dash=True)
+    sh.arc(c, R, -b, b, dash=True)
+    sh.arc(c, R, 180 - b, 180 + b, dash=True)
 
 
 def deflector_tabs():
@@ -272,15 +272,19 @@ def deflector_tabs():
 
 
 def fan_sheet():
-    """Chapa del ventilador sobre el lateral: canto de abajo, canto de arriba y tornillos de la pestaña."""
+    """Chapa del ventilador sobre el lateral: cara de arriba, borde de la pestaña y sus tornillos.
+
+    La pestaña se pliega hacia arriba desde la cara de arriba y se corta contra el techo.
+    """
     low = (G.CHAMBER_DEPTH - G.FAN_LOWER_FROM_DOOR, G.CHAMBER_HEIGHT - G.FAN_LOWER_FROM_ROOF)
     a = math.radians(G.FAN_SUPPORT_ANGLE)
-    d, n = (math.cos(a), math.sin(a)), (math.sin(a), -math.cos(a))  # a lo largo; hacia el ventilador
+    d, n = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))  # a lo largo; hacia arriba
     high = (low[0] + G.FAN_SUPPORT_LENGTH * d[0], low[1] + G.FAN_SUPPORT_LENGTH * d[1])
     screws = [(low[0] + f * G.FAN_SUPPORT_LENGTH * d[0] + FAN_TAB / 2 * n[0],
                low[1] + f * G.FAN_SUPPORT_LENGTH * d[1] + FAN_TAB / 2 * n[1]) for f in FAN_SCREW_FRACTIONS]
     tab_low = (low[0] + FAN_TAB * n[0], low[1] + FAN_TAB * n[1])
-    tab_high = (high[0] + FAN_TAB * n[0], high[1] + FAN_TAB * n[1])
+    t = (G.CHAMBER_HEIGHT - tab_low[1]) / d[1]  # el borde de la pestaña llega al techo
+    tab_high = (tab_low[0] + t * d[0], G.CHAMBER_HEIGHT)
     return low, high, tab_low, tab_high, screws
 
 
@@ -356,19 +360,16 @@ def lateral_superior(husillo):
     roof = lambda z: G.CHAMBER_HEIGHT - z  # noqa: E731
     rows = []
 
-    # Soportes KFL08: brida ovalada vertical, dos agujeros y el eje en el centro.
+    # Soportes KFL08: brida de dos orejas, agujeros uno sobre otro y el eje en el centro.
     r = G.KFL08_PLATE_HEIGHT / 2
-    half = (G.KFL08_PLATE_LENGTH - G.KFL08_PLATE_HEIGHT) / 2
     for idx, z in enumerate(G.AXIS_ZS, start=1):
         x, y = P(G.PIVOT_Y, z)
-        sh.line((x - r, y - half), (x - r, y + half), dash=True)
-        sh.line((x + r, y - half), (x + r, y + half), dash=True)
-        sh.arc((x, y + half), r, 0, 180, dash=True)
-        sh.arc((x, y - half), r, 180, 360, dash=True)
+        kfl08_outline(sh, (x, y))
         sh.circle((x, y), G.SCREW_DIAMETER, lw=0.2, dash=True, layer="REFERENCIA")
         cross(sh, (x, y))
         sh.text((x + sgn * (r + 4), y), "KFL08 bandeja %d (%s)\neje a %s del techo"
-                % (idx, ("inferior", "media", "superior")[idx - 1], fmt(roof(z))), 6, ha=side_in, va="center")
+                % (idx, ("inferior", "media", "superior")[idx - 1], fmt(roof(z))), 6,
+                ha="left" if side_in == "right" else "right", va="center")
         for dz, tag in ((G.KFL08_HOLE_CENTER_SPACING / 2, "a"), (-G.KFL08_HOLE_CENTER_SPACING / 2, "b")):
             label = "K%d%s" % (idx, tag)
             sh.hole(P(G.PIVOT_Y, z + dz), G.KFL08_MOUNT_HOLE_DIAMETER, label, side=side_in)
@@ -381,9 +382,9 @@ def lateral_superior(husillo):
     sh.line(P(*low), P(*tab_low), lw=0.2, dash=True)
     mid = P((low[0] + high[0]) / 2, (low[1] + high[1]) / 2)
     a = math.radians(G.FAN_SUPPORT_ANGLE)
-    sh.text((mid[0] + sgn * 5 * math.sin(a), mid[1] + 5 * math.cos(a)),
-            "Chapa del ventilador (cara de arriba) · pestaña de %s mm plegada hacia abajo [S]" % fmt(FAN_TAB),
-            5.5, ha="center", va="bottom", rot=-sgn * G.FAN_SUPPORT_ANGLE)
+    sh.text((mid[0] - sgn * 4 * math.sin(a), mid[1] - 4 * math.cos(a)),
+            "Chapa del ventilador (línea gruesa: cara de arriba) · pestaña de %s mm plegada hacia arriba [S]" % fmt(FAN_TAB),
+            5.5, ha="center", va="top", rot=-sgn * G.FAN_SUPPORT_ANGLE)
     for i, s in enumerate(screws, start=1):
         label = "V%d" % i
         sh.hole(P(*s), SCREW_D, label, side=side_in)
@@ -424,7 +425,7 @@ def lateral_superior(husillo):
                     "apoyar el final en el contorno y marcar sus agujeros" % (tag, fmt(ry), fmt(roof(rz))),
                     5.5, ha="right", va="center")
 
-        # Reed: contorno girado como el brazo de la cuna, centrado donde queda el imán.
+        # Reed: contorno girado según su inclinación.
         L, B = REED_BODY[0], REED_BODY[1]
         for n, func, ang, c in reed_positions():
             a = math.radians(ang)
@@ -433,9 +434,9 @@ def lateral_superior(husillo):
                        for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
             poly(sh, corners, lw=0.3, layer="REFERENCIA")
             cross(sh, P(*c), 5)
-            sh.text(P(c[0] - L / 2 - 4, c[1]), "Reed %s (%s) · bandeja a %+g°\ncentro a %s del fondo y %s del techo\n"
+            sh.text(P(c[0] - L / 2 - 6, c[1]), "Reed %s (%s)\ncentro a %s del fondo y %s del techo\n"
                     "sobre taco de %s mm; marcar sus agujeros con la pieza"
-                    % (n, func, ang, fmt(c[0]), fmt(roof(c[1])), fmt(REED_SPACER)), 5.5, ha="left", va="center")
+                    % (n, func, fmt(c[0]), fmt(roof(c[1])), fmt(REED_SPACER)), 5.5, ha="left", va="center")
             rows.append(("R%s" % n, c[0], roof(c[1]), 0, "reed (centro)"))
 
     tx0 = LAT_W - 245.0 if husillo else 75.0
@@ -447,12 +448,9 @@ def lateral_superior(husillo):
     ]
     if husillo:
         notes.append("RA, RB = centro del reed: el imán va en la cuna superior (plantilla de cunas).")
-    else:
-        notes += ["El muñón sale 30 mm de la cuna y de este lado entra 4 mm en el lateral:",
-                  "acortarlo a 26 mm o hacer un rebaje en el centro de cada KFL08."]
     sh.title_block(tx0, ty0, notes)
     hole_table(sh, tx0, ty0 - 50, rows, "techo")
-    sh.scale_check(tx0, 215.0)
+    sh.scale_check(LAT_W - 190.0 if husillo else 30.0, 10.0)  # abajo, lejos de los agujeros
     return sh
 
 
@@ -558,6 +556,7 @@ def cunas():
     sh = Sheet("plantilla_cunas", "Cunas: brazos de las tres bandejas", W, H)
     x0, L = 25.0, 225.0
     prof = G.CUNA_LEG
+    magnet = G.CUNA_DEPTH / 2 + MAGNET_FROM_AXIS  # desde el extremo del fondo
     for top, title, holes, note in (
         (H - 30, "Brazo del lado del husillo (visto desde afuera)", CUNA_HOLES,
          "Extremo del FONDO: doblar la solapa sobre la cara exterior del travesaño"),
@@ -566,36 +565,47 @@ def cunas():
     ):
         Q = strip(sh, x0, top, L)
         sh.text((x0, top + 11), title, 8, bold=True)
-        sh.text((x0 + 125, top + 1.5), "borde superior del ala: apoyar aquí", 5, va="bottom")
-        sh.text((x0 + 125, top - prof - 2), "borde inferior del ala (%s mm)" % fmt(prof), 5, va="top")
+        sh.text((x0 + 160, top + 1.5), "borde superior del ala: apoyar aquí", 5, va="bottom")
+        sh.text((x0 + 160, top - prof - 2), "borde inferior del ala (%s mm)" % fmt(prof), 5, va="top")
         sh.text((x0, top - prof - 15), note, 5.5, va="top")
         for d, name, where in holes:
             c = Q(d, CUNA_HOLE_FROM_TOP)
             sh.hole(c, CUNA_HOLE_D)
             sh.text((c[0], top + 3.5), "%s · %s mm" % (name, fmt(d)), 5.5, ha="center", va="bottom")
             sh.text((c[0], top - prof - 3), where, 5, ha="center", va="top")
+        if len(holes) > 1:  # planchuela del perno del carro, solo en la cuna superior
+            w = G.CARRIAGE_PLATE[0]
+            a, b = Q(CARRO_PLATE_AT - w / 2, prof), Q(CARRO_PLATE_AT + w / 2, -8)
+            sh.rect(min(a[0], b[0]), a[1], max(a[0], b[0]), b[1], lw=0.4, layer="AGUJEROS")
+            c = Q(CARRO_PLATE_AT, prof / 2)
+            sh.line((c[0], a[1]), (c[0], b[1]), lw=0.15, dash=True)
+            sh.text((c[0] + w / 2 + 2, top + 3.5), "Planchuela del perno del carro · %s mm"
+                    % fmt(CARRO_PLATE_AT), 5.5, ha="left", va="bottom")
+            sh.text((c[0] + w / 2 + 2, top - prof - 3), "soldada, solo cuna superior", 5, ha="left", va="top")
+        if len(holes) > 1:  # imán de los reed, solo en la cuna superior
+            c = Q(magnet, MAGNET_FROM_TOP)
+            Lm, Bm = REED_BODY[0], REED_BODY[1]
+            sh.rect(c[0] - Lm / 2, c[1] - Bm / 2, c[0] + Lm / 2, c[1] + Bm / 2, lw=0.4, layer="AGUJEROS")
+            cross(sh, c, 5)
+            sh.text((c[0], top + 3.5), "Imán de los reed · %s mm" % fmt(magnet), 5.5, ha="center", va="bottom")
+            sh.text((c[0], top - Bm - 1.5), "solo cuna superior", 5, ha="center", va="top")
 
-    # Imán del reed: brazo del husillo de la cuna superior, extremo de la puerta.
-    top, xe = 62.0, x0 + 80.0
-    Q = strip(sh, xe, top, 70, end_right=True)
-    d = G.CUNA_DEPTH / 2 - MAGNET_FROM_AXIS
-    c = Q(d, MAGNET_FROM_TOP)
-    Lm, Bm = REED_BODY[0], REED_BODY[1]
-    sh.rect(c[0] - Lm / 2, c[1] - Bm / 2, c[0] + Lm / 2, c[1] + Bm / 2, lw=0.4, layer="AGUJEROS")
-    cross(sh, c, 5)
-    sh.text((xe - 35, top + 11), "Imán de los reed: cuna superior,", 8, ha="center", bold=True)
-    sh.text((xe - 35, top + 3.5), "brazo del husillo, extremo de la PUERTA · centro a %s mm" % fmt(d), 5.5,
-            ha="center", va="bottom")
-    sh.text((xe - 70, top - prof - 15), "Canto del imán contra el borde superior del brazo.", 5.5, va="top")
-
-    tx = x0 + 105
+    tx = x0
     sh.text((tx, 60), "LibreIncu v3 · Plantilla de perforación", 7, bold=True)
     sh.text((tx, 54), sh.title, 8, bold=True)
     for i, s in enumerate((
-        "Agujeros Ø%s, centro a %s mm del borde superior del ala." % (fmt(CUNA_HOLE_D), fmt(CUNA_HOLE_FROM_TOP)),
-        "Muñón del eje: barra Ø8 cortada y soldada, sale 30 mm de cada lado.",
+        "Agujeros Ø%s, centro a %s mm del borde inferior del ala (%s del superior)."
+        % (fmt(CUNA_HOLE_D), fmt(G.CUNA_HOLE_FROM_BOTTOM), fmt(CUNA_HOLE_FROM_TOP)),
+        "Muñón del eje: barra Ø8 soldada, termina dentro del KFL08: sale %s mm del lado del husillo"
+        % fmt(G.stub_out("derecha")),
+        "y %s mm del lado opuesto. Perno de la varilla: igual, sale %s mm."
+        % (fmt(G.stub_out("izquierda")), fmt(G.LINK_PIN_OUT)),
+        "Perno del carro: soldado a una planchuela de %s × %s que lo sube %s mm sobre los agujeros."
+        % (fmt(G.CARRIAGE_PLATE[0]), fmt(G.CARRIAGE_PLATE[1]), fmt(G.CARRIAGE_PIN_RISE)),
         "Distancias desde el extremo, brazo de %s mm." % fmt(G.CUNA_DEPTH),
         "Si el brazo mide otra cosa, el eje va en el centro.",
+        "Imán de los reed: centro a %s mm del eje hacia el fondo, canto contra el borde superior."
+        % fmt(-MAGNET_FROM_AXIS),
         "Escala 1:1 — imprimir a tamaño real · %s %s" % (VERSION, FECHA),
     )):
         sh.text((tx, 48 - 4.5 * i), s, 5.5)
@@ -619,9 +629,9 @@ def main():
         n = sh.write_pdf_tiles(base + "_A4.pdf")
         sh.write_dxf(base + ".dxf")
         print("%s: %g × %g mm, %d hoja(s) A4" % (sh.name, sh.w, sh.h, n))
-    for n, func, ang, c in reed_positions():
-        print("Reed %s (%s, %+g°): %s del fondo, %s del techo" % (n, func, ang, fmt(c[0]),
-                                                                 fmt(G.CHAMBER_HEIGHT - c[1])))
+    for n, func, incl, c in reed_positions():
+        print("Reed %s (%s): %s del fondo, %s del techo, inclinado %s°"
+              % (n, func, fmt(c[0]), fmt(G.CHAMBER_HEIGHT - c[1]), fmt(incl)))
     for i, (_, c) in enumerate(deflector_tabs(), start=1):
         print("Deflector D%d: %s del fondo, %s del piso" % (i, fmt(c[0]), fmt(c[1])))
 
