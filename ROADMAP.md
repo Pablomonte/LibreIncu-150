@@ -136,9 +136,9 @@ Terminado cuando: cada pieza del CAD tiene fila y el total por incubadora no tie
 
 ### 1.4 Etapas y tiempos estimados (23–27/11)
 
-- [ ] Definir las etapas: compra y corte, plegado, mueble, mecánica de rotación, fuente de calor, humidificación, tablero eléctrico, puesta en marcha.
-- [ ] Estimar tiempo, personas y herramientas por etapa.
-- [ ] Dejar una columna "medido" vacía para el armado piloto.
+- [x] Definir las etapas: compra y corte, plegado, mueble, mecánica de rotación, fuente de calor, humidificación, tablero eléctrico, puesta en marcha.
+- [x] Estimar tiempo, personas y herramientas por etapa (13/11, en `antes-de-fabricar.md`).
+- [x] Dejar una columna "medido" vacía para el armado piloto.
 
 Terminado cuando: hay una tabla etapa / tiempo estimado / personas / herramientas en el manual.
 
