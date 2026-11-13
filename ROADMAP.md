@@ -3,7 +3,7 @@
 Manual de fabricación, plantillas de armado, capacitación y par piloto.
 Cierre: antes de fin de 2026. Ejecuta: Pablo. Participan: socios de El Armadero (capacitación y armado piloto).
 
-Última actualización: 11/11/2026.
+Última actualización: 13/11/2026.
 
 ## 1. Hitos
 
@@ -95,9 +95,16 @@ Entregable: manual v3 con lista de materiales, tiempos por etapa y checklist de 
 
 - [ ] Medir la base real de la bandeja, el espesor de la resistencia y los perfiles L.
 - [x] Carro: chapa original con los cuellos de las orejas torcidos 90°; en planta las orejas quedan en el plano de la ranura, sobre el husillo.
-- [x] Finales de carrera por posición del rodillo (40 mm del fondo; 350 y 110 mm del techo): conmutan a +19,6° y −37,8°.
+- [x] Finales de carrera por posición del rodillo (40 mm del fondo; 350 y 110 mm del techo): conmutan a +31,6° y −24,3° con el perno del carro en la planchuela (antes +19,6° y −37,8°).
 - [ ] Confirmar el modelo de palanca del V-156-1C25 (rodillo, carrera) contra la pieza comprada.
-- [ ] Decidir si el giro llega a −37,8° (final de arriba) o se limita a los 30° del plano del INTI.
+- [x] Giro: lo limitan los finales de carrera, a −24,3° y +31,6° (13/11, perno del carro 40 mm sobre el eje).
+- [x] Cunas: muñones de barra Ø8 soldados en el centro de cada brazo, casi en el borde inferior del ala, que terminan dentro de los KFL08 (salen 25 y 35 mm); los pernos de la varilla son la misma barra y salen 30 mm. El eje no atraviesa la bandeja.
+- [x] Perno del carro soldado a una planchuela de 10 mm en el brazo de la cuna superior, 40 mm sobre el eje.
+- [x] KFL08 de catálogo: brida de dos orejas, agujeros a 37 mm (el CAD tenía 34,8).
+- [x] Reed en el CAD, en las posiciones medidas: A a 210 mm del fondo y 210 mm del techo, inclinado −30°; B a 210 y 305 mm, en línea con el eje. Sobre tacos de 10 mm; imán en la cuna superior, a 55 mm del eje hacia el fondo.
+- [ ] Confirmar la altura de los agujeros de la cuna (4,5 mm del borde inferior del ala) y el espesor de la planchuela del perno (3,2 mm).
+- [ ] La bandeja inferior toca el deflector entre 10° y 12°: su larguero del fondo pisa los 3,5 mm de arriba del paño vertical. Ya pasaba antes del cambio de las cunas. Definir la corrección.
+- [ ] Verificar que cada reed conmute antes que su final de carrera: en el ángulo de conmutación el imán queda a unos 25 mm del reed A y 22 mm del B.
 - [x] Pin del TRIAC: GPIO14 (`src/embedded/libs/credentials.lua`). El GPIO25 venía de la tabla §8.3 del `Manual_Montaje.md` viejo, que tiene otros pines desactualizados.
 - [x] Ajustar el deflector en el CAD: pliegues de 50° y 20°, parte superior paralela al fondo, parte inferior inclinada 20° hacia abajo, punto más bajo a 300 mm del piso.
 - [x] Distancia del deflector al fondo: 60 mm (paño vertical).
@@ -123,14 +130,15 @@ Terminado cuando: la navegación de `mkdocs.yml` sigue el orden de fabricación.
 
 ### 1.3 Lista de materiales (16–25/11)
 
-Planilla: `LibreIncu_Despiece_v3.xlsx`, hoja "Despiece v3", generada por `despiece_v3_xlsx.py` desde `LibreIncu nuevo.xlsx`. Total con precio (12/11): 867.445 $ por incubadora.
+Planilla: `LibreIncu_Despiece_v3.xlsx`, hoja "Despiece v3", generada por `despiece_v3_xlsx.py` desde `LibreIncu nuevo.xlsx`. Total con precio (13/11): 866.105 $ por incubadora.
 
 - [x] Agregar las piezas del rediseño al despiece.
 - [x] Completar la sección Carcasa (planos del INTI).
 - [x] Corregir cantidades contra el CAD: 6 KFL08, 2 KP08, 2 finales de carrera V-156-1C25 (seguridad) + 2 reed (posición).
-- [ ] Completar precios y enlaces faltantes: 29 filas sin precio (16 piezas a medida, 13 comerciales) y 7 sin cantidad. Los averigua Pablo. 23 precios son de tiendas web, no de ML.
+- [ ] Completar precios y enlaces faltantes: 39 filas sin precio y 9 sin cantidad (13/11). Los averigua Pablo. 23 precios son de tiendas web, no de ML.
 - [x] Agregar columnas: material/medida de corte, etapa de fabricación.
-- [ ] Volcar a `inventario.md` (la planilla ya está).
+- [x] Volcar a `inventario.md` con `inventario_md.py`.
+- [x] Pasar al despiece los cambios del 13/11: eje como 6 muñones Ø8 en lugar de 3 barras de 490 mm, planchuela del perno del carro, tacos de los reed, autoperforantes de las fijaciones propuestas en las plantillas y pestaña de la chapa del ventilador.
 
 Terminado cuando: cada pieza del CAD tiene fila y el total por incubadora no tiene filas en 0.
 
@@ -155,7 +163,7 @@ Terminado cuando: la planilla se puede completar sin consultar otro documento.
 ### 1.6 Figuras, STEP y PDF (30/11 – 3/12)
 
 - [x] Traer la carpeta `scripts/` del repo del manual (`git sparse-checkout add scripts`).
-- [x] Regenerar capturas y STEP desde el FCStd congelado (`fuentes/LibreIncu_Rediseno_Despiece.FCStd`, SHA-256 `b8745aab…`), por el bridge MCP: `herramientas/README.md`. Se agregan vistas y STEP del deflector, la fuente de calor y el carro, y desarrollos acotados del deflector, la contraplaca y el carro (DXF publicados en `docs/cad/`).
+- [x] Regenerar capturas y STEP desde el FCStd congelado (`fuentes/LibreIncu_Rediseno_Despiece.FCStd`, SHA-256 `06c0d883…` desde el 13/11), por el bridge MCP: `herramientas/README.md`. Se agregan vistas y STEP del deflector, la fuente de calor y el carro, y desarrollos acotados del deflector, la contraplaca y el carro (DXF publicados en `docs/cad/`).
 - [x] Actualizar `fuentes/cad-exportacion.json` con los SHA-256.
 - [x] Generar el PDF con `docs/build_doc.py` (36 páginas, rama `manual-v3`, sin publicar).
 
@@ -174,11 +182,13 @@ Entregable: plantillas de armado en El Armadero.
 
 Candidatas:
 
-- [ ] Perforado de laterales: 6 soportes de bandeja a 120 mm entre ejes.
-- [ ] Perforado del husillo: 2 KP08 y soporte de motor.
-- [ ] Posición de sensores reed y finales de carrera.
-- [ ] Posición del deflector.
-- [ ] Posición de los perfiles L del módulo calefactor.
+- [x] Perforado de laterales: 6 soportes de bandeja a 120 mm entre ejes.
+- [x] Perforado del husillo: 2 KP08 (el soporte del motor queda afuera: no tiene medidas en el CAD).
+- [x] Posición de sensores reed y finales de carrera.
+- [x] Posición del deflector.
+- [x] Posición de los soportes de la nacedora, donde apoyan los perfiles L del módulo calefactor.
+- [x] Perforado de las cunas: muñones, pernos de la varilla, planchuela del perno del carro e imán de los reed.
+- [x] Paso del acople por el techo.
 - [ ] Plegado del deflector y de la chapa de impacto.
 - [ ] Corte y plegado de la contraplaca.
 - [ ] Torsión de los cuellos de las orejas del carro (90°).
@@ -187,9 +197,9 @@ Terminado cuando: hay una lista con operación, material y método de fabricaci�
 
 ### 2.2 Diseño y DXF (23–27/11)
 
-- [ ] Dibujar cada plantilla en FreeCAD con las cotas del FCStd congelado.
-- [ ] Incluir referencias de apoyo (canto, esquina) y rótulo grabado.
-- [ ] Exportar un DXF por plantilla.
+- [x] Dibujar cada plantilla con las cotas del CAD: `plantillas_perforacion.py` lee las constantes de `LibreIncu_Rediseno_Despiece.py` y escribe en `plantillas/` un PDF 1:1, el mismo dibujo en hojas A4 y un DXF por plantilla. Son plantillas de papel impresas (decisión del 13/11).
+- [x] Incluir referencias de apoyo (canto, esquina) y rótulo.
+- [x] Exportar un DXF por plantilla.
 
 ### 2.3 Fabricación (27/11 – 2/12)
 
@@ -286,3 +296,5 @@ Las compras corren en paralelo desde el 11/11.
 | 12/11/2026 | Fuente de v3: `LibreIncu_Rediseno_Despiece.FCStd`. Lista de materiales v3 en `LibreIncu_Despiece_v3.xlsx`. Rotación: 2 reed para posición + 2 V-156-1C25 para seguridad. |
 | 12/11/2026 | Manual v3 por etapas en la rama `manual-v3`: fuente CAD congelada, STEP, capturas, desarrollos DXF y PDF regenerados. Chapa de impacto con autoperforantes o remaches; final de carrera A arriba (IN1, giro a la derecha), B abajo (IN2, giro a la izquierda). |
 | 12/11/2026 | Carro: agujeros de la brida de Ø3 para tornillos autorroscantes de 2,9 mm (8 en la lista de materiales). El sólido del carro pasa a ser el Pad del sketch, igual al DXF: se quitan los redondeos 3D rotos. Despiece, STEP, capturas, desarrollo y PDF regenerados. |
+| 13/11/2026 | Plantillas de perforación en papel (`plantillas_perforacion.py`): laterales en dos mitades (contra techo y contra piso, siempre con el fondo), techo y cunas. Fijaciones propuestas con autoperforantes de 4,2 mm; pestaña de la chapa del ventilador plegada hacia arriba. |
+| 13/11/2026 | CAD: KFL08 de catálogo (agujeros a 37 mm), muñones soldados dentro de los KFL08, perno del carro en planchuela 40 mm sobre el eje (los finales conmutan a −24,3° y +31,6°), reed en las posiciones medidas y STEP con colores. Animación, STEP, capturas, inventario y PDF del manual regenerados. Despiece: 6 muñones en lugar de 3 ejes, planchuela del perno, tacos de los reed, 18 autoperforantes de las plantillas; total 866.105 $ por incubadora. |
