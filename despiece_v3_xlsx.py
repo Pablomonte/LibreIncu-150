@@ -133,6 +133,47 @@ row("Tornillería", "Tornillos KFL08 y KP08", 16, "u", "M4 [S]: 2 por soporte (6
 row("Tornillería", "Precinto plástico 3,6 x 150", 4, "u", "", E_PM, "INTI 00", "", None, None, "")
 
 
+# Precios de tiendas web (no ML), consultados el 12/11/2026 con buscador.
+# ítem: (enlace, precio de compra, unidades x compra, nota)
+PLACA_MDF = (4.758, "https://laviruta.com/product/FAPLACBGH260", 147314.90)  # m², placa Egger blanco 18 mm 1830 x 2600
+def mdf(area):
+    m2, link, price = PLACA_MDF
+    return (link, price, round(m2 / area, 3), "Precio de placa entera 1830 x 2600 prorrateado por área, sin desperdicio")
+
+USD = 1510  # cotización usada en la hoja 'Horas Lib'
+WEB = {
+    "Placa superior": mdf(0.49 * 0.49),
+    "Placa inferior": mdf(0.49 * 0.49),
+    "Placa lateral": mdf(0.96 * 0.49),
+    "Placa fondo": mdf(0.995 * 0.49),
+    "Placa puerta": mdf(0.995 * 0.49),
+    "Bisagra ficha 63 x 50 mm": ("https://www.delcampoherrajes.com/productos/bisagra-ficha-modelo-63-mm/", 1244.60, 1, ""),
+    "Pata de goma Ø40 x 20 con arandela y autoperforante": ("https://gpfmusic.com.ar/productos/set-x4-regaton-pata-de-goma-para-mueble-o-parlante-40x20mm/", 4164, 4, "Set x4, sin tornillos"),
+    "Burlete autoadhesivo doble tipo D 18 mm": ("https://www.sodimac.com.ar/sodimac-ar/product/1183737/burlete-autoadhesivo-52-cm-tipo-d-blanco/1183737/", 6989, 5.2, "Rollo 5,2 m, base 9 mm (el plano pide 18 mm)"),
+    "Tarugo 8 x 40 mm": ("https://tienda.santafemateriales.com.ar/productos/tarugo-no-8-s-cabeza-bolsa-x-100-un/", 3622.34, 100, "Bolsa x100, largo 50 mm"),
+    "Malla de bandeja": ("https://ferroscarp.com.ar/categoria-producto/hierros-de-construccion-y-mallas/mallas/mallas-soldadas-galvanizadas-en-rollo/", 13702, 4, "1 m de rollo; 4 piezas por metro [S]"),
+    "Maple plástico 30 huevos": ("https://www.avicolarosarossa.com.ar/canastos-plasticos-maples/maples-plasticos-30-huevos-x-unidad-azul", 3000, 1, ""),
+    "Eje de bandeja": ("https://www.tubocenter.com.ar/product/barras-trafiladas-redondas-8mm-x-4mts/", 5294.24, 8, "Barra trefilada Ø8 x 4 m: 8 ejes por barra"),
+    "Acople 8:8 motor - husillo": ("https://3dinsumos.com.ar/Producto/3DPrinter-AcopleAlu8-8", 7349.75, 1, ""),
+    "Tuerca THSL 8 mm antijuego": ("https://www.mecatronix.com.ar/productos/tuerca-anti-backlash-thsl-8mm-paso-8mm/", 7114.84, 1, ""),
+    "Espiga 1/2\" rosca hembra": ("https://www.prodin.com.ar/productos/VE-2601/", 3479.96, 1, "Racord bronce rosca hembra BSP 1/2\""),
+    "Cable TPR 3 x 2,5 mm²": ("https://www.electromedina.com.ar/presta17/cables/795-cable-taller-3x25-mm-x-mt-kalop.html", 3862.62, 1, "Precio por metro"),
+    "Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10)": ("http://sycelectronica.com.ar/articulo.php?codigo=KF7.62-2P", round(10 * 1.105 * USD, 2), 1, "SYC: U$S 1 + IVA c/u, a %d $/U$S" % USD),
+    "Termocontraible 6,4 mm (rollo 10 m)": ("https://alef.com.ar/tienda/electricidad/terminales-cintas-y-aislaciones/termocontraible-6-4-mm-x-10-mtrs/", 7678, 1, ""),
+    "Conector plug 2,1 x 5,5 macho a bornera": ("https://www.tanyx.com.ar/productos/ficha-macho-c-bornera-5-52-1-2-5/", 380, 1, ""),
+    "Interruptor de iluminación": ("https://electrocity.com.ar/productos/llave-interruptor-a-palanca-metal-interruptor-bipolar-posicion-01-ppanel-8a-250vca/", 6628, 1, "Llave a palanca bipolar para panel"),
+    "Autoperforante 4,2 x 13": ("https://aluherrajes.com/producto/tornillo-punta-mecha-cabeza-tanque-42-x-13mm/", 18.24 * 500, 500, "Caja x500"),
+    "Tornillo cabeza en cruz M6 x 16": ("https://ansaldi.ar/producto/torn-c-hexag-zinc-m6-x-16", 88.74, 1, "Precio de cabeza hexagonal"),
+    "Precinto plástico 3,6 x 150": ("https://urquinet.com.ar/productos/precinto-plastico-150-x-36mm-bolsa-100-unidades/", 2145, 100, "Bolsa x100"),
+}
+for i, item in enumerate(R):
+    if isinstance(item, tuple) and item[1] in WEB:
+        link, price, pack, extra = WEB.pop(item[1])
+        nota = "; ".join(x for x in (item[10], extra, "Precio web (no ML) 12/11/2026") if x)
+        R[i] = item[:7] + (link, price, pack, nota)
+assert not WEB, WEB
+
+
 def build():
     wb = openpyxl.load_workbook(SRC)
     if "Despiece v3" in wb.sheetnames:
