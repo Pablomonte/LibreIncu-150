@@ -66,15 +66,17 @@
   </div>
   <p id="limit"></p>
 </div>
-<div id="error">No se pudo cargar three.js. Hace falta conexión a internet para abrir este visor.</div>
+<div id="error">No se pudo iniciar el visor 3D. Abrí el archivo en un navegador con WebGL (Firefox, Chrome).</div>
 /*__THREE__*/
 <script>
 const DATA = /*__DATA__*/null;
 (function () {
-  if (typeof THREE === "undefined") { document.getElementById("error").style.display = "grid"; return; }
+  const fail = () => { document.getElementById("error").style.display = "grid"; };
+  if (typeof THREE === "undefined") return fail();
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return fail(); }
   const kin = DATA.kin;
   const host = document.getElementById("view");
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.physicallyCorrectLights = false;

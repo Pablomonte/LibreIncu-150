@@ -32,7 +32,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "animacion")
 HTML_PATH = os.path.join(OUT_DIR, "rotacion_bandejas.html")
 TEMPLATE_PATH = os.path.join(BASE_DIR, "animacion_plantilla.html")
-THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+THREE_JS_PATH = os.path.join(BASE_DIR, "vendor", "three.r128.min.js")
 
 MAX_ANGLE = 45.0  # tope de búsqueda; el giro lo cortan los finales de carrera
 CLEARANCE = 0.5  # mm entre tuerca y soporte KP08 al fijar el límite
@@ -272,15 +272,13 @@ def kinematics(doc, groups):
     }
 
 
-def three_script(three_js_path=None):
-    """three.js embebido si hay copia local; si no, enlazado desde cdnjs."""
-    if three_js_path and os.path.isfile(three_js_path):
-        with open(three_js_path, encoding="utf-8") as fh:
-            return "<script>%s</script>" % fh.read().replace("</script", "<\\/script")
-    return '<script src="%s"></script>' % THREE_URL
+def three_script(three_js_path=THREE_JS_PATH):
+    """three.js embebido, para que el HTML se abra sin conexión y al compartirlo."""
+    with open(three_js_path, encoding="utf-8") as fh:
+        return "<script>%s</script>" % fh.read().replace("</script", "<\\/script")
 
 
-def exportar(doc, three_js_path=None):
+def exportar(doc, three_js_path=THREE_JS_PATH):
     groups = classify(doc)
     data = {"groups": {key: meshes_for(items) for key, items in groups.items()},
             "kin": kinematics(doc, groups)}
