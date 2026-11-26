@@ -36,19 +36,20 @@ row("Carcasa", "Techo (divisor)", 1, "u", "MDF melamina blanco 18 mm, 464 x 500;
 row("Carcasa", "Frente del cajón", 1, "u", "MDF melamina blanco 18 mm, 464 x 112; entre los laterales", E_CARC, "MUEBLE", "", None, None, "")
 row("Carcasa", "Fondo", 1, "u", "MDF melamina blanco 18 mm, 500 x 1122; atornillado por detrás; pase Ø20 del desagote", E_CARC, "MUEBLE", "", None, None, "")
 row("Carcasa", "Puerta", 1, "u", "MDF melamina blanco 18 mm, 500 x 1010", E_CARC, "MUEBLE", "", None, None, "")
-row("Carcasa", "Perfil U cuerpo A", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; largo a definir [S]", E_CARC, "INTI 01-05", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
-row("Carcasa", "Perfil U cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; largo a definir [S]", E_CARC, "INTI 01-05", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
+row("Carcasa", "Perfil U cuerpo A", 2, "u", "Chapa galvanizada 0,5 mm plegada, U 18 x 18; 1104 mm, canto delantero de cada lateral; ala interior cortada 130 arriba", E_CARC, "INTI 01-05 / planos v3", "", None, None, "LI150-V3-01-08")
+row("Carcasa", "Perfil U cuerpo B", 1, "u", "Chapa galvanizada 0,5 mm plegada, U 18 x 18; 500 mm, canto delantero de la tapa inferior; ala de arriba cortada 18 en las puntas", E_CARC, "INTI 01-05 / planos v3", "", None, None, "LI150-V3-01-08. El canto delantero del techo no lleva perfil")
 row("Carcasa", "Perfil L cuerpo A", 4, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
 row("Carcasa", "Perfil L cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
 row("Carcasa", "Perfil L cuerpo C", 2, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
-row("Carcasa", "Perfil U puerta 1010 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 1010 mm [S], cantos largos de la puerta", E_CARC, "INTI 03-02 / MUEBLE", "", None, None, "Se usan")
-row("Carcasa", "Perfil U puerta 500 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 500 mm [S], cantos cortos de la puerta", E_CARC, "INTI 03-02 / MUEBLE", "", None, None, "Se usan")
+row("Carcasa", "Perfil U puerta 1010 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, U 18 x 18; 1010 mm, cantos largos de la puerta; alas a 45°", E_CARC, "INTI 03-02 / planos v3", "", None, None, "LI150-V3-02-02")
+row("Carcasa", "Perfil U puerta 500 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, U 18 x 18; 500 mm, cantos cortos de la puerta; alas a 45°", E_CARC, "INTI 03-02 / planos v3", "", None, None, "LI150-V3-02-02")
 row("Carcasa", "Bisagra ficha 63 x 50 mm", 4, "u", "Comercial; 2 de la puerta y 2 de la tapa superior, atrás", E_CARC, "INTI 00 / MUEBLE", "", None, None, "V1 repetía 'Bisagras' dos veces")
 row("Carcasa", "Tirador rápido de tracción liviano", 1, "u", "Comercial (cierre de puerta)", E_CARC, "INTI 00", "", None, None, "")
-row("Carcasa", "Pata de goma Ø40 x 20 con arandela y autoperforante", 4, "u", "Comercial", E_CARC, "INTI 01-00", "", None, None, "")
+row("Carcasa", "Pata de goma Ø40 x 20 con arandela", 4, "u", "Comercial; a 40 de los cantos de la tapa inferior", E_CARC, "INTI 01-00 / planos v3", "", None, None, "")
+row("Carcasa", "Tornillo para madera 4 x 25 (patas)", 4, "u", "Comercial; por la arandela de la pata, pre-agujero Ø3 x 12", E_CARC, "planos v3", "", None, None, "Largo [S]: verificar con la pata")
 row("Carcasa", "Burlete autoadhesivo doble tipo D 18 mm", 2.9, "m", "2 x 464 + 2 x 974 (marco de la cámara)", E_CARC, "MUEBLE", "", None, None, "")
 row("Carcasa", "Tarugo 8 x 40 mm", 16, "u", "Comercial; 6 laterales-tapa inferior, 6 laterales-techo, 2 laterales-frente del cajón, 2 frente-techo", E_CARC, "INTI 01-00 / planos v3", "", None, None, "Según los planos LI150-V3-01")
-row("Carcasa", "Tornillo para madera 4 x 40 (fondo)", 18, "u", "Comercial; 6 por lateral, 3 en la tapa inferior y 3 en el techo", E_CARC, "planos v3", "", None, None, "Medida [S]")
+row("Carcasa", "Tornillo para madera 4 x 40 (fondo)", 18, "u", "Comercial, cabeza fresada; 6 por lateral, 3 en la tapa inferior y 3 en el techo; avellanado Ø8,5 x 90° en el fondo y pre-agujero Ø3 x 25 en el canto", E_CARC, "planos v3", "", None, None, "Medida [S]")
 row("Carcasa", "Ventana vertical", 1, "u", "", E_CARC, "V1", "", None, None, "Sin definir: material y medida")
 row("Carcasa", "Pintura", None, "", "", E_CARC, "V1", "", None, None, "Sin cantidad: ¿hace falta con MDF melamina?")
 row("Carcasa", "Sellador y pegamento", None, "", "Sin siliconas acéticas cerca de la fuente de calor", E_CARC, "V1", "", None, None, "Sin cantidad")
@@ -143,8 +144,9 @@ row("Tornillería", "Tornillo cabeza en cruz M6 x 16", 6, "u", "", E_EST, "INTI 
 row("Tornillería", "Tornillo cabeza en cruz M6 x 12", 4, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
 row("Tornillería", "Tuerca hexagonal M6", 3, "u", "", E_EST, "INTI 00", "", None, None, "")
 row("Tornillería", "Arandela plana M6", 13, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
-row("Tornillería", "Tornillo de soporte KFL08", 12, "u", "M4 [S]: 2 por soporte, 6 soportes", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
-row("Tornillería", "Tornillo de soporte KP08", 4, "u", "M4 [S]: 2 por soporte, 2 soportes", E_ROT, "CAD", "", None, None, "Nuevo. Medida y largo sin definir")
+row("Tornillería", "Tornillo de soporte KFL08", 12, "u", "Tornillo para madera 4 x 20, cabeza tanque: 2 por soporte, 6 soportes; pre-agujero Ø3 x 12 en el lateral", E_ROT, "planos v3", "", None, None, "Tipo [U]; largo [S]")
+row("Tornillería", "Tornillo de soporte KP08", 4, "u", "Tornillo para madera 4 x 16, cabeza tanque: 2 por soporte, 2 soportes; pre-agujero Ø3 x 12 en el lateral", E_ROT, "planos v3", "", None, None, "Tipo [U]; largo [S]")
+row("Tornillería", "Tornillo para madera 4 x 16 (cajas del cajón)", 8, "u", "Caja del tablero y caja de bomba al techo, por los agujeros de su fondo", E_ELEC, "planos v3", "", None, None, "Cantidad [S]: según las cajas")
 row("Tornillería", "Tornillo autorroscante 2,9 x 9,5 (brida de la tuerca T8)", 8, "u", "4 por mitad de tuerca, en agujeros de Ø3 del carro; largo 9,5 [S]", E_ROT, "CAD", "", None, None, "Nuevo")
 row("Tornillería", "Precinto plástico 3,6 x 150", 4, "u", "", E_PM, "INTI 00", "", None, None, "")
 
@@ -166,7 +168,7 @@ WEB = {
     "Fondo": mdf(0.5 * 1.122),
     "Puerta": mdf(0.5 * 1.01),
     "Bisagra ficha 63 x 50 mm": ("https://www.delcampoherrajes.com/productos/bisagra-ficha-modelo-63-mm/", 1244.60, 1, ""),
-    "Pata de goma Ø40 x 20 con arandela y autoperforante": ("https://gpfmusic.com.ar/productos/set-x4-regaton-pata-de-goma-para-mueble-o-parlante-40x20mm/", 4164, 4, "Set x4, sin tornillos"),
+    "Pata de goma Ø40 x 20 con arandela": ("https://gpfmusic.com.ar/productos/set-x4-regaton-pata-de-goma-para-mueble-o-parlante-40x20mm/", 4164, 4, "Set x4, sin tornillos"),
     "Burlete autoadhesivo doble tipo D 18 mm": ("https://www.sodimac.com.ar/sodimac-ar/product/1183737/burlete-autoadhesivo-52-cm-tipo-d-blanco/1183737/", 6989, 5.2, "Rollo 5,2 m, base 9 mm (el plano pide 18 mm)"),
     "Tarugo 8 x 40 mm": ("https://tienda.santafemateriales.com.ar/productos/tarugo-no-8-s-cabeza-bolsa-x-100-un/", 3622.34, 100, "Bolsa x100, largo 50 mm"),
     "Malla de bandeja": ("https://ferroscarp.com.ar/categoria-producto/hierros-de-construccion-y-mallas/mallas/mallas-soldadas-galvanizadas-en-rollo/", 13702, 4, "1 m de rollo; 4 piezas por metro [S]"),
