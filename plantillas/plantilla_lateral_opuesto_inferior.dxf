@@ -701,7 +701,7 @@ REFERENCIA
 11
 60.500
 21
-446.184
+436.184
 0
 LINE
 8
@@ -709,11 +709,11 @@ REFERENCIA
 10
 60.500
 20
-446.184
+436.184
 11
 75.500
 21
-446.184
+436.184
 0
 LINE
 8
@@ -721,7 +721,7 @@ REFERENCIA
 10
 75.500
 20
-446.184
+436.184
 11
 75.500
 21
@@ -749,7 +749,7 @@ REFERENCIA
 11
 60.500
 21
-446.184
+436.184
 0
 CIRCLE
 8
@@ -757,7 +757,7 @@ AGUJEROS
 10
 68.000
 20
-421.184
+416.184
 40
 2.100
 0
@@ -767,11 +767,11 @@ AGUJEROS
 10
 62.900
 20
-421.184
+416.184
 11
 73.100
 21
-421.184
+416.184
 0
 LINE
 8
@@ -779,11 +779,11 @@ AGUJEROS
 10
 68.000
 20
-416.084
+411.084
 11
 68.000
 21
-426.284
+421.284
 0
 TEXT
 8
@@ -791,7 +791,7 @@ TEXTO
 10
 61.400
 20
-421.184
+416.184
 40
 1.482
 1
@@ -805,7 +805,7 @@ D3
 11
 61.400
 21
-421.184
+416.184
 0
 TEXT
 8
@@ -903,7 +903,7 @@ TEXTO
 40
 1.482
 1
-Punzonar en cada cruz. Autoperforantes de 4,2 mm (propuesta: no están en el CAD).
+Punzonar en cada cruz y hacer un pre-agujero de Ø3 para los autoperforantes de 4,2.
 50
 0.000
 0
@@ -931,7 +931,7 @@ TEXTO
 40
 1.482
 1
-Escala 1:1 - imprimir a tamaño real · v1 13/11/2026 · cotas de LibreIncu_Rediseno_Despiece.py
+Escala 1:1 - imprimir a tamaño real · v2 26/11/2026 · cotas de LibreIncu_Rediseno_Despiece.py
 50
 0.000
 0
@@ -1395,7 +1395,7 @@ TEXTO
 40
 1.482
 1
-421,2
+416,2
 50
 0.000
 72

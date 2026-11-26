@@ -445,7 +445,7 @@ def lateral_superior(husillo):
     ty0 = LAT_SUP_H - 40
     notes = [
         "Mueble armado: recortar techo y fondo sobre las líneas gruesas y apoyar en la esquina interior.",
-        "Punzonar en cada cruz. Broca según el tornillo (KFL08 Ø4,8; KP08 Ø5; autoperforante 4,2).",
+        "Punzonar en cada cruz y hacer un pre-agujero de Ø3: tornillos para madera y autoperforantes de 4.",
         "Contornos punteados: pieza apoyada (referencia, no se perfora).",
     ]
     if husillo:
@@ -496,7 +496,7 @@ def lateral_inferior(husillo):
     ty0 = LAT_INF_H - 40
     sh.title_block(tx0, ty0, [
         "Mueble armado: recortar piso y fondo sobre las líneas gruesas y apoyar en la esquina interior.",
-        "Punzonar en cada cruz. Autoperforantes de 4,2 mm (propuesta: no están en el CAD).",
+        "Punzonar en cada cruz y hacer un pre-agujero de Ø3 para los autoperforantes de 4,2.",
         "Contornos punteados: pieza apoyada (referencia, no se perfora).",
     ])
     hole_table(sh, tx0, ty0 - 45, rows, "piso")
