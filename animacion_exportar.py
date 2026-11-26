@@ -39,7 +39,7 @@ CLEARANCE = 0.5  # mm entre tuerca y soporte KP08 al fijar el límite
 TESSELLATION = 0.4  # mm
 CARRIAGE = "carro_plegado_corredera_perno"
 LINK = "varilla_tres_bujes_tres_pernos"
-WALLS = "camara_referencia"
+WALLS = gen.FURNITURE
 SCREW = "husillo_8mm_400mm"
 
 
@@ -92,7 +92,7 @@ MATERIALS = {
 
 # Material por componente; los que tienen piezas de distinto material van en PALETTE_PIECES.
 PALETTE = {
-    "camara_referencia": "pared",
+    gen.FURNITURE: "pared",
     "eje_bandeja_": "acero",
     "bandeja_": None,  # bandeja_1, _2, _3 por nivel
     "cuna_brazo_bandeja_": "acero_oscuro",
@@ -107,6 +107,9 @@ PALETTE = {
     "plenum_superior_ventilador": "aluminio",
     "deflector_inferior_bandejas_0p5mm": "aluminio",
     "fuente_calor": "acero",
+    "motorreductor_SP8_18": "plastico_negro",
+    "caja_tablero": "plastico_blanco",
+    "caja_bomba_electrovalvula": "plastico_blanco",
 }
 PALETTE_PIECES = {
     "carro_plegado_corredera_perno_pieza_002": "bronce",
@@ -124,6 +127,9 @@ PALETTE_PIECES = {
     "fc_fusible_termico": "plastico_negro",
     "fc_remache_fusible_1": "aluminio",
     "fc_remache_fusible_2": "aluminio",
+    "motorreductor_SP8_18_pieza_001": "acero",  # brida
+    "caja_bomba_electrovalvula_pieza_002": "plastico_negro",  # bomba
+    "caja_bomba_electrovalvula_pieza_003": "plastico_negro",  # electroválvula
 }
 
 

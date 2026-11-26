@@ -30,7 +30,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "fuente_calor")
 
 # Posición en la cámara ------------------------------------------------------
-CHAMBER_WIDTH = 470.0  # caras interiores de los laterales en X = 0 y X = CHAMBER_WIDTH
+CHAMBER_WIDTH = 464.0  # [U] caras interiores de los laterales en X = 0 y X = CHAMBER_WIDTH
 MODULE_X = CHAMBER_WIDTH / 2
 MODULE_Y = 115.0  # [E] centro de la budinera desde el fondo (plano ALT-INC001-00)
 
@@ -43,6 +43,8 @@ NURSERY_Y = (40.0, 460.0)  # [S] desde el fondo; 420 de largo como el plano
 # Perfiles L de la budinera [U] ----------------------------------------------
 L_LEG = 20.0  # [U]
 L_T = 2.0  # [S]
+L_END_GAP = 1.0  # [S] juego en cada punta contra el lateral, para sacar la budinera con los perfiles
+L_LENGTH = CHAMBER_WIDTH - 2 * L_END_GAP
 
 # Budinera [P] ALT-INC001-12-00 ----------------------------------------------
 PAN_TOP_L = 340.0
@@ -133,7 +135,7 @@ def make_nursery_supports():
 
 def make_l_profiles():
     """Ala vertical contra la pared de la budinera bajo el labio; ala horizontal hacia afuera."""
-    x0, x1 = local_x(0.0), local_x(CHAMBER_WIDTH)
+    x0, x1 = local_x(L_END_GAP), local_x(L_END_GAP + L_LENGTH)
     out = []
     for side in (-1, 1):
         face = side * PAN_TOP_W / 2
@@ -312,8 +314,9 @@ def build_parts():
         parts.append(("remache_fusible_%d" % i, "Remache pop Al 3,2 x 8 del fusible", "Aluminio",
                       shape, (0.80, 0.82, 0.85), 0))
     for i, shape in enumerate(make_l_profiles(), 1):
-        parts.append(("perfil_L_%d" % i, "Perfil L 20x20 de la budinera %d" % i,
-                      "Ala horizontal sobre los soportes de la nacedora; ala vertical remachada a la budinera",
+        parts.append(("perfil_L_%d" % i, "Perfil L 20x20 de la budinera %d, %g mm" % (i, L_LENGTH),
+                      "Ala horizontal sobre los soportes de la nacedora; ala vertical remachada a la budinera; "
+                      "%g mm de juego en cada punta" % L_END_GAP,
                       shape, grey, 0))
     for i, shape in enumerate(make_nursery_supports(), 1):
         parts.append(("soporte_nacedora_%d" % i, "Soporte de bandeja nacedora %d (L 20x20x3,2)" % i,

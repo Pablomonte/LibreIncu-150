@@ -1,9 +1,9 @@
 """Genera el despiece editable de LibreIncu v3 en FreeCAD.
 
-Parte de la plantilla vendor/despiece_base.FCStd (cámara, bandejas, ejes,
-finales de carrera) y reconstruye con cotas explícitas el mecanismo de
-rotación, el soporte del ventilador, el deflector y el carro del husillo.
-La fuente de calor la agrega fuente_calor.py.
+Parte de la plantilla vendor/despiece_base.FCStd (bandejas y ejes) y
+reconstruye con cotas explícitas el mueble con cajón superior y su contenido,
+el mecanismo de rotación, el soporte del ventilador, el deflector y el carro
+del husillo. La fuente de calor la agrega fuente_calor.py.
 
 Salidas: el FCStd editable, un STEP plano del conjunto (con colores si corre con interfaz) y el desarrollo del
 deflector (Deflector_Aire.dxf). Cotas en mm;
@@ -36,10 +36,31 @@ COUPLING_STEP_PATH = os.path.join(
 
 
 # Chamber and mechanism datums ---------------------------------------------
-CHAMBER_WIDTH = 470.0
+CHAMBER_WIDTH = 464.0  # [U] entre las caras interiores de los laterales
 CHAMBER_DEPTH = 500.0
-CHAMBER_HEIGHT = 970.0
-CHAMBER_WALL = 3.0  # paredes de referencia, por fuera del volumen interior
+CHAMBER_HEIGHT = 974.0  # [U] del piso (tapa inferior) a la cara inferior del techo divisor
+
+# Mueble con cajón superior (mueble-cortes.pdf): MDF melamina de 18 mm. Los
+# laterales van entre las tapas; el techo y el frente del cajón, entre los
+# laterales; el fondo, atornillado por detrás; la puerta cubre la cámara y el
+# canto del techo, no el frente del cajón.
+BOARD_T = 18.0  # [U]
+DRAWER_HEIGHT = 112.0  # [U] del techo a la tapa superior
+ROOF_TOP_Z = CHAMBER_HEIGHT + BOARD_T  # cara superior del techo: piso del cajón
+LID_Z = ROOF_TOP_Z + DRAWER_HEIGHT  # cara inferior de la tapa superior
+DRAWER_DEPTH = CHAMBER_DEPTH - BOARD_T  # detrás del frente del cajón
+CUT_LIST = {  # [U] pieza: (cantidad, medida), en mm, de mueble-cortes.pdf
+    "Lateral": (2, (1104.0, 500.0)),
+    "Tapa superior": (1, (500.0, 518.0)),
+    "Tapa inferior": (1, (500.0, 500.0)),
+    "Techo (divisor)": (1, (464.0, 500.0)),
+    "Frente del cajón": (1, (464.0, 112.0)),
+    "Fondo": (1, (500.0, 1122.0)),
+    "Puerta": (1, (500.0, 1010.0)),
+}
+# Tapa superior con dos bisagras atrás [U]: van entre su canto trasero y la cara
+# trasera del fondo, a LID_HINGE_FROM_SIDE de cada costado [S]. No se dibujan.
+LID_HINGE_FROM_SIDE = 80.0  # [S]
 PIVOT_Y = 260.0
 UPPER_AXIS_FROM_ROOF = 255.0
 TRAY_AXIS_SPACING = 120.0
@@ -56,38 +77,67 @@ KP08_UPPER_FROM_ROOF = 30.0
 KP08_LOWER_FROM_ROOF = 365.0
 KP08_UPPER_Z = CHAMBER_HEIGHT - KP08_UPPER_FROM_ROOF
 KP08_LOWER_Z = CHAMBER_HEIGHT - KP08_LOWER_FROM_ROOF
-COUPLING_CENTER_Z = SCREW_TOP_Z + 16.0
-COUPLING_TOP_Z = COUPLING_CENTER_Z + 16.0
-MOTOR_SHAFT_LENGTH = 30.0
+KP08_BOSS_HALF = 7.5  # medio alto del cuerpo del KP08 sobre el eje (KP08_BOSS_HEIGHT / 2)
+
+# Acople 8:8 (Ø24 x 32). Entre el KP08 superior y el techo hay 22,5 mm: el acople
+# entra en un agujero pasante del techo [U] y queda COUPLING_KP08_GAP sobre el
+# KP08. Se aprieta al eje del motor en el banco y baja con el motor por el
+# agujero, que tapa la brida; el prisionero de abajo se aprieta desde la cámara.
+COUPLING_LENGTH = 32.0  # vendor/beam_coupling_bore8_to_8.step
+COUPLING_DIAMETER = 24.0
+COUPLING_KP08_GAP = 0.5  # [S]
+COUPLING_BOTTOM_Z = KP08_UPPER_Z + KP08_BOSS_HALF + COUPLING_KP08_GAP
+COUPLING_CENTER_Z = COUPLING_BOTTOM_Z + COUPLING_LENGTH / 2.0
+COUPLING_TOP_Z = COUPLING_BOTTOM_Z + COUPLING_LENGTH
+ROOF_HOLE_DIAMETER = 28.0  # [U] pasante: eje del motor y acople
+
+# Motorreductor SP 8-18 vertical en el cajón, sobre su brida de chapa de 0,5
+# atornillada al techo; el eje Ø8 baja por brida y techo hasta el acople.
+MOTOR_LENGTH = 110.0  # [U] largo total del motor sobre la brida
+MOTOR_FLANGE_T = 0.5  # [U]
+MOTOR_SHAFT_DIAMETER = 8.0  # [U] h5
+MOTOR_SHAFT_LENGTH = 28.0  # [S] desde la cara de apoyo del motor; medir
+MOTOR_SHAFT_GAP_MAX = 1.0  # [U] del extremo del eje al husillo
+MOTOR_DIAMETER = 37.0  # [S] medir
+MOTOR_SHAFT_OFFSET = 7.0  # [S] eje excéntrico hacia adentro (-X): un cuerpo coaxial de Ø37 no entra a 15 del lateral
+MOTOR_FLANGE = (60.0, 37.0)  # [S] chapa ovalada: largo (en Y) y ancho; medir
+MOTOR_FLANGE_HOLES = (48.0, 3.5)  # [S] entre centros (en Y) y diámetro; medir
+MOTOR_X = SCREW_X - MOTOR_SHAFT_OFFSET  # eje del cuerpo del motor
+MOTOR_SHAFT_END_Z = ROOF_TOP_Z + MOTOR_FLANGE_T - MOTOR_SHAFT_LENGTH
+
 STEEL_THICKNESS = 3.2
 CUNA_LEG = 10.0
-CUNA_X_MIN = 26.0
-CUNA_X_MAX = 434.0
+CUNA_WIDTH = 408.0  # de cara exterior a cara exterior de los brazos
+CUNA_FROM_SCREW_SIDE = 36.0  # [U] del brazo del husillo al lateral del husillo
+CUNA_X_MAX = CHAMBER_WIDTH - CUNA_FROM_SCREW_SIDE
+CUNA_X_MIN = CUNA_X_MAX - CUNA_WIDTH
 CUNA_DEPTH = 400.0
 # Muñones del eje y pernos de la varilla: barra Ø8 cortada que pasa por el ala
 # vertical del brazo, casi en su borde inferior, y va soldada. El eje no atraviesa
-# la bandeja: cada muñón termina dentro de su KFL08, sin sobresalir hacia el
-# lateral (unos 3 cm afuera de la cuna). El perno de la varilla sale 30 mm.
+# la bandeja: cada muñón termina dentro de su KFL08, sin llegar al lateral. El
+# perno de la varilla sale 30 mm.
 CUNA_HOLE_FROM_BOTTOM = 4.5  # [S] centro del agujero sobre el borde inferior del ala
 STUB_DIAMETER = 8.0
-STUB_END_INSET = 1.0  # [S] el muñón termina antes de la cara del KFL08 que apoya en el lateral
+STUB_LENGTHS = {"izquierda": 22.0, "derecha": 38.0}  # [U] largo total, con los 3,2 del ala; derecha = lado del husillo
 LINK_PIN_OUT = 30.0
 CUNA_RISE = CUNA_LEG - CUNA_HOLE_FROM_BOTTOM  # cuna y bandeja más altas que en la plantilla base
 LINKAGE_ARM = 100.0
 LINKAGE_Y = PIVOT_Y - LINKAGE_ARM
-LINKAGE_X = 440.0  # Original lateral datum, still awaiting measurement.
+LINKAGE_X = CHAMBER_WIDTH - 30.0  # cara de la planchuela del lado de la cuna, desde el lateral del husillo
 LINKAGE_WIDTH = 20.0
 LINKAGE_LENGTH = 260.0  # Interpretation of the supplied "20x26cm".
 FAN_DIAMETER = 160.0  # Approximate measured diameter, nominal 6-inch fan.
 FAN_DEPTH = 38.0  # Existing reference envelope, thickness not yet measured.
 FAN_SUPPORT_THICKNESS = 0.5  # Existing upper sheet thickness, provisional.
-FAN_SUPPORT_WIDTH = 464.0  # Existing width, provisional.
+FAN_SUPPORT_WIDTH = 494.0  # [U] desarrollo: el ancho de la cámara y una pestaña de cada lado
+FAN_TAB = 15.0  # [U] pestañas plegadas hacia arriba contra los laterales, cortadas contra el techo
 FAN_UPPER_FROM_DOOR = 80.0
 FAN_LOWER_FROM_DOOR = 250.0
 FAN_LOWER_FROM_ROOF = 150.0
 FAN_SUPPORT_RUN = FAN_LOWER_FROM_DOOR - FAN_UPPER_FROM_DOOR
 FAN_SUPPORT_LENGTH = math.hypot(FAN_SUPPORT_RUN, FAN_LOWER_FROM_ROOF)
 FAN_SUPPORT_ANGLE = math.degrees(math.atan2(FAN_LOWER_FROM_ROOF, FAN_SUPPORT_RUN))
+FAN_SHIFT_DOWN = 11.0  # [U] centro del ventilador desde el centro de la chapa, hacia el borde bajo: libra el techo
 
 # KFL08 tray support dimensions read from the supplied catalog image.
 # The user called these parts KL08; KFL08 is the catalog designation shown in
@@ -116,7 +166,7 @@ KP08_MOUNT_HOLE_DIAMETER = 5.0
 # pliegues de 50° y 20° dejan el paño de 50 mm vertical, paralelo al fondo.
 DEFLECTOR_LOWEST_Z = 300.0  # punto más bajo, justo sobre la chapa de impacto
 DEFLECTOR_UPRIGHT_GAP = 60.0  # cara trasera del paño vertical al fondo
-DEFLECTOR_SEGMENTS = (115.0, 60.0, 50.0)
+DEFLECTOR_SEGMENTS = (115.0, 60.0, 40.0)  # [U] paño vertical de 40: la bandeja inferior no lo roza
 DEFLECTOR_INCLINATION = 20.0
 DEFLECTOR_BENDS = (50.0, 20.0)
 DEFLECTOR_THICKNESS = 0.5
@@ -173,16 +223,32 @@ REED_SPACER = 10.0  # [S] taco bajo el reed: deja 8 mm entre reed e imán
 MAGNET_FROM_AXIS = -55.0  # centro del imán desde el eje, hacia el fondo
 MAGNET_FROM_TOP = REED_BODY[1] / 2  # canto del imán contra el borde superior del brazo
 
-# Ajustes hechos a mano por Pablo en el dibujo.
-CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
-HAND_PLACEMENTS = {  # nombre de la pieza: (base, cuaternión)
-    "plenum_superior_ventilador_pieza_002": ((235.0, 224.8584, 848.4938), (0.353668, 0.0, 0.0, 0.935371)),
+# Cajón superior (464 x 482 x 112): caja del tablero contra el frente, motor en
+# la esquina del husillo y el fondo, caja de bomba y electroválvula atrás.
+PANEL_BOX = (437.0, 285.0, 108.0)  # [U] caja estanca IP65 del tablero: X, Y, Z
+PANEL_BOX_FRONT_GAP = 2.0  # [S] al frente del cajón; centrada a lo ancho
+PUMP_BOX = (300.0, 180.0, 110.0)  # [S] caja estanca IP65 de bomba y electroválvula: X, Y, Z; elegir el modelo
+PUMP_BOX_WALL = 3.0  # [S]
+PUMP_BOX_ORIGIN = (8.0, 8.0)  # [S] esquina del lateral opuesto y el fondo
+PUMP = (169.0, 98.0, 98.0)  # [U] bomba de 12 V de 98 x 169, acostada; [S] el tercer lado
+PUMP_AT = (20.0, 20.0)  # [S] esquina de la bomba en la caja
+VALVE = (85.0, 45.0, 70.0)  # [S] electroválvula de 12 V 1/2", bobina hacia arriba
+VALVE_AT = (205.0, 50.0)  # [S]
+ROOF_PASSES = {  # [S] pases por el techo: (X, Y) del centro y diámetro
+    "cables": ((380.0, 130.0), 25.0),  # entre la caja de bomba, el motor y el tablero
+    "manguera del aspersor": ((290.0, 30.0), 14.0),  # manguera de 10, por el piso de la caja de bomba
+}
+BACK_PASSES = {  # pases por el fondo: (X, Z) del centro y diámetro
+    "desagote de la caja de bomba": ((60.0, ROOF_TOP_Z + 10.0), 20.0),  # [U] afuera por el fondo; [S] posición
 }
 
-AXIS_DESCRIPTION = ("Dos muñones Ø%g soldados a la cuna, terminan dentro de los KFL08: salen %g mm del lado opuesto "
-                    "y %g mm del lado del husillo; eje z=%%g mm; y=%g mm" % (
-                        STUB_DIAMETER, CUNA_X_MIN - STUB_END_INSET, CHAMBER_WIDTH - STUB_END_INSET - CUNA_X_MAX,
-                        PIVOT_Y))
+# Ajustes hechos a mano por Pablo en el dibujo.
+CHAMBER_OMIT_LEFT_WALL = True  # sin el lateral izquierdo, para ver el interior
+FURNITURE = "mueble"
+
+AXIS_DESCRIPTION = ("Dos muñones Ø%g soldados a la cuna, terminan dentro de los KFL08: %g mm del lado opuesto "
+                    "y %g mm del lado del husillo de largo total; eje z=%%g mm; y=%g mm" % (
+                        STUB_DIAMETER, STUB_LENGTHS["izquierda"], STUB_LENGTHS["derecha"], PIVOT_Y))
 CUNA_DESCRIPTION = ("Cuna de perfiles L%gx%gx%g; largo de brazos nominal %g mm pendiente de confirmar; agujeros Ø%g a "
                     "%g mm del borde inferior del ala" % (CUNA_LEG, CUNA_LEG, STEEL_THICKNESS, CUNA_DEPTH,
                                                          STUB_DIAMETER, CUNA_HOLE_FROM_BOTTOM))
@@ -190,7 +256,8 @@ KFL08_DESCRIPTION = "Brida de dos orejas KFL08, eje Ø8 mm, H48 x L27 x A8.5 mm,
 KP08_DESCRIPTION = "Centro a %g mm del techo; z=%g mm"
 
 COMPONENTS = [
-    ("camara_referencia", "Cámara de incubación (referencia)", "Referencia", "Paredes, piso y volumen interno %g x %g x %g mm" % (CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT)),
+    (FURNITURE, "Mueble con cajón superior", "Mueble", "MDF melamina %g mm; cámara %g x %g x %g mm; cajón %g x %g x %g mm" % (
+        BOARD_T, CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT, CHAMBER_WIDTH, DRAWER_DEPTH, DRAWER_HEIGHT)),
     ("eje_bandeja_1", "Eje de bandeja 1", "Bandeja 1", AXIS_DESCRIPTION % AXIS_ZS[0]),
     ("bandeja_1", "Bandeja 1", "Bandeja 1", "Bandeja nominal 400 x 400 mm"),
     ("cuna_brazo_bandeja_1", "Cuna / brazos de bandeja 1", "Bandeja 1", CUNA_DESCRIPTION),
@@ -209,22 +276,27 @@ COMPONENTS = [
     ("husillo_8mm_400mm", "Husillo Ø8 x 400 mm", "Husillo", "Desde z=%g mm hasta z=%g mm; inicio a %g mm del techo" % (SCREW_BOTTOM_Z, SCREW_TOP_Z, SCREW_START_FROM_ROOF)),
     ("soporte_KP08_superior", "Soporte KP08 superior", "KP08", KP08_DESCRIPTION % (KP08_UPPER_FROM_ROOF, KP08_UPPER_Z)),
     ("soporte_KP08_inferior", "Soporte KP08 inferior", "KP08", KP08_DESCRIPTION % (KP08_LOWER_FROM_ROOF, KP08_LOWER_Z)),
-    ("acople_8x8_motor", "Acople 8:8 con motor", "Acople", "Modelo importado; eje del husillo y eje del motor Ø8 mm"),
+    ("acople_8x8_motor", "Acople 8:8 y eje del motor", "Acople", "Modelo importado, %g sobre el KP08, en el agujero Ø%g del techo; eje del motor Ø%g, a %g mm del husillo" % (
+        COUPLING_KP08_GAP, ROOF_HOLE_DIAMETER, MOTOR_SHAFT_DIAMETER, MOTOR_SHAFT_END_Z - SCREW_TOP_Z)),
     ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd con el alma en el plano del husillo; cuellos torcidos 90° y orejas plegadas hacia el fondo; tuerca T8 antijuego en dos mitades; perno soldado a la planchuela de la cuna de la bandeja 3, 40 mm sobre el eje, en la ranura"),
     ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; las orejas del carro pisan los rodillos"),
-    ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros Ø8; pernos: muñones Ø8 soldados a la cuna como los del eje; datum lateral pendiente" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS)),
+    ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros Ø8; pernos: muñones Ø8 soldados a la cuna como los del eje; a %g mm del lateral del husillo" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS, CHAMBER_WIDTH - LINKAGE_X)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
     ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; %g mm total / %g mm libres + lengüetas de %g mm plegadas hacia arriba; paño de %g mm a %g° hacia abajo, pliegues de %g° y %g°; paño superior vertical a %g mm del fondo; punto más bajo a %g mm del piso" % (
         CHAMBER_WIDTH + 2 * DEFLECTOR_TAB, CHAMBER_WIDTH, DEFLECTOR_TAB, DEFLECTOR_SEGMENTS[0],
         DEFLECTOR_INCLINATION, DEFLECTOR_BENDS[0], DEFLECTOR_BENDS[1], DEFLECTOR_UPRIGHT_GAP, DEFLECTOR_LOWEST_Z)),
     ("dos_reed", "Dos sensores reed", "Husillo", "Reed A (posición superior) y B (posición inferior), %g x %g x %g, sobre tacos de %g mm contra el lateral del husillo, del lado del fondo del eje de la bandeja superior; imán en el brazo de esa cuna, a %g mm del eje" % (
         REED_BODY[0], REED_BODY[1], REED_BODY[2], REED_SPACER, -MAGNET_FROM_AXIS)),
+    ("motorreductor_SP8_18", "Motorreductor SP 8-18 y su brida", "Cajón", "Vertical sobre el techo, brida ovalada de chapa de %g; %g sobre el techo con la brida; Ø%g y brida [S]" % (
+        MOTOR_FLANGE_T, MOTOR_LENGTH + MOTOR_FLANGE_T, MOTOR_DIAMETER)),
+    ("caja_tablero", "Caja del tablero IP65 %g x %g x %g" % PANEL_BOX, "Cajón", "Tablero eléctrico y de control; contra el frente del cajón"),
+    ("caja_bomba_electrovalvula", "Caja de bomba y electroválvula", "Cajón", "Caja IP65 %g x %g x %g [S] con la bomba de 12 V acostada y la electroválvula de 1/2\"; desagote afuera por el fondo" % PUMP_BOX),
 ]
 
 
 # Colores por pieza, los mismos de la animación; las bandejas usan los de su familia.
 COMPONENT_COLORS = {  # prefijo del componente: color sRGB
-    "camara_referencia": "#cfd6dd",
+    FURNITURE: "#cfd6dd",
     "eje_bandeja_": "#9aa3ad",
     "cuna_brazo_bandeja_": "#5f6872",
     "soporte_KL08_": "#bfc5cb",
@@ -237,6 +309,9 @@ COMPONENT_COLORS = {  # prefijo del componente: color sRGB
     "plenum_superior_ventilador": "#d3d9df",
     "deflector_inferior_bandejas_0p5mm": "#d3d9df",
     "dos_reed": "#eef0f2",
+    "motorreductor_SP8_18": "#2a2e33",
+    "caja_tablero": "#eef0f2",
+    "caja_bomba_electrovalvula": "#eef0f2",
 }
 PIECE_COLORS = {  # piezas de otro material dentro de su componente
     "carro_plegado_corredera_perno_pieza_002": "#c99a3c",  # tuerca T8
@@ -246,8 +321,11 @@ PIECE_COLORS = {  # piezas de otro material dentro de su componente
     "cuna_brazo_bandeja_%d_pieza_002" % REED_TRAY: "#eef0f2",  # imán de los reed
     "dos_reed_pieza_001": "#c9a46a",  # tacos
     "dos_reed_pieza_003": "#c9a46a",
+    "motorreductor_SP8_18_pieza_001": "#9aa3ad",  # brida
+    "caja_bomba_electrovalvula_pieza_002": "#2a2e33",  # bomba
+    "caja_bomba_electrovalvula_pieza_003": "#2a2e33",  # electroválvula
 }
-WALL_TRANSPARENCY = 85  # paredes de referencia, para ver adentro
+WALL_TRANSPARENCY = 85  # placas del mueble, para ver adentro
 
 
 def rgb(hex_color):
@@ -264,7 +342,8 @@ def piece_color(component_name, piece_name, family):
 
 
 COLORS = {
-    "Referencia": (0.72, 0.72, 0.72),
+    "Mueble": (0.72, 0.72, 0.72),
+    "Cajón": (0.90, 0.90, 0.90),
     "Bandeja 1": (0.82, 0.62, 0.28),
     "Bandeja 2": (0.87, 0.70, 0.32),
     "Bandeja 3": (0.93, 0.78, 0.38),
@@ -322,16 +401,100 @@ def rounded_rectangle_xy(length, width, height, center_x, center_y, base_z, radi
     return shape.removeSplitter()
 
 
-def make_chamber():
-    """Fondo, puerta, laterales y piso por fuera del volumen interior."""
-    w, d, h, t = CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT, CHAMBER_WALL
+def box(x0, x1, y0, y1, z0, z1):
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, App.Vector(x0, y0, z0))
+
+
+def make_roof():
+    """Techo divisor: agujero del eje del motor y el acople, y pases al cajón."""
+    w, d, h, t = CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT, BOARD_T
+    roof = box(0, w, 0, d, h, h + t)
+    holes = [((SCREW_X, SCREW_Y), ROOF_HOLE_DIAMETER)] + list(ROOF_PASSES.values())
+    for (x, y), dia in holes:
+        roof = roof.cut(Part.makeCylinder(dia / 2.0, t + 2.0, App.Vector(x, y, h - 1.0)))
+    return roof
+
+
+def make_back():
+    """Fondo con sus pases."""
+    w, t = CHAMBER_WIDTH, BOARD_T
+    back = box(-t, w + t, -t, 0, -t, LID_Z)
+    for (x, z), dia in BACK_PASSES.values():
+        back = back.cut(Part.makeCylinder(dia / 2.0, t + 2.0, App.Vector(x, -t - 1.0, z), App.Vector(0, 1, 0)))
+    return back
+
+
+def make_furniture():
+    """Las 8 placas del mueble, (rótulo, sólido), con la cámara entre X = 0 y CHAMBER_WIDTH."""
+    w, d, h, t = CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT, BOARD_T
     return [
-        Part.makeBox(w, t, h, App.Vector(0, -t, 0)),
-        Part.makeBox(w, t, h, App.Vector(0, d, 0)),
-        Part.makeBox(t, d, h, App.Vector(-t, 0, 0)),
-        Part.makeBox(t, d, h, App.Vector(w, 0, 0)),
-        Part.makeBox(w, d, t, App.Vector(0, 0, -t)),
+        ("Lateral opuesto", box(-t, 0, 0, d, 0, LID_Z)),
+        ("Lateral del husillo", box(w, w + t, 0, d, 0, LID_Z)),
+        ("Tapa inferior", box(-t, w + t, 0, d, -t, 0)),
+        ("Techo (divisor)", make_roof()),
+        ("Frente del cajón", box(0, w, d - t, d, ROOF_TOP_Z, LID_Z)),
+        ("Tapa superior", box(-t, w + t, -t, d, LID_Z, LID_Z + t)),
+        ("Fondo", make_back()),
+        ("Puerta", box(-t, w + t, d, d + t, -t, ROOF_TOP_Z)),
     ]
+
+
+def check_furniture(boards):
+    """Cada placa mide lo que dice la lista de corte y el exterior da 500 x 536 x 1140."""
+    found = {}
+    for label, shape in boards:
+        b = shape.BoundBox
+        sizes = sorted((b.XLength, b.YLength, b.ZLength))
+        if abs(sizes[0] - BOARD_T) > 1e-6:
+            raise RuntimeError("%s no tiene %g mm de espesor" % (label, BOARD_T))
+        key = "Lateral" if label.startswith("Lateral") else label
+        found.setdefault(key, []).append(tuple(sizes[1:]))
+    for key, (count, size) in CUT_LIST.items():
+        got = found.get(key, [])
+        if len(got) != count or any(abs(a - b) > 1e-6 for g in got for a, b in zip(g, sorted(size))):
+            raise RuntimeError("%s: el modelo da %s y la lista de corte %d x %s" % (key, got, count, size))
+    outer = Part.makeCompound([shape for _, shape in boards]).BoundBox
+    return outer.XLength, outer.YLength, outer.ZLength
+
+
+def make_motor():
+    """Brida ovalada sobre el techo y cuerpo del motor; el eje está en el acople."""
+    fl, fw = MOTOR_FLANGE
+    z0 = ROOF_TOP_Z
+    flange = box(MOTOR_X - fw / 2.0, MOTOR_X + fw / 2.0, SCREW_Y - (fl - fw) / 2.0, SCREW_Y + (fl - fw) / 2.0,
+                 z0, z0 + MOTOR_FLANGE_T)
+    for dy in (-1, 1):
+        flange = flange.fuse(Part.makeCylinder(fw / 2.0, MOTOR_FLANGE_T,
+                                               App.Vector(MOTOR_X, SCREW_Y + dy * (fl - fw) / 2.0, z0)))
+    for x, y, dia in ((SCREW_X, SCREW_Y, MOTOR_SHAFT_DIAMETER),
+                      (MOTOR_X, SCREW_Y - MOTOR_FLANGE_HOLES[0] / 2.0, MOTOR_FLANGE_HOLES[1]),
+                      (MOTOR_X, SCREW_Y + MOTOR_FLANGE_HOLES[0] / 2.0, MOTOR_FLANGE_HOLES[1])):
+        flange = flange.cut(Part.makeCylinder(dia / 2.0, MOTOR_FLANGE_T + 2.0, App.Vector(x, y, z0 - 1.0)))
+    body = Part.makeCylinder(MOTOR_DIAMETER / 2.0, MOTOR_LENGTH, App.Vector(MOTOR_X, SCREW_Y, z0 + MOTOR_FLANGE_T))
+    return [flange.removeSplitter(), body]
+
+
+def panel_box_origin():
+    return (CHAMBER_WIDTH - PANEL_BOX[0]) / 2.0, DRAWER_DEPTH - PANEL_BOX_FRONT_GAP - PANEL_BOX[1]
+
+
+def make_panel_box():
+    x0, y0 = panel_box_origin()
+    return box(x0, x0 + PANEL_BOX[0], y0, y0 + PANEL_BOX[1], ROOF_TOP_Z, ROOF_TOP_Z + PANEL_BOX[2])
+
+
+def make_pump_box():
+    """Caja hueca, bomba acostada y electroválvula apoyadas en su piso."""
+    (x0, y0), (lx, ly, lz), t = PUMP_BOX_ORIGIN, PUMP_BOX, PUMP_BOX_WALL
+    z0 = ROOF_TOP_Z
+    shell = box(x0, x0 + lx, y0, y0 + ly, z0, z0 + lz).cut(
+        box(x0 + t, x0 + lx - t, y0 + t, y0 + ly - t, z0 + t, z0 + lz - t))
+    floor = z0 + t
+    pump = box(x0 + PUMP_AT[0], x0 + PUMP_AT[0] + PUMP[0], y0 + PUMP_AT[1], y0 + PUMP_AT[1] + PUMP[1],
+               floor, floor + PUMP[2])
+    valve = box(x0 + VALVE_AT[0], x0 + VALVE_AT[0] + VALVE[0], y0 + VALVE_AT[1], y0 + VALVE_AT[1] + VALVE[1],
+                floor, floor + VALVE[2])
+    return [shell, pump, valve]
 
 
 def make_kl08_support(center_z, side):
@@ -445,15 +608,16 @@ def make_8x8_coupling():
         raise RuntimeError("No existe el acople importado: %s" % COUPLING_STEP_PATH)
     coupling = Part.read(COUPLING_STEP_PATH).copy()
     # The catalog part is centred at the origin with its bore on X. Rotate
-    # that axis into Z and place its centre so its lower end meets z=960 mm.
+    # that axis into Z and place its centre at COUPLING_CENTER_Z.
     coupling.Placement = App.Placement(
         App.Vector(SCREW_X, SCREW_Y, COUPLING_CENTER_Z),
         App.Rotation(App.Vector(0, 1, 0), 90),
     )
+    # Eje del motor: de la cara de apoyo del motor (sobre la brida) hacia abajo.
     motor_shaft = Part.makeCylinder(
-        SCREW_DIAMETER / 2.0,
+        MOTOR_SHAFT_DIAMETER / 2.0,
         MOTOR_SHAFT_LENGTH,
-        App.Vector(SCREW_X, SCREW_Y, COUPLING_TOP_Z),
+        App.Vector(SCREW_X, SCREW_Y, MOTOR_SHAFT_END_Z),
     )
     return Part.makeCompound([coupling, motor_shaft])
 
@@ -486,10 +650,15 @@ def cuna_bottom(center_z):
 
 
 def stub_out(side):
-    """Largo del muñón del eje afuera de la cuna: termina dentro del KFL08 de ese lado."""
+    """Largo del muñón del eje afuera de la cuna (el resto pasa por el ala): termina dentro del KFL08."""
+    return STUB_LENGTHS[side] - STEEL_THICKNESS
+
+
+def stub_end_gap(side):
+    """Del extremo del muñón al lateral de su lado."""
     if side == "izquierda":
-        return CUNA_X_MIN - STUB_END_INSET
-    return CHAMBER_WIDTH - STUB_END_INSET - CUNA_X_MAX
+        return CUNA_X_MIN - stub_out(side)
+    return CHAMBER_WIDTH - (CUNA_X_MAX + stub_out(side))
 
 
 def make_stub(y, z, side, out=None):
@@ -572,22 +741,28 @@ def make_flat_linkage():
 
 
 def make_fan_support():
-    """Inclined sheet defined by measured upper/lower edge positions.
+    """Chapa inclinada entre los laterales, ubicada por sus bordes medidos.
 
-    Fan is centred on the sheet and projects downwards, into the chamber.
+    Una pestaña de FAN_TAB sube contra cada lateral desde la cara de arriba y se
+    corta contra el techo. El ventilador pasa por la abertura y sube FAN_DEPTH
+    desde la cara de abajo, como lo ubicó Pablo a mano, corrido FAN_SHIFT_DOWN
+    del centro de la chapa hacia el borde bajo para librar el techo.
     """
-    width, length, t = FAN_SUPPORT_WIDTH, FAN_SUPPORT_LENGTH, FAN_SUPPORT_THICKNESS
+    width, length, t = FAN_SUPPORT_WIDTH - 2 * FAN_TAB, FAN_SUPPORT_LENGTH, FAN_SUPPORT_THICKNESS
     sheet = Part.makeBox(width, length, t, App.Vector(-width / 2, 0, -t))
+    for x0 in (-width / 2, width / 2 - t):
+        sheet = sheet.fuse(Part.makeBox(t, length, FAN_TAB + t, App.Vector(x0, 0, -t)))
     opening = Part.makeCylinder(FAN_DIAMETER / 2, t + 2,
-                               App.Vector(0, length / 2, -t - 1))
+                               App.Vector(0, length / 2 - FAN_SHIFT_DOWN, -t - 1))
     sheet = sheet.cut(opening)
     fan = Part.makeCylinder(FAN_DIAMETER / 2, FAN_DEPTH,
-                           App.Vector(0, length / 2, -t), App.Vector(0, 0, -1))
+                           App.Vector(0, length / 2 - FAN_SHIFT_DOWN, -t), App.Vector(0, 0, 1))
     for shape in (sheet, fan):
         shape.rotate(App.Vector(), App.Vector(1, 0, 0), FAN_SUPPORT_ANGLE)
         shape.translate(App.Vector(CHAMBER_WIDTH / 2,
                                   CHAMBER_DEPTH - FAN_LOWER_FROM_DOOR,
                                   CHAMBER_HEIGHT - FAN_LOWER_FROM_ROOF))
+    sheet = sheet.common(box(-1, CHAMBER_WIDTH + 1, 0, CHAMBER_DEPTH, 0, CHAMBER_HEIGHT)).removeSplitter()
     return Part.makeCompound([sheet, fan])
 
 
@@ -819,7 +994,7 @@ def precise_overrides():
     """Return replacement shapes keyed by editable component name."""
 
     axes = AXIS_ZS
-    overrides = {"camara_referencia": make_chamber()}
+    overrides = {FURNITURE: make_furniture()}
     for index, axis_z in enumerate(axes, start=1):
         overrides["cuna_brazo_bandeja_%d" % index] = [make_cuna(axis_z, index)] + (
             [make_magnet()] if index == REED_TRAY else [])
@@ -840,6 +1015,9 @@ def precise_overrides():
     overrides["carro_plegado_corredera_perno"] = make_carriage()
     overrides["dos_finales_de_carrera"] = make_limit_switches()
     overrides["dos_reed"] = make_reeds()
+    overrides["motorreductor_SP8_18"] = make_motor()
+    overrides["caja_tablero"] = [make_panel_box()]
+    overrides["caja_bomba_electrovalvula"] = make_pump_box()
     return overrides
 
 
@@ -879,11 +1057,58 @@ def component_properties(component, name):
         add_property(component, "App::PropertyLength", "DiametroHusillo", "Cotas mecánicas", SCREW_DIAMETER)
         add_property(component, "App::PropertyLength", "DiametroMotor", "Cotas mecánicas", SCREW_DIAMETER)
         add_property(component, "App::PropertyLength", "CentroZ", "Posicionamiento", COUPLING_CENTER_Z)
+        add_property(component, "App::PropertyLength", "LargoEjeMotor", "Cotas mecánicas", MOTOR_SHAFT_LENGTH)
+        add_property(component, "App::PropertyLength", "AgujeroTechoDiametro", "Cotas mecánicas", ROOF_HOLE_DIAMETER)
+
+
+def check_datums():
+    """Verificaciones de cotas que no dependen de la geometría importada."""
+    if fuente_calor.CHAMBER_WIDTH != CHAMBER_WIDTH:
+        raise RuntimeError("fuente_calor.CHAMBER_WIDTH no coincide con el ancho de la cámara")
+    if abs(KP08_BOSS_HALF - KP08_BOSS_HEIGHT / 2.0) > 1e-9:
+        raise RuntimeError("KP08_BOSS_HALF no es la mitad de KP08_BOSS_HEIGHT")
+    if abs(FAN_SUPPORT_WIDTH - 2 * FAN_TAB - CHAMBER_WIDTH) > 1e-9:
+        raise RuntimeError("La chapa del ventilador no mide el ancho de la cámara más las pestañas")
+    gap = MOTOR_SHAFT_END_Z - SCREW_TOP_Z
+    if not 0.0 <= gap <= MOTOR_SHAFT_GAP_MAX:
+        raise RuntimeError("El eje del motor queda a %.2f mm del husillo (hace falta 0 a %g)" % (gap, MOTOR_SHAFT_GAP_MAX))
+    if ROOF_TOP_Z + MOTOR_FLANGE_T + MOTOR_LENGTH > LID_Z:
+        raise RuntimeError("El motor no entra bajo la tapa superior")
+    if MOTOR_X + MOTOR_DIAMETER / 2.0 > CHAMBER_WIDTH or MOTOR_X + MOTOR_FLANGE[1] / 2.0 > CHAMBER_WIDTH:
+        raise RuntimeError("El motor o su brida tocan el lateral del husillo")
+    if COUPLING_TOP_Z >= ROOF_TOP_Z or COUPLING_DIAMETER >= ROOF_HOLE_DIAMETER:
+        raise RuntimeError("El acople no entra en el agujero del techo")
+    fan_top = (CHAMBER_HEIGHT - FAN_LOWER_FROM_ROOF
+               + (FAN_SUPPORT_LENGTH / 2 - FAN_SHIFT_DOWN + FAN_DIAMETER / 2) * math.sin(math.radians(FAN_SUPPORT_ANGLE))
+               + (FAN_DEPTH - FAN_SUPPORT_THICKNESS) * math.cos(math.radians(FAN_SUPPORT_ANGLE)))
+    if fan_top >= CHAMBER_HEIGHT or FAN_SUPPORT_LENGTH / 2 - FAN_SHIFT_DOWN - FAN_DIAMETER / 2 < 0:
+        raise RuntimeError("El ventilador toca el techo o se sale de la chapa")
+    for side in ("izquierda", "derecha"):
+        if not 0.0 < stub_end_gap(side) < KFL08_PLATE_THICKNESS:
+            raise RuntimeError("El muñón %s no termina dentro del KFL08" % side)
+    for (lx, ly, lz) in (PANEL_BOX, PUMP_BOX):
+        if ROOF_TOP_Z + lz > LID_Z:
+            raise RuntimeError("Una caja del cajón no entra bajo la tapa superior")
+    return datum_warnings()
+
+
+def datum_warnings():
+    """Cotas que dependen de medidas supuestas y hay que confirmar."""
+    out = []
+    # La brida tiene que tapar el agujero del techo: borde del agujero contra el óvalo de la brida.
+    fl, fw = MOTOR_FLANGE
+    r = ROOF_HOLE_DIAMETER / 2.0
+    uncovered = (SCREW_X + r) - (MOTOR_X + fw / 2.0)
+    if uncovered > 0 or (SCREW_X - r) < MOTOR_X - fw / 2.0:
+        out.append("La brida supuesta (%g x %g) no tapa el agujero de Ø%g del techo: quedan %.1f mm del lado del lateral"
+                   % (fl, fw, ROOF_HOLE_DIAMETER, uncovered))
+    if SCREW_X + r > CHAMBER_WIDTH - 0.5:
+        out.append("El agujero del techo queda a %.1f mm del lateral" % (CHAMBER_WIDTH - SCREW_X - r))
+    return out
 
 
 def build():
-    if fuente_calor.CHAMBER_WIDTH != CHAMBER_WIDTH:
-        raise RuntimeError("fuente_calor.CHAMBER_WIDTH no coincide con el ancho de la cámara")
+    warnings = check_datums()
     template = source_component_shapes()
     # Locate the source axes rather than accumulating offsets on each rebuild.
     for index, axis_z in enumerate(AXIS_ZS, start=1):
@@ -893,8 +1118,11 @@ def build():
         for prefix in ("eje_bandeja_", "bandeja_", "cuna_brazo_bandeja_"):
             for shape in template[prefix + str(index)]:
                 shape.translate(delta)
-        for shape in template["bandeja_%d" % index]:  # la bandeja sube con la cuna
-            shape.translate(App.Vector(0, 0, CUNA_RISE))
+        # La bandeja sube con la cuna y se centra entre sus brazos.
+        tray = Part.makeCompound(template["bandeja_%d" % index]).BoundBox
+        dx = (CUNA_X_MIN + CUNA_X_MAX) / 2.0 - (tray.XMin + tray.XMax) / 2.0
+        for shape in template["bandeja_%d" % index]:
+            shape.translate(App.Vector(dx, 0, CUNA_RISE))
     overrides = precise_overrides()
     doc = App.newDocument("LibreIncu_Rediseno_Despiece")
 
@@ -907,8 +1135,11 @@ def build():
     add_property(root, "App::PropertyString", "DimensionesCamara", "Documentación", "%g mm ancho libre x %g mm profundidad x %g mm alto" % (CHAMBER_WIDTH, CHAMBER_DEPTH, CHAMBER_HEIGHT))
     add_property(root, "App::PropertyString", "DatumsMecanicos", "Documentación", "Husillo x=%g y=%g z=%g..%g; KP08 z=%g/%g; ejes y=%g z=%s" % (
         SCREW_X, SCREW_Y, SCREW_BOTTOM_Z, SCREW_TOP_Z, KP08_UPPER_Z, KP08_LOWER_Z, PIVOT_Y, "/".join("%g" % z for z in AXIS_ZS)))
-    add_property(root, "App::PropertyString", "PendienteMedicion", "Documentación", "Carro y finales de carrera pendientes de ajuste; confirmar planchuela 20x260, largos de cunas y posición lateral del vínculo, diámetros de pernos/bujes")
+    add_property(root, "App::PropertyString", "DimensionesMueble", "Documentación", "Exterior %g x %g x %g mm; MDF %g mm; cajón %g x %g x %g mm" % (
+        check_furniture(make_furniture()) + (BOARD_T, CHAMBER_WIDTH, DRAWER_DEPTH, DRAWER_HEIGHT)))
+    add_property(root, "App::PropertyString", "PendienteMedicion", "Documentación", "Motorreductor SP 8-18: brida, diámetro y largo del eje; caja de bomba y electroválvula; carro y finales de carrera pendientes de ajuste; confirmar planchuela 20x260, largos de cunas, diámetros de pernos/bujes")
     add_property(root, "App::PropertyString", "STEPNeutral", "Documentación", os.path.basename(PRECISO_STEP_PATH))
+    add_property(root, "App::PropertyStringList", "Advertencias", "Documentación", warnings)
 
     total_leaves = 0
     for index, (name, label, family, description) in enumerate(COMPONENTS):
@@ -931,20 +1162,18 @@ def build():
         shapes = overrides.get(name, template.get(name, []))
         if not shapes:
             raise RuntimeError("No hay geometría para el componente %s" % name)
-        leaves = []
-        for shape in shapes:
-            leaves.extend(leaf_solids(shape))
-        if name == "camara_referencia" and CHAMBER_OMIT_LEFT_WALL:
-            leaves = [leaf for leaf in leaves if leaf.BoundBox.XMax > 0.0]
+        leaves = []  # (rótulo de la pieza o None, sólido)
+        for item in shapes:
+            piece_label, shape = item if isinstance(item, tuple) else (None, item)
+            leaves.extend((piece_label, leaf) for leaf in leaf_solids(shape))
+        if name == FURNITURE and CHAMBER_OMIT_LEFT_WALL:
+            leaves = [(piece_label, leaf) for piece_label, leaf in leaves if leaf.BoundBox.XMax > 0.0]
         component.CantidadPiezas = len(leaves)
         total_leaves += len(leaves)
-        for leaf_index, leaf in enumerate(leaves, start=1):
+        for leaf_index, (piece_label, leaf) in enumerate(leaves, start=1):
             obj = doc.addObject("Part::Feature", "%s_pieza_%03d" % (name, leaf_index))
-            obj.Label = "%s / pieza %03d" % (label, leaf_index)
+            obj.Label = piece_label or "%s / pieza %03d" % (label, leaf_index)
             obj.Shape = leaf
-            if obj.Name in HAND_PLACEMENTS:
-                base, quaternion = HAND_PLACEMENTS[obj.Name]
-                obj.Placement = App.Placement(App.Vector(*base), App.Rotation(*quaternion))
             component.addObject(obj)
             add_property(obj, "App::PropertyString", "Componente", "Identificación", name)
             add_property(obj, "App::PropertyString", "Familia", "Identificación", family)
@@ -954,7 +1183,7 @@ def build():
             if obj.ViewObject is not None:
                 obj.ViewObject.ShapeColor = piece_color(name, obj.Name, family)
                 obj.ViewObject.LineColor = (0.18, 0.18, 0.18)
-                if name == "camara_referencia":
+                if name == FURNITURE:
                     obj.ViewObject.Transparency = WALL_TRANSPARENCY
 
     fuente_calor.add_to_document(doc, root, fuente_calor.chamber_origin())

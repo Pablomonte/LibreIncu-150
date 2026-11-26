@@ -8,9 +8,11 @@ Toma las cotas de LibreIncu_Rediseno_Despiece.py (sin FreeCAD) y escribe en
 plantillas/ un PDF a escala 1:1, el mismo dibujo en mosaico A4 y un DXF por
 plantilla. Uso: python3 -I plantillas_perforacion.py
 
-Las plantillas de la carcasa se apoyan en el mueble armado, en una esquina
-interior (techo o piso, con el fondo). Las de las cunas se apoyan en el
-borde superior del brazo y en la cara exterior del travesaño del fondo.
+Las plantillas de los laterales se apoyan en el mueble armado, en una esquina
+interior (techo o piso, con el fondo). La del techo se apoya sobre su cara de
+arriba, en la esquina del canto del lateral del husillo y el canto trasero:
+sirve con el divisor suelto o armado. Las de las cunas se apoyan en el borde
+superior del brazo y en la cara exterior del travesaño del fondo.
 """
 
 from __future__ import annotations
@@ -36,7 +38,7 @@ for _name in ("FreeCAD", "Part"):  # solo se leen constantes del generador
 import LibreIncu_Rediseno_Despiece as G  # noqa: E402
 import fuente_calor  # noqa: E402
 
-VERSION = "v1"
+VERSION = "v2"
 FECHA = datetime.date.today().strftime("%d/%m/%Y")
 MM = 1 / 25.4
 
@@ -52,9 +54,9 @@ CUNA_HOLES = (  # (distancia desde el extremo del fondo, rótulo, solo en)
 )
 CARRO_PLATE_AT = G.PIVOT_Y - G.CARRIAGE_PIN_RADIUS - CUNA_BACK  # centro de la planchuela del perno del carro
 
-# Techo: pasa el acople 8:8 (Ø24) del husillo al motor.
-ACOPLE_D = 24.0
-TECHO_HOLE_D = 28.0  # [S] queda a 1 mm del lateral
+# Techo: agujero pasante del eje del motor y el acople (cotas del generador).
+TECHO_HOLE_D = G.ROOF_HOLE_DIAMETER
+ACOPLE_D = G.COUPLING_DIAMETER
 
 # Reed e imán: cotas en LibreIncu_Rediseno_Despiece.py (REED_*, MAGNET_*).
 REED_BODY, REED_SPACER = G.REED_BODY, G.REED_SPACER
@@ -64,7 +66,7 @@ reed_positions = G.reed_positions
 # Fijaciones propuestas (autoperforantes 4,2 mm), no dibujadas en el CAD.
 SCREW_D = 4.2
 NURSERY_SCREWS_FROM_END = 30.0  # 3 por soporte: a 30 mm de cada punta y al centro
-FAN_TAB = 15.0  # [S] pestaña plegada hacia arriba en cada costado: no se ve desde la puerta
+FAN_TAB = G.FAN_TAB  # pestaña plegada hacia arriba en cada costado: no se ve desde la puerta
 FAN_SCREW_FRACTIONS = (1 / 6, 1 / 2, 5 / 6)
 
 
@@ -383,7 +385,7 @@ def lateral_superior(husillo):
     mid = P((low[0] + high[0]) / 2, (low[1] + high[1]) / 2)
     a = math.radians(G.FAN_SUPPORT_ANGLE)
     sh.text((mid[0] - sgn * 4 * math.sin(a), mid[1] - 4 * math.cos(a)),
-            "Chapa del ventilador (línea gruesa: cara de arriba) · pestaña de %s mm plegada hacia arriba [S]" % fmt(FAN_TAB),
+            "Chapa del ventilador (línea gruesa: cara de arriba) · pestaña de %s mm plegada hacia arriba" % fmt(FAN_TAB),
             5.5, ha="center", va="top", rot=-sgn * G.FAN_SUPPORT_ANGLE)
     for i, s in enumerate(screws, start=1):
         label = "V%d" % i
@@ -503,31 +505,40 @@ def lateral_inferior(husillo):
 
 
 def techo():
-    """Esquina del techo vista desde abajo: fondo arriba, lateral del husillo a la derecha."""
-    W, H = 170.0, 120.0
-    sh = Sheet("plantilla_techo", "Techo: paso del acople al motor", W, H)
+    """Esquina del techo vista desde arriba: canto trasero arriba, canto del lateral del husillo a la izquierda."""
+    W, H = 200.0, 130.0
+    sh = Sheet("plantilla_techo", "Techo: agujero del motor", W, H)
     sh.line((0, H), (W, H), lw=0.8, layer="CORTE")
-    sh.line((W, 0), (W, H), lw=0.8, layer="CORTE")
+    sh.line((0, 0), (0, H), lw=0.8, layer="CORTE")
     sh.line((0, 0), (W, 0), lw=0.2, dash=True, layer="CORTE")
-    sh.line((0, 0), (0, H), lw=0.2, dash=True, layer="CORTE")
-    sh.text((W / 2, H - 3), "FONDO — recortar y apoyar", 7, ha="center", va="top", bold=True)
-    sh.text((W - 3, 40), "LATERAL DEL HUSILLO — recortar y apoyar", 6.5, ha="center", va="center", rot=270,
+    sh.line((W, 0), (W, H), lw=0.2, dash=True, layer="CORTE")
+    sh.text((W / 2 + 15, H - 3), "CANTO TRASERO (FONDO) — recortar y apoyar", 6.5, ha="center", va="top", bold=True)
+    sh.text((3, 45), "CANTO DEL LATERAL DEL HUSILLO — recortar y apoyar", 6, ha="center", va="center", rot=90,
             bold=True)
-    c = (W - G.SCREW_FROM_SIDE, H - G.SCREW_Y)
+    c = (G.SCREW_FROM_SIDE, H - G.SCREW_Y)
     sh.hole(c, TECHO_HOLE_D)
-    sh.circle(c, ACOPLE_D, lw=0.2, dash=True, layer="REFERENCIA")
-    sh.text((c[0] - TECHO_HOLE_D / 2 - 3, c[1]), "Ø%s (acople Ø%s punteado)\n%s del lateral, %s del fondo"
-            % (fmt(TECHO_HOLE_D), fmt(ACOPLE_D), fmt(G.SCREW_FROM_SIDE), fmt(G.SCREW_Y)), 6, ha="right",
-            va="center")
-    sh.text((8, 52), "LibreIncu v3 · Plantilla de perforación", 7, bold=True)
-    sh.text((8, 46), sh.title, 8, bold=True)
-    sh.text((8, 40), "Se apoya contra el techo desde abajo, en la esquina", 5.5)
-    sh.text((8, 36), "del lateral del husillo con el fondo, esta cara a la vista.", 5.5)
-    sh.text((8, 28), "Escala 1:1 · %s %s" % (VERSION, FECHA), 5.5)
-    sh.line((8, 10), (108, 10), lw=0.5)
+    sh.circle(c, ACOPLE_D, lw=0.15, dash=True, layer="REFERENCIA")
+    sh.text((c[0] + TECHO_HOLE_D / 2 + 3, c[1] + 4), "Eje del motor y acople: Ø%s pasante" % fmt(TECHO_HOLE_D), 6.5,
+            bold=True, va="center")
+    sh.text((c[0] + TECHO_HOLE_D / 2 + 3, c[1] - 3),
+            "%s del canto del lateral, %s del canto trasero\npunteado: acople Ø%s"
+            % (fmt(G.SCREW_FROM_SIDE), fmt(G.SCREW_Y), fmt(ACOPLE_D)), 5.5, va="center")
+    sh.text((20, 66), "LibreIncu v3 · Plantilla de perforación", 7, bold=True)
+    sh.text((20, 60), sh.title, 8, bold=True)
+    for i, line in enumerate((
+        "Cara de arriba del techo (lado del cajón). Sirve con el divisor suelto o con el mueble",
+        "armado, apoyada en la esquina del lateral del husillo y el fondo.",
+        "1. Punzonar la cruz y perforar Ø%s pasante (mecha Forstner o sierra copa)." % fmt(TECHO_HOLE_D),
+        "    El motor baja por el agujero con el acople ya apretado a su eje; la brida lo tapa.",
+        "2. Agujeros de la brida: apoyar el motor con el eje centrado en el agujero y marcarlos",
+        "    con la brida.",
+    )):
+        sh.text((20, 53 - 4.5 * i), line, 5.5)
+    sh.text((20, 22), "Escala 1:1 · %s %s" % (VERSION, FECHA), 5.5)
+    sh.line((90, 10), (190, 10), lw=0.5)
     for i in range(11):
-        sh.line((8 + 10 * i, 10), (8 + 10 * i, 12 if i % 5 else 13.5), lw=0.3)
-    sh.text((58, 15), "Verificar: 100 mm", 6, ha="center")
+        sh.line((90 + 10 * i, 10), (90 + 10 * i, 12 if i % 5 else 13.5), lw=0.3)
+    sh.text((140, 15), "Verificar: 100 mm", 6, ha="center")
     return sh
 
 
@@ -596,10 +607,10 @@ def cunas():
     for i, s in enumerate((
         "Agujeros Ø%s, centro a %s mm del borde inferior del ala (%s del superior)."
         % (fmt(CUNA_HOLE_D), fmt(G.CUNA_HOLE_FROM_BOTTOM), fmt(CUNA_HOLE_FROM_TOP)),
-        "Muñón del eje: barra Ø8 soldada, termina dentro del KFL08: sale %s mm del lado del husillo"
-        % fmt(G.stub_out("derecha")),
-        "y %s mm del lado opuesto. Perno de la varilla: igual, sale %s mm."
-        % (fmt(G.stub_out("izquierda")), fmt(G.LINK_PIN_OUT)),
+        "Muñones: barra Ø8 soldada, de %s mm del lado del husillo y %s mm del lado opuesto (largo total,"
+        % (fmt(G.STUB_LENGTHS["derecha"]), fmt(G.STUB_LENGTHS["izquierda"])),
+        "con los %s del ala); terminan dentro del KFL08, a %s del lateral. Perno de la varilla: sale %s mm."
+        % (fmt(G.STEEL_THICKNESS), fmt(G.stub_end_gap("derecha")), fmt(G.LINK_PIN_OUT)),
         "Perno del carro: soldado a una planchuela de %s × %s que lo sube %s mm sobre los agujeros."
         % (fmt(G.CARRIAGE_PLATE[0]), fmt(G.CARRIAGE_PLATE[1]), fmt(G.CARRIAGE_PIN_RISE)),
         "Distancias desde el extremo, brazo de %s mm." % fmt(G.CUNA_DEPTH),
