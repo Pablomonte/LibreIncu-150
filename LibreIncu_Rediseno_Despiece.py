@@ -240,6 +240,9 @@ ROOF_PASSES = {  # [S] pases por el techo: (X, Y) del centro y diámetro
 }
 BACK_PASSES = {  # pases por el fondo: (X, Z) del centro y diámetro
     "desagote de la caja de bomba": ((60.0, ROOF_TOP_Z + 10.0), 20.0),  # [U] afuera por el fondo; [S] posición
+    # [U] el cable de alimentación y la entrada de agua salen por el fondo; [S] posición y diámetro
+    "cable de alimentación": ((360.0, ROOF_TOP_Z + 60.0), 14.0),  # entre la caja de bomba y el motor
+    "entrada de agua": ((120.0, ROOF_TOP_Z + 55.0), 14.0),  # manguera de 10 a la bomba, por la pared trasera de su caja
 }
 
 # Ajustes hechos a mano por Pablo en el dibujo.
