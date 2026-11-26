@@ -22,6 +22,7 @@ E_PM = "7 Puesta en marcha"
 #             enlace, precio compra, unidades x pack, notas)
 # origen: V1 = Despiece V1 · CAD = LibreIncu_Rediseno_Despiece.FCStd · INTI = planos ALT-INC001
 #         · COMPRAS = hoja Compras · MUEBLE = mueble-cortes.pdf (mueble con cajón superior, 25/11/2026)
+#         · planos v3 = Rediseno/planos/ (LI150-V3)
 #         · [S] = supuesto, confirmar
 R = []
 def sec(name): R.append(name)
@@ -29,24 +30,25 @@ def row(*a): R.append(a)
 
 sec("Carcasa")
 row("Carcasa", "Lateral", 2, "u", "MDF melamina blanco 18 mm, 1104 x 500; entre las tapas", E_CARC, "MUEBLE", "", None, None, "Agujeros según el plano del lateral")
-row("Carcasa", "Tapa superior", 1, "u", "MDF melamina blanco 18 mm, 500 x 518; sobre laterales, fondo y frente del cajón; se levanta para abrir el cajón, sin encolar", E_CARC, "MUEBLE", "", None, None, "Acceso al tablero")
+row("Carcasa", "Tapa superior", 1, "u", "MDF melamina blanco 18 mm, 500 x 518; sobre laterales, fondo y frente del cajón; dos bisagras atrás, se levanta para abrir el cajón; sin encolar ni tarugos", E_CARC, "MUEBLE", "", None, None, "Acceso al tablero")
 row("Carcasa", "Tapa inferior", 1, "u", "MDF melamina blanco 18 mm, 500 x 500", E_CARC, "MUEBLE", "", None, None, "")
-row("Carcasa", "Techo (divisor)", 1, "u", "MDF melamina blanco 18 mm, 464 x 500; entre los laterales", E_CARC, "MUEBLE", "", None, None, "Separa la cámara del cajón superior")
+row("Carcasa", "Techo (divisor)", 1, "u", "MDF melamina blanco 18 mm, 464 x 500; entre los laterales; agujero Ø28 del motor y pases al cajón", E_CARC, "MUEBLE", "", None, None, "Separa la cámara del cajón superior")
 row("Carcasa", "Frente del cajón", 1, "u", "MDF melamina blanco 18 mm, 464 x 112; entre los laterales", E_CARC, "MUEBLE", "", None, None, "")
-row("Carcasa", "Fondo", 1, "u", "MDF melamina blanco 18 mm, 500 x 1122; atornillado por detrás", E_CARC, "MUEBLE", "", None, None, "")
+row("Carcasa", "Fondo", 1, "u", "MDF melamina blanco 18 mm, 500 x 1122; atornillado por detrás; pase Ø20 del desagote", E_CARC, "MUEBLE", "", None, None, "")
 row("Carcasa", "Puerta", 1, "u", "MDF melamina blanco 18 mm, 500 x 1010", E_CARC, "MUEBLE", "", None, None, "")
-row("Carcasa", "Perfil U cuerpo A", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; largo a definir [S]", E_CARC, "INTI 01-05", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Perfil U cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; largo a definir [S]", E_CARC, "INTI 01-05", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Perfil L cuerpo A", 4, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Perfil L cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Perfil L cuerpo C", 2, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Perfil U puerta 1010 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 1010 mm [S], cantos largos de la puerta", E_CARC, "INTI 03-02 / MUEBLE", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Perfil U puerta 500 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 500 mm [S], cantos cortos de la puerta", E_CARC, "INTI 03-02 / MUEBLE", "", None, None, "Confirmar si se usan")
-row("Carcasa", "Bisagra ficha 63 x 50 mm", 2, "u", "Comercial", E_CARC, "INTI 00", "", None, None, "V1 repetía 'Bisagras' dos veces")
+row("Carcasa", "Perfil U cuerpo A", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; largo a definir [S]", E_CARC, "INTI 01-05", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
+row("Carcasa", "Perfil U cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; largo a definir [S]", E_CARC, "INTI 01-05", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
+row("Carcasa", "Perfil L cuerpo A", 4, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
+row("Carcasa", "Perfil L cuerpo B", 2, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
+row("Carcasa", "Perfil L cuerpo C", 2, "u", "Chapa galvanizada 0,5 mm plegada; largo a definir [S]", E_CARC, "INTI 01-06", "", None, None, "Se usan; cantos y largos a definir para el mueble con cajón")
+row("Carcasa", "Perfil U puerta 1010 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 1010 mm [S], cantos largos de la puerta", E_CARC, "INTI 03-02 / MUEBLE", "", None, None, "Se usan")
+row("Carcasa", "Perfil U puerta 500 mm", 2, "u", "Chapa galvanizada 0,5 mm plegada, ala 18; 500 mm [S], cantos cortos de la puerta", E_CARC, "INTI 03-02 / MUEBLE", "", None, None, "Se usan")
+row("Carcasa", "Bisagra ficha 63 x 50 mm", 4, "u", "Comercial; 2 de la puerta y 2 de la tapa superior, atrás", E_CARC, "INTI 00 / MUEBLE", "", None, None, "V1 repetía 'Bisagras' dos veces")
 row("Carcasa", "Tirador rápido de tracción liviano", 1, "u", "Comercial (cierre de puerta)", E_CARC, "INTI 00", "", None, None, "")
 row("Carcasa", "Pata de goma Ø40 x 20 con arandela y autoperforante", 4, "u", "Comercial", E_CARC, "INTI 01-00", "", None, None, "")
 row("Carcasa", "Burlete autoadhesivo doble tipo D 18 mm", 2.9, "m", "2 x 464 + 2 x 974 (marco de la cámara)", E_CARC, "MUEBLE", "", None, None, "")
-row("Carcasa", "Tarugo 8 x 40 mm", 16, "u", "Comercial", E_CARC, "INTI 01-00", "", None, None, "Cantidad [S]: confirmar con el plano del mueble")
+row("Carcasa", "Tarugo 8 x 40 mm", 16, "u", "Comercial; 6 laterales-tapa inferior, 6 laterales-techo, 2 laterales-frente del cajón, 2 frente-techo", E_CARC, "INTI 01-00 / planos v3", "", None, None, "Según los planos LI150-V3-01")
+row("Carcasa", "Tornillo para madera 4 x 40 (fondo)", 18, "u", "Comercial; 6 por lateral, 3 en la tapa inferior y 3 en el techo", E_CARC, "planos v3", "", None, None, "Medida [S]")
 row("Carcasa", "Ventana vertical", 1, "u", "", E_CARC, "V1", "", None, None, "Sin definir: material y medida")
 row("Carcasa", "Pintura", None, "", "", E_CARC, "V1", "", None, None, "Sin cantidad: ¿hace falta con MDF melamina?")
 row("Carcasa", "Sellador y pegamento", None, "", "Sin siliconas acéticas cerca de la fuente de calor", E_CARC, "V1", "", None, None, "Sin cantidad")
@@ -54,12 +56,12 @@ row("Carcasa", "Sellador y pegamento", None, "", "Sin siliconas acéticas cerca 
 sec("Estructura y bandejas")
 row("Estructura", "Soporte de bandeja nacedora", 2, "u", "Perfil L 20 x 20 x 3,2, 420 mm; a 55 mm del piso", E_EST, "CAD", "", None, None, "También sostienen los perfiles L de la budinera")
 row("Estructura", "Bandeja nacedora (piso)", 1, "u", "Chapa galvanizada: lateral 0,9 mm + fondo 0,3 mm", E_EST, "INTI 11-00", "", None, None, "V1 decía 8 bandejas nacedoras: parece cantidad de lote")
-row("Bandejas", "Chapa ranurada de bandeja", 3, "u", "Chapa galvanizada 0,3 mm; DXF chapa_ranurada_bandeja.dxf", E_EST, "CAD", "", None, None, "V1 decía 30 bandejas hueveras: parece cantidad de lote")
+row("Bandejas", "Chapa ranurada de bandeja", 42, "u", "Chapa galvanizada 0,3 mm, tira de 390 x 35 con 7 ranuras de 0,5 x 18 cada 48,75; plano LI150-V3-03-02, DXF chapa_ranurada_bandeja.dxf", E_EST, "planos v3", "", None, None, "14 por bandeja, 7 en cada sentido, encastradas")
 row("Bandejas", "Malla de bandeja", 3, "u", "Malla electrosoldada galvanizada 25 x 25 x Ø2, a medida de bandeja", E_EST, "INTI 09-02", "", None, None, "V1: 'tejido alambre' 20 (sin unidad)")
 row("Bandejas", "Maple plástico 30 huevos", 6, "u", "Se cortan a medida: 1 bandeja de 50 + 2 de 58 = 166 huevos", E_EST, "INTI 09-00 / 10-00", "", None, None, "V1 decía 60 maples: parece cantidad de lote")
 row("Bandejas", "Fleje une cunas", 3, "u", "Ver fleje-une-cunas.stl", E_EST, "Rediseno", "", None, None, "Cantidad [S]: uno por bandeja")
 row("Bandejas", "Cuna / brazos de bandeja", 3, "conj", "Perfil L 10 x 10 x 3,2; brazos 400 mm nominal; agujeros Ø8 a 4,5 mm del borde inferior del ala (muñones y perno de la varilla)", E_EST, "CAD", "", None, None, "Largo de brazos pendiente de confirmar")
-row("Bandejas", "Muñón del eje de bandeja", 6, "u", "Barra de acero Ø8: 3 de 22 mm (lado opuesto) y 3 de 38 mm (lado del husillo), soldados al ala de la cuna; terminan dentro del KFL08, a 1,2 mm del lateral", E_EST, "CAD / MUEBLE", "", None, None, "No atraviesa la bandeja (CAD pendiente)")
+row("Bandejas", "Muñón del eje de bandeja", 6, "u", "Barra de acero Ø8: 3 de 22 mm (lado opuesto) y 3 de 38 mm (lado del husillo), soldados al ala de la cuna; terminan dentro del KFL08, a 1,2 mm del lateral", E_EST, "CAD / MUEBLE", "", None, None, "No atraviesa la bandeja")
 row("Bandejas", "Soporte ovalado con rulemán KFL08 8 mm", 6, "u", "Comercial; 2 por eje", E_EST, "CAD / COMPRAS", ML + "soporte-ovalado-con-ruleman-klf08-8mm-x-2u/up/MLAU3043806222", 9500, 1, "Corregido: V1 decía 3. El enlace de Compras es pack x2: elegir pack al comprar")
 row("Bandejas", "Sunchos", None, "", "", E_EST, "V1", "", None, None, "Sin cantidad ni uso definido")
 
@@ -82,20 +84,20 @@ row("Rotación", "Riel DIN 35 mm / chapa soporte motor", 1, "u", "Riel DIN 1 m",
 
 sec("Aire")
 row("Aire", "Turbina / ventilador 6\" 220 V con rulemán", 1, "u", "Comercial", E_AIRE, "V1", ART + "MLA-603230889-turbina-cooler-extractor-fan-220v-ruleman-6-pulgadas-_JM", 43898, 1, "")
-row("Aire", "Chapa soporte del ventilador (plenum superior)", 1, "u", "Chapa 0,5 mm, 494 x 227 [S]: 464 de ancho más pestañas de 15 mm plegadas hacia arriba; inclinada 41°", E_AIRE, "CAD / MUEBLE", "", None, None, "Espesor provisorio; las pestañas se fijan a los laterales con 3 autoperforantes por lado. Ancho de la cámara de 464 (CAD pendiente)")
-row("Aire", "Deflector inferior de bandejas", 1, "u", "Aluminio 0,5 mm; desarrollo 494 x 225 (paños 115 / 60 / 50, lengüetas de 15); pliegues 50° y 20°; DXF Deflector_Aire.dxf", E_AIRE, "CAD / MUEBLE", "", None, None, "Nuevo. Ancho de la cámara de 464 (CAD pendiente)")
+row("Aire", "Chapa soporte del ventilador (plenum superior)", 1, "u", "Chapa 0,5 mm, 494 x 227: 464 de ancho más pestañas de 15 mm plegadas hacia arriba; inclinada 41°", E_AIRE, "CAD / MUEBLE", "", None, None, "Espesor provisorio; las pestañas se fijan a los laterales con 3 autoperforantes por lado")
+row("Aire", "Deflector inferior de bandejas", 1, "u", "Aluminio 0,5 mm; desarrollo 494 x 215 (paños 115 / 60 / 40, lengüetas de 15); pliegues 50° y 20°; DXF Deflector_Aire.dxf", E_AIRE, "CAD / MUEBLE", "", None, None, "Nuevo")
 row("Aire", "L para el ventilador", None, "", "", E_AIRE, "V1", "", None, None, "Sin definir: ¿lo reemplaza la chapa soporte?")
 
 sec("Calor y humedad")
 row("Calor", "Resistencia plana 200 W 220 V", 1, "u", "Comercial, 180 x 65", E_CAL, "V1", ART + "MLA-913198984-resistencia-para-incubadora-de-huevos-electrica-200w-220v-_JM", 24000, 1, "Espesor pendiente (4 mm [S])")
 row("Calor", "Contraplaca de la resistencia", 1, "u", "Acero 1,5 mm; desarrollo 240 x 156,7; 2 plegados de 83° (pestañas de 20 arriba); DXF fuente_calor/contraplaca_desarrollo.dxf", E_CAL, "CAD", "", None, None, "Nuevo. Desarrollo con radio 1,5 y K=0,4 [S]: ajustar a la plegadora")
 row("Calor", "Budinera de aluminio 340 x 130 x 62", 1, "u", "Comercial", E_CAL, "V1 / INTI 12-00", ART + "MLA-849023158-budinera-budin-ingles-flanera-aluminio-34cm-pettish-online-_JM", 19800, 1, "Base real pendiente (325 x 115 [S])")
-row("Calor", "Perfil L de la budinera", 2, "u", "L 20 x 20 x 2 [S], 464 mm [S]; a lo ancho de la cámara", E_CAL, "CAD / MUEBLE", "", None, None, "Nuevo. Espesor, largo y material pendientes. Ancho de la cámara de 464 (CAD pendiente)")
+row("Calor", "Perfil L de la budinera", 2, "u", "L 20 x 20 x 2 [S], 462 mm: a lo ancho de la cámara de 464, con 1 mm de juego por punta [S] para sacar la budinera", E_CAL, "CAD / MUEBLE", "", None, None, "Nuevo. Espesor y material pendientes")
 row("Calor", "Fusible térmico KSD301 NC 175 °C con orejas", 1, "u", "Comercial; remachado a la punta de la budinera", E_CAL, "V1 / CAD", ML + "protector-termico-termostato-nc-250v-10a-corte-fijo-175/p/MLA69086954", 4000, 1, "Precio: fila sin nombre de V1 en 'Humedad'. Verificar medidas contra la pieza comprada")
 row("Calor", "Remache pop aluminio 3,2 x 8", 10, "u", "Comercial; 2 fusible + 4 contraplaca [S] + 4 perfiles L [S]", E_CAL, "CAD", "", None, None, "Nuevo. Solo los 2 del fusible están dibujados")
 row("Calor", "Conector interlock macho (cable de la resistencia)", 1, "u", "Comercial", E_CAL, "V1", ML + "conector-macho-interlock-pc-220v-3-patas-cable-10-unidades/up/MLAU3919701742", 20959, 10, "Corregido: V1 decía 0,1 y calculaba con el precio del pack")
 row("Calor", "Conector interlock hembra de chasis (toma en carcasa)", 1, "u", "Comercial", E_CAL, "V1", ML + "conector-pc-220v-3-patas-chasis-hembra-interlock-10-unidades/up/MLAU3908377597", 19399, 10, "")
-row("Humedad", "Chapa de impacto del agua", 1, "u", "Aluminio 2 mm; desarrollo 435 x 275", E_CAL, "INTI 12-02 / CAD", "", None, None, "V1: 'alumnio 3mm'; se usa 2 mm como el plano. Roza el deflector en el CAD (borde a 298 mm)")
+row("Humedad", "Chapa de impacto del agua", 1, "u", "Aluminio 2 mm; desarrollo 435 x 275", E_CAL, "INTI 12-02 / CAD", "", None, None, "V1: 'alumnio 3mm'; se usa 2 mm como el plano. Borde a 298 mm, 1,7 mm bajo el deflector")
 row("Humedad", "Bomba de agua 12 V", 1, "u", "Comercial, 98 x 169 mm; en la caja estanca del cajón", E_CAL, "V1", ML + "bomba-presurizadora-kushiro-presion-25k-casa-rodante-color-negro-fase-electrica-12-vcc-frecuencia-1000/p/MLA19685226", 53600, 1, "")
 row("Humedad", "Electroválvula 12 V 1/2\"", 1, "u", "Comercial", E_CAL, "V1", ML + "valvula-solenoide-12v-rosca-macho-12-pulgada-para-riego/p/MLA2110445391", 30000, 1, "")
 row("Humedad", "Boquilla de niebla Ø6 (pack x3)", 1, "pack", "Comercial", E_CAL, "V1", ML + "boquilla-para-niebla-6mm-refrigeracion-sin-tee-06mm/up/MLAU396279771", 14016, 1, "")
@@ -106,7 +108,7 @@ row("Humedad", "Manguera 10 mm", None, "m", "", E_CAL, "V1", "", None, None, "Si
 row("Humedad", "Abrazadera 1/2\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
 row("Humedad", "Abrazadera 3/8\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
 row("Humedad", "Kit de desagüe (aire acondicionado)", 1, "u", "Comercial", E_CAL, "V1", ML + "kit-para-desague-universal-aire-acond-split-58/up/MLAU3915315181", 10000, 1, "Desagote de la caja estanca de bomba y electroválvula")
-row("Humedad", "Caja estanca para bomba y electroválvula, con desagote", 1, "u", "Caja IP65 dentro del cajón superior; desagote en el punto más bajo con el kit de desagüe", E_CAL, "Pablo", "", None, None, "Medida según bomba (98 x 169) y electroválvula; alto máximo 112 (cajón)")
+row("Humedad", "Caja estanca para bomba y electroválvula, con desagote", 1, "u", "Caja IP65 dentro del cajón superior, 300 x 180 x 110 [S]; desagote en el punto más bajo con el kit de desagüe, afuera por el fondo", E_CAL, "Pablo", "", None, None, "Medida según bomba (98 x 169) y electroválvula; alto máximo 112 (cajón)")
 
 sec("Tablero eléctrico")
 row("Eléctrico", "Caja estanca IP65 437 x 285 x 108", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "caja-de-pase-estanca-ip65-pvc-roker-pr1011108-437x285x108mm-color-blanco/p/MLA23904684", 44000, 1, "")
@@ -262,6 +264,7 @@ def build(SRC, DST):
         ("CAD", "Rediseno/LibreIncu_Rediseno_Despiece.py y fuente_calor.py (salida: LibreIncu_Rediseno_Despiece.FCStd)."),
         ("INTI", "Planos ALT-INC001 (OT 216-7256), Proyecto-Incubadora/HardWare/Mecanica."),
         ("MUEBLE", "Mueble con cajón superior (mueble-cortes.pdf, 25/11/2026)."),
+        ("planos v3", "Planos LI150-V3 en Rediseno/planos/."),
         ("[S]", "Supuesto: medir o confirmar antes de comprar o cortar."),
         ("", ""),
         ("Uso", ""),
