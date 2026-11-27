@@ -1,6 +1,7 @@
 """Genera todos los planos de la v3: python3 -I planos/fuentes/todos.py
 
-Corre los generadores en orden; chapa_ranurada.py va aparte porque también copia su DXF de corte.
+Corre los generadores en orden: los planos, la chapa ranurada (que copia su DXF de corte) y los DXF de corte de
+las piezas (dxf_corte.py, en planos/corte/).
 """
 
 import os
@@ -9,7 +10,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-for name in ("planos_v3", "planos_perfiles", "planos_camara", "planos_conjuntos", "chapa_ranurada"):
+for name in ("planos_v3", "planos_perfiles", "planos_camara", "planos_conjuntos", "chapa_ranurada", "dxf_corte"):
     runpy.run_path(os.path.join(HERE, name + ".py"), run_name="__main__")
 
 # SHA-256 de cada PDF y DXF, para el informe y para comparar regeneraciones

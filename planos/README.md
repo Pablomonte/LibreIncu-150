@@ -57,4 +57,23 @@ python3 -I planos/fuentes/todos.py
 | LI150-V3-07-00 | Cajón y tablero eléctrico y de control | R00 | [LI150-V3-07-00_cajon-y-tablero.pdf](07-tablero/LI150-V3-07-00_cajon-y-tablero.pdf) |
 | LI150-V3-07-01 | Gabinete de la placa Olivia |  |  |
 
+## DXF de corte
+
+`corte/` tiene un DXF por plano de pieza (`LI150-V3-CC-PP_nombre_corte.dxf`), para CNC, láser o plegadora: solo la pieza a 1:1, con el origen en la esquina de referencia del plano, sin rótulo ni notas. Los escribe `fuentes/dxf_corte.py` con las mismas cotas y marcas que los planos.
+
+| Capa | Contenido |
+|---|---|
+| `CORTE` | Contorno y aberturas que se cortan |
+| `PLEGADO`, `TORSION` | Líneas de plegado y de torsión (chapas) |
+| `PASANTE_Dd` | Agujero pasante de diámetro d (`D4_5` = Ø4,5) |
+| `AGUJERO_Dd_Pp` | Agujero ciego de diámetro d y profundidad p en la cara dibujada |
+| `INFERIOR_Dd_Pp` | Lo mismo en la cara opuesta |
+| `AVELLANADO_Dd` | Diámetro del avellanado |
+| `CANTO_Dd_Pp` | Agujero en un canto: eje y bordes del agujero, desde el canto hacia adentro y del largo de su profundidad |
+| `MARCA` | Centro de una pieza que se marca con ella (finales de carrera, reed, bisagras, gancho) |
+| `COTAS` | Cotas: totales y coordenadas desde los cantos de referencia |
+| `TEXTO` | Nombre de la pieza y marcas de los agujeros |
+
+La chapa ranurada (03-02) usa su propio DXF de corte, `03-bandejas/LI150-V3-03-02_chapa-ranurada-de-bandeja.dxf`. En FreeCAD, los números de las cotas aparecen con *Importar textos y cotas* activado en las preferencias de DXF.
+
 Las plantillas de perforación (`LI150-V3-P-01` a `P-06`) están en `../plantillas/`.
