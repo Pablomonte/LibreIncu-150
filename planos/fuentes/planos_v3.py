@@ -719,13 +719,13 @@ def lateral(husillo):
     v.ordinate("v", CH, roof, col, side, zero="0 techo")
     segments, lowest, backmost = deflector_profile()
     v.ordinate("v", 0.0, [(FC.NURSERY_Y[0], FC.NURSERY_TOP_Z), lowest], col, side, zero="0 piso")
-    top_rows = [(G.PIVOT_Y, G.AXIS_ZS[-1] + G.KFL08_HOLE_CENTER_SPACING / 2)]
+    low, high = PL.fan_sheet()[:2]
+    top_rows = [(G.PIVOT_Y, G.AXIS_ZS[-1] + G.KFL08_HOLE_CENTER_SPACING / 2), low, high]
     if husillo:
         top_rows += [(G.SCREW_Y, G.SCREW_TOP_Z)] + [G.reed_positions()[0][3]]
     yt = v.P(0, LAT_H)[1]
     v.ordinate("h", 0.0, top_rows, yt + 5.0, 1, zero="0 fondo")
-    low, high = PL.fan_sheet()[:2]
-    v.ordinate("h", CD, [high, low], yt + 14.5, 1, zero="0 puerta")
+    v.dim((high[0], LAT_H), (CD, LAT_H), "h", 16)  # chapa del ventilador desde el canto delantero
     v.ordinate("h", 0.0, [backmost], v.P(0, 0)[1] - 5.0, -1, zero="0 fondo")
     v.dim((0, 0), (CD, 0), "h", -15)
     xm = (v.P(0, 0)[0] + v.P(CD, 0)[0]) / 2
@@ -744,7 +744,7 @@ def lateral(husillo):
         "Perforar con las plantillas %s (parte superior) y %s (parte inferior), apoyadas en el mueble armado."
         % (("LI150-V3-P-01", "LI150-V3-P-02") if husillo else ("LI150-V3-P-03", "LI150-V3-P-04")),
         "«centro»: la pieza se apoya en el contorno punteado y se marcan sus agujeros.",
-        "Punteado: piezas que apoyan en el lateral, para ubicar. Cotas de referencia desde el techo, el piso, el fondo y la puerta.",
+        "Punteado: piezas que apoyan en el lateral, para ubicar. Cotas de referencia desde el techo, el piso y el fondo.",
     ]
     if husillo:
         notes.append("Zona del husillo: LI150-V3-01-01 H2.")

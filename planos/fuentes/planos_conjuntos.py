@@ -176,7 +176,8 @@ def conjunto_aire():
     v.text((0, CH / 2), "fondo", 6, dx=4, ha="center", va="center", rot=90)
     v.text((CD, CH / 2), "puerta", 6, dx=-4, ha="center", va="center", rot=90)
     # Cotas
-    v.ordinate("h", CD, [high, low], v.P(0, CH + T)[1] + 6, 1, zero="0 puerta", dpt=(CD, CH + T))
+    v.ordinate("h", 0.0, [low, high], v.P(0, CH + T)[1] + 6, 1, zero="0 fondo", dpt=(0, CH + T))
+    v.dim((high[0], CH + T), (CD, CH + T), "h", 16)  # chapa del ventilador desde la puerta
     v.ordinate("v", CH, [low], x_rear + 9, 1, zero="0 techo")
     v.ordinate("v", 0.0, [lowest], x_rear + 9, 1, zero="0 piso")
     v.ordinate("h", 0.0, [backmost], v.P(0, 0)[1] - 12, -1, zero="0 fondo", dpt=(0, -T))

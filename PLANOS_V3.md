@@ -97,7 +97,7 @@ Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_per
 
 - **Detalles a otra escala.** Van en otra hoja del mismo plano, con el código seguido de H2, H3: `LI150-V3-01-01 H2`, archivo `LI150-V3-01-01-H2_nombre`. La hoja 1 no lleva sufijo. Cada hoja tiene una sola escala y su DXF, en tamaño real.
 - **Marcas de agujeros.** K (KFL08), P (KP08), F (final de carrera), R (reed), V (chapa del ventilador), N (soporte de la nacedora), D (deflector), T (tarugo en la cara), C (tarugo en el canto), S (tornillo del fondo), M (motor), PC y PM (pases del techo), DG, PA y PE (pases del fondo: desagote, cable de alimentación y entrada de agua), A (pata), B (bisagra de la puerta) y G (gancho del cierre).
-- **Cotas de referencia.** En los laterales y los conjuntos, por coordenadas desde el techo, el piso, el fondo y la puerta, como en las plantillas.
+- **Cotas de referencia.** En los laterales y los conjuntos, por coordenadas desde el techo, el piso y el fondo, como en las plantillas. Lo que se ubica desde el frente lleva una cota común.
 - **Generadores.** `planos_v3.py` (hoja, mueble, puerta y cajón), `planos_perfiles.py` (01-08 y 02-02), `planos_camara.py` (piezas de la cámara), `planos_conjuntos.py` (00, 04-00, 05-00, 06-00 y AP) y `chapa_ranurada.py` (03-02). `todos.py` corre todos.
 
 ## Decisiones
