@@ -1075,6 +1075,29 @@ def fondo():
 
 
 # 01-00 Conjunto mueble ----------------------------------------------------------
+# Lista de partes del conjunto mueble: la misma en LI150-V3-01-00 y en su hoja H3
+MUEBLE_PARTS_COLS = [(10, "c"), (50, "l"), (30, "l"), (11, "c"), (54, "l")]
+MUEBLE_PARTS_HEAD = ("Pos.", "Pieza", "Plano", "Cant.", "Medida")
+
+
+def mueble_parts():
+    return [
+        (1, "Lateral del husillo", "LI150-V3-01-01", 1, "MDF 18, 1104 × 500"),
+        (2, "Lateral opuesto", "LI150-V3-01-02", 1, "MDF 18, 1104 × 500"),
+        (3, "Tapa superior", "LI150-V3-01-03", 1, "MDF 18, 500 × 518"),
+        (4, "Tapa inferior", "LI150-V3-01-04", 1, "MDF 18, 500 × 500"),
+        (5, "Techo (divisor)", "LI150-V3-01-05", 1, "MDF 18, 464 × 500"),
+        (6, "Frente del cajón", "LI150-V3-01-06", 1, "MDF 18, 464 × 112"),
+        (7, "Fondo", "LI150-V3-01-07", 1, "MDF 18, 500 × 1122"),
+        (8, "Conjunto puerta", "LI150-V3-02-00", 1, "MDF 18, 500 × 1010"),
+        (9, "Tarugo", "comercial", 16, "Ø8 × 40"),
+        (10, "Tornillo para madera", "comercial", 18, "%s, cabeza fresada" % BACK_SCREW),
+        (11, "Bisagra ficha (tapa superior)", "comercial", 2, "63 × 50"),
+        (12, "Pata de goma", "comercial", 4, "Ø40 × 20, tornillo para madera %s" % FOOT_SCREW),
+        (13, "Perfil U de los cantos", "LI150-V3-01-08", 3, "chapa galv. 0,5; 1104 (2) y 500 (1)"),
+    ]
+
+
 def conjunto_mueble():
     sh = Sheet("LI150-V3-01-00", "01-mueble", "Conjunto mueble", "MDF 18 mm", "1 u", 10, "A3")
     # Frente sin puerta: u = 482 - X (lateral del husillo a la izquierda), v = Z + 18
@@ -1159,24 +1182,8 @@ def conjunto_mueble():
                         ((140, 170), (1.5 * T, LAT_H - 20), 6), ((229, 42), (CD * 0.7, T / 2), 4),
                         ((229, 28), (CD + 2 * T - 25, T / 2), 10), ((132, 28), (T + 0.3, T / 2), 13)):
         c.balloon((at[0], at[1] + dy), to, num)
-    # Lista de partes
-    parts = [
-        (1, "Lateral del husillo", "LI150-V3-01-01", 1, "MDF 18, 1104 × 500"),
-        (2, "Lateral opuesto", "LI150-V3-01-02", 1, "MDF 18, 1104 × 500"),
-        (3, "Tapa superior", "LI150-V3-01-03", 1, "MDF 18, 500 × 518"),
-        (4, "Tapa inferior", "LI150-V3-01-04", 1, "MDF 18, 500 × 500"),
-        (5, "Techo (divisor)", "LI150-V3-01-05", 1, "MDF 18, 464 × 500"),
-        (6, "Frente del cajón", "LI150-V3-01-06", 1, "MDF 18, 464 × 112"),
-        (7, "Fondo", "LI150-V3-01-07", 1, "MDF 18, 500 × 1122"),
-        (8, "Conjunto puerta", "LI150-V3-02-00", 1, "MDF 18, 500 × 1010"),
-        (9, "Tarugo", "comercial", 16, "Ø8 × 40"),
-        (10, "Tornillo para madera", "comercial", 18, "%s, cabeza fresada" % BACK_SCREW),
-        (11, "Bisagra ficha (tapa superior)", "comercial", 2, "63 × 50"),
-        (12, "Pata de goma", "comercial", 4, "Ø40 × 20, tornillo para madera %s" % FOOT_SCREW),
-        (13, "Perfil U de los cantos", "LI150-V3-01-08", 3, "chapa galv. 0,5; 1104 (2) y 500 (1)"),
-    ]
-    y = table(sh, 245, 282, [(10, "c"), (50, "l"), (30, "l"), (11, "c"), (54, "l")], parts,
-              ("Pos.", "Pieza", "Plano", "Cant.", "Medida"), rh=4.4, size=6.0)
+    parts = mueble_parts()
+    y = table(sh, 245, 282, MUEBLE_PARTS_COLS, parts, MUEBLE_PARTS_HEAD, rh=4.4, size=6.0)
     joints = [
         ("Laterales y tapa inferior", "tarugos a 50, 250 y 450 del fondo", 6),
         ("Laterales y techo", "tarugos a 50, 250 y 450 del fondo", 6),
@@ -1472,13 +1479,14 @@ def conjunto_mueble_iso():
         sh.line((at[0] + (q[0] - at[0]) * 3 / d, at[1] + (q[1] - at[1]) * 3 / d), q, "cota", layer="TEXTO")
         sh.circle(q, 0.45, "contorno", layer="TEXTO")
         sh.text((at[0], at[1] - 0.2), str(pos[name]), 7, ha="center", va="center", bold=True)
-    sh.text((300, 270), "Despiece isométrico del mueble", 8, bold=True)
-    for i, s in enumerate((
+    y = table(sh, 250, 282, MUEBLE_PARTS_COLS, mueble_parts(), MUEBLE_PARTS_HEAD, rh=4.4, size=6.0)
+    sh.text((250, y - 9), "Despiece isométrico del mueble", 8, bold=True)
+    for i, t_ in enumerate((
         "Visto desde el frente, del lado del lateral opuesto.",
-        "Posiciones como en LI150-V3-01-00.",
+        "Lista de partes y posiciones como en LI150-V3-01-00.",
         "Largos reales sobre los ejes a 1:10.",
     )):
-        sh.text((300, 263 - 4.6 * i), s, 6.5)
+        sh.text((250, y - 16 - 4.6 * i), t_, 6.5)
     return sh
 
 
