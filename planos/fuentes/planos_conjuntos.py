@@ -110,19 +110,18 @@ def conjunto_rotacion():
     (cx0, cy0), (cx1, cy1) = v.P(CD, z_min), v.P(0, G.LID_Z + 2)
     V.clip(sh, i0, cx0, cy0, cx1, cy1)
     v.breakline((CD, z_min), (0, z_min))
-    # Globos
-    for at, to, num in (((195, 196), (G.SCREW_Y, G.ROOF_TOP_Z + 60), 4), ((195, 182), (G.SCREW_Y, G.COUPLING_TOP_Z - 8), 3),
-                        ((195, 168), (G.SCREW_Y, 850), 1), ((195, 154), (G.SCREW_Y + 8, hi - 2), 5),
-                        ((195, 140), (G.SCREW_Y - 6, lo + 1), 6), ((195, 126), G.LIMIT_UPPER_ROLLER, 8),
-                        ((195, 112), (G.SCREW_Y + 20, G.KP08_LOWER_Z), 2), ((45, 186), pin, 7),
-                        ((45, 168), G.reed_positions()[0][3], 9), ((45, 150), (G.PIVOT_Y, G.AXIS_ZS[1] + 15), 12),
-                        ((45, 120), (G.LINKAGE_Y, z0 + 30), 10),
-                        ((45, 90), (G.PIVOT_Y - 150, G.cuna_bottom(G.AXIS_ZS[0]) + 5), 11)):
-        v.balloon(at, to, num)
     # Cotas desde el techo y el fondo
     feats = [(G.SCREW_Y, G.SCREW_TOP_Z), (G.SCREW_Y, G.KP08_UPPER_Z), (G.SCREW_Y, G.KP08_LOWER_Z),
              G.LIMIT_UPPER_ROLLER, G.LIMIT_LOWER_ROLLER] + [(G.PIVOT_Y, z) for z in G.AXIS_ZS]
     v.ordinate("v", CH, feats, x_rear + 9, 1, zero="0 techo")
+    labels = v.last_ordinate  # textos de esas cotas: los globos de la derecha no los pisan
+    xl, xr = 45.0, 195.0  # columnas de globos
+    balloons = [(4, v.P(G.SCREW_Y, G.ROOF_TOP_Z + 60), xr), (3, v.P(G.SCREW_Y, G.COUPLING_TOP_Z - 8), xr),
+                (1, v.P(G.SCREW_Y, 850), xr), (5, v.P(G.SCREW_Y + 8, hi - 2), xr), (6, v.P(G.SCREW_Y - 6, lo + 1), xr),
+                (8, v.P(*G.LIMIT_UPPER_ROLLER), xr), (2, v.P(G.SCREW_Y + 20, G.KP08_LOWER_Z), xr),
+                (7, v.P(*pin), xl), (9, v.P(*G.reed_positions()[0][3]), xl), (12, v.P(G.PIVOT_Y, G.AXIS_ZS[1] + 15), xl),
+                (10, v.P(G.LINKAGE_Y, z0 + 30), xl), (11, v.P(G.PIVOT_Y - 150, G.cuna_bottom(G.AXIS_ZS[0]) + 5), xl)]
+    V.balloon_columns(sh, balloons, avoid={xr: labels}, knees={xr: x_rear + 2})
     v.ordinate("h", 0.0, [(G.SCREW_Y, G.LID_Z), (G.LINKAGE_Y, G.LID_Z), (G.PIVOT_Y, G.LID_Z)], v.P(0, G.LID_Z)[1] + 5,
                1, zero="0 fondo", dpt=(0, G.LID_Z))
     sh.text((v.P(CD / 2, 0)[0], 225), "Lateral del husillo visto desde adentro (cunas horizontales)", 7.5,
@@ -182,9 +181,13 @@ def conjunto_aire():
     v.ordinate("v", 0.0, [lowest], x_rear + 9, 1, zero="0 piso")
     v.ordinate("h", 0.0, [backmost], v.P(0, 0)[1] - 12, -1, zero="0 fondo", dpt=(0, -T))
     v.angle(low, 9, 0.0, G.FAN_SUPPORT_ANGLE, "%s°" % fmt(G.FAN_SUPPORT_ANGLE))
-    for at, to, num in (((60, 262), ((low[0] + high[0]) / 2, (low[1] + high[1]) / 2), 2),
-                        ((60, 232), (low[0] + 40, low[1] + 30), 1), ((60, 110), (lowest[0] - 20, lowest[1] + 10), 3)):
-        v.balloon(at, to, num)
+    xl = v.P(CD + T, 0)[0] - 13  # columna de globos del lado de la puerta
+    a = math.radians(G.FAN_SUPPORT_ANGLE)
+    c = G.FAN_SUPPORT_LENGTH / 2 - G.FAN_SHIFT_DOWN
+    h = G.FAN_DEPTH / 2 - G.FAN_SUPPORT_THICKNESS
+    fan = (low[0] + c * math.cos(a) - h * math.sin(a), low[1] + c * math.sin(a) + h * math.cos(a))  # centro
+    V.balloon_columns(sh, [(2, v.P((low[0] + high[0]) / 2, (low[1] + high[1]) / 2), xl), (1, v.P(*fan), xl),
+                           (3, v.P(lowest[0] - 20, lowest[1] + 10), xl)])
     sh.text((v.P(CD / 2, 0)[0], 282), "Corte por el centro de la cámara, visto desde el lateral opuesto", 7.5,
             ha="center", bold=True)
     rows = [(1, "Ventilador 6\" (Ø%s) 220 V" % fmt(G.FAN_DIAMETER), "comercial", 1),
@@ -244,11 +247,12 @@ def conjunto_calor():
     f.dim((CW, 0), (CW, z0), "v", 8)
     f.dim((CW, 0), (CW, FC.Z_TOP), "v", 16)
     f.dim((CW, 0), (CW, FC.Z_PAN), "v", 24)
-    for at, to, num in (((25, 230), (FC.NURSERY_LEG / 2, FC.NURSERY_TOP_Z), 1),
-                        ((200, 272), (CW * 0.7, FC.Z_RIM - 6), 2), ((170, 272), (cu + 60, FC.Z_PAN + 25), 3),
-                        ((150, 186), (cu + 40, FC.Z_HEATER + 2), 4), ((180, 186), (cu + 100, FC.Z_BACK + 0.7), 5),
-                        ((25, 262), (xb - 1, ztop - 10), 6), ((25, 246), (fx - 3, fz), 7)):
-        f.balloon(at, to, num)
+    xl = f.P(-T, 0)[0] - 15  # columna de globos a la izquierda, fuera de la cota de 55
+    yt, yb = 274.0, f.P(0, -T)[1] - 8  # filas de globos arriba y abajo del frente
+    V.balloon_columns(sh, [(1, f.P(FC.NURSERY_LEG / 2, FC.NURSERY_TOP_Z), xl), (6, f.P(xb - 1, ztop - 10), xl),
+                           (7, f.P(fx - 3, fz), xl)])
+    V.balloon_rows(sh, [(2, f.P(CW * 0.7, FC.Z_RIM - 6), yt), (3, f.P(cu + 60, FC.Z_PAN + 25), yt),
+                        (4, f.P(cu + 40, FC.Z_HEATER + 2), yb), (5, f.P(cu + 100, FC.Z_BACK + 0.7), yb)])
     sh.text((f.P(CW / 2, 0)[0], 283), "Frente: corte por el centro de la budinera, sin la puerta", 7.5, ha="center",
             bold=True)
     # Corte lateral por el centro de la cámara, visto desde el lateral opuesto (fondo a la derecha)
@@ -331,15 +335,21 @@ def conjunto_general():
     s_.dim((CD + T, -T), (CD + T, G.LID_Z + T), "v", -8)
     sh.text((s_.P(CD / 2, 0)[0], f.P(0, TOT)[1] + 8), "Corte por el centro, visto desde el lateral opuesto", 8,
             ha="center", bold=True)
-    for at, to, num in (((30, 150), (T / 2, 600), 1), ((120, 250), (V.OUT_W / 2, G.ROOF_TOP_Z + T + 60), 7),
-                        ((120, 125), (X(G.CUNA_X_MIN) - 40, G.cuna_bottom(G.AXIS_ZS[1]) + T + 5), 3),
-                        ((30, 200), (X(G.SCREW_X), 750), 4), ((120, 75), (V.OUT_W / 2, FC.Z_TOP + T), 6)):
-        f.balloon(at, to, num)
     low, high = PL.fan_sheet()[:2]
     lowest, _ = V.deflector_profile()[1:]
-    for at, to, num in (((178, 240), ((low[0] + high[0]) / 2, (low[1] + high[1]) / 2), 5),
-                        ((178, 105), (lowest[0], lowest[1] + 3), 5), ((262, 160), (CD + T / 2, 500), 2)):
-        s_.balloon(at, to, num)
+    balloons = []
+    for view, x0, x1, pts in ((f, f.P(0, 0)[0] - 19, f.P(V.OUT_W, 0)[0] + 21,
+                               [(1, (T / 2, 600)), (7, (V.OUT_W / 2, G.ROOF_TOP_Z + T + 60)),
+                                (3, (X(G.CUNA_X_MIN) - 40, G.cuna_bottom(G.AXIS_ZS[1]) + T + 5)),
+                                (4, (X(G.SCREW_X), 750)), (6, (V.OUT_W / 2, FC.Z_TOP + T))]),
+                              (s_, s_.P(CD + T, 0)[0] - 17, s_.P(-T, 0)[0] + 15,
+                               [(5, ((low[0] + high[0]) / 2, (low[1] + high[1]) / 2)), (5, (lowest[0], lowest[1] + 3)),
+                                (2, (CD + T / 2, 500))])):
+        mid = (x0 + x1) / 2
+        for num, to in pts:
+            q = view.P(*to)
+            balloons.append((num, q, x0 if q[0] < mid else x1))
+    V.balloon_columns(sh, balloons, avoid={f.P(0, 0)[0] - 19: [f.P(0, TOT / 2)[1]]})  # texto de la cota de 1140
     rows = [(1, "Mueble", "LI150-V3-01-00"), (2, "Puerta", "LI150-V3-02-00"), (3, "Bandejas (3)", "LI150-V3-03-00"),
             (4, "Rotación", "LI150-V3-04-00"), (5, "Aire", "LI150-V3-05-00"), (6, "Calor y humedad", "LI150-V3-06-00"),
             (7, "Cajón y tablero eléctrico y de control", "LI150-V3-07-00")]

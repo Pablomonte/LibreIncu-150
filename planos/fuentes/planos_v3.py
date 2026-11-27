@@ -348,13 +348,7 @@ class View:
 
     def balloon(self, at, to, number, r=3.0):
         """Globo con el número de posición: centro `at` en mm de papel, flecha a `to` del modelo."""
-        q = self.P(*to)
-        d = math.hypot(at[0] - q[0], at[1] - q[1]) or 1.0
-        s = (at[0] + (q[0] - at[0]) * r / d, at[1] + (q[1] - at[1]) * r / d)
-        self.sh.circle(at, r, "fina", layer="TEXTO")
-        self.sh.line(s, q, "cota", layer="TEXTO")
-        self.sh.circle(q, 0.45, "contorno", layer="TEXTO")
-        self.sh.text((at[0], at[1] - 0.2), str(number), 7, ha="center", va="center", bold=True)
+        balloon_paper(self.sh, at, self.P(*to), number, r)
 
     def ang(self, a):
         """Ángulo del modelo (grados) en el papel, según el sentido de los ejes de la vista."""
@@ -405,6 +399,7 @@ class View:
             for j, k in enumerate(ks):
                 place[k] = c + (j - (len(ks) - 1) / 2) * gap
         knee = at - side * 3.5
+        self.last_ordinate = [place[k] for k in range(len(rows))]
         for k, (p, value) in enumerate(rows):
             t = place[k]
             if kind == "v":
@@ -482,6 +477,94 @@ class View:
         pts = [pa, (m[0] - ux * 2, m[1] - uy * 2), (m[0] - ux * 0.7 + nx * 2.2, m[1] - uy * 0.7 + ny * 2.2),
                (m[0] + ux * 0.7 - nx * 2.2, m[1] + uy * 0.7 - ny * 2.2), (m[0] + ux * 2, m[1] + uy * 2), pb]
         self.sh.poly(pts, closed=False, lw="fina", layer="CONTORNO")
+
+
+def balloon_paper(sh, at, q, number, r=3.0, via=None):
+    """Globo con centro `at` y línea hasta el punto `q`, los dos en mm de papel; con `via`, la línea quiebra ahí."""
+    t = via or q
+    d = math.hypot(at[0] - t[0], at[1] - t[1]) or 1.0
+    s = (at[0] + (t[0] - at[0]) * r / d, at[1] + (t[1] - at[1]) * r / d)
+    sh.circle(at, r, "fina", layer="TEXTO")
+    if via:
+        sh.line(s, via, "cota", layer="TEXTO")
+        s = via
+    sh.line(s, q, "cota", layer="TEXTO")
+    sh.circle(q, 0.45, "contorno", layer="TEXTO")
+    sh.text((at[0], at[1] - 0.2), str(number), 7, ha="center", va="center", bold=True)
+
+
+def spread(values, gap):
+    """Posiciones lo más cerca posible de `values` (ya ordenados), separadas al menos `gap` y en el mismo orden."""
+    groups = [[v, 1] for v in values]
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(groups) - 1):
+            (c0, n0), (c1, n1) = groups[i], groups[i + 1]
+            if (c1 - (n1 - 1) * gap / 2) - (c0 + (n0 - 1) * gap / 2) < gap:
+                groups[i] = [(c0 * n0 + c1 * n1) / (n0 + n1), n0 + n1]
+                del groups[i + 1]
+                changed = True
+                break
+    out = []
+    for c, n in groups:
+        out += [c + (j - (n - 1) / 2) * gap for j in range(n)]
+    return out
+
+
+def spread_avoiding(values, gap, avoid=(), clear=4.0):
+    """Como spread, y además fuera de las franjas de `clear` alrededor de `avoid` (textos de cotas, que no se
+    mueven). Los textos cercanos forman una sola franja: el globo va a su borde más cercano."""
+    bands = []
+    for lo, hi in sorted((a - clear, a + clear) for a in avoid):
+        if bands and lo <= bands[-1][1]:
+            bands[-1][1] = max(bands[-1][1], hi)
+        else:
+            bands.append([lo, hi])
+
+    def free(y):
+        for lo, hi in bands:
+            if lo < y < hi:
+                return lo if y - lo <= hi - y else hi
+        return y
+
+    pos = spread(values, gap)
+    for _ in range(50):
+        new = [free(y) for y in pos]
+        for i in range(1, len(new)):  # el orden y la separación entre globos
+            if new[i] - new[i - 1] < gap:
+                new[i] = new[i - 1] + gap
+        if all(abs(a - b) < 1e-9 for a, b in zip(new, pos)):
+            break
+        pos = new
+    return pos
+
+
+def balloon_columns(sh, items, gap=8.0, avoid=None, knees=None):
+    """Globos alineados en columnas: items = [(número, punto en el papel, x de la columna)].
+
+    Cada globo va a la altura de su punto, con la línea horizontal; los que se pisan se separan sin
+    cambiar el orden, así las líneas no se cruzan. avoid = {x de la columna: [y de textos que no hay que pisar]};
+    knees = {x de la columna: x donde la línea deja de ser horizontal}, para pasar entre esos textos.
+    """
+    for x in sorted({it[2] for it in items}):
+        col = sorted((it for it in items if it[2] == x), key=lambda it: it[1][1])
+        ys = spread_avoiding([it[1][1] for it in col], gap, (avoid or {}).get(x, ()))
+        kx = (knees or {}).get(x)
+        for (num, q, _), y in zip(col, ys):
+            via = (kx, y) if kx is not None and abs(y - q[1]) > 0.05 else None
+            balloon_paper(sh, (x, y), q, num, via=via)
+
+
+def balloon_rows(sh, items, gap=8.0):
+    """Globos alineados en filas: items = [(número, punto en el papel, y de la fila)].
+
+    Cada globo va sobre la vertical de su punto; los que se pisan se separan sin cambiar el orden.
+    """
+    for y in sorted({it[2] for it in items}):
+        row = sorted((it for it in items if it[2] == y), key=lambda it: it[1][0])
+        for (num, q, _), x in zip(row, spread([it[1][0] for it in row], gap)):
+            balloon_paper(sh, (x, y), q, num)
 
 
 def clip(sh, i0, x0, y0, x1, y1):
@@ -1102,7 +1185,6 @@ def conjunto_mueble():
     sh = Sheet("LI150-V3-01-00", "01-mueble", "Conjunto mueble", "MDF 18 mm", "1 u", 10, "A3")
     # Frente sin puerta: u = 482 - X (lateral del husillo a la izquierda), v = Z + 18
     oy = 75.0
-    dy = oy - 50.0  # los globos se ubicaron con las vistas a 50 del borde
     f = View(sh, 40, oy)
     TOT = LAT_H + 2 * T  # 1140
     boards = [(0, T, T, LAT_H + T), (OUT_W - T, OUT_W, T, LAT_H + T), (0, OUT_W, 0, T),
@@ -1132,11 +1214,11 @@ def conjunto_mueble():
     f.dim((OUT_W, T), (OUT_W, CH + T), "v", 8)
     f.dim((OUT_W, CH + 2 * T), (OUT_W, LAT_H + T), "v", 8)
     sh.text((f.P(OUT_W / 2, 0)[0], f.P(0, TOT)[1] + 9), "Frente, sin puerta", 8, ha="center", bold=True)
-    for at, to, num in (((25, 120), (T / 2, 700), 1), ((105, 120), (OUT_W - T / 2, 700), 2),
-                        ((105, 172), (OUT_W * 0.75, TOT - T / 2), 3), ((105, 42), (OUT_W * 0.8, T / 2), 4),
-                        ((105, 150), (OUT_W * 0.8, CH + 1.5 * T), 5), ((105, 160), (OUT_W * 0.65, LAT_H - 40), 6),
-                        ((25, 36), (T / 2, T + DOWEL_EDGE / 2), 9), ((105, 22), (OUT_W - FOOT_INSET, -FOOT_H / 2), 12)):
-        f.balloon((at[0], at[1] + dy), to, num)
+    fl, fr = f.P(0, 0)[0] - 18, f.P(OUT_W, 0)[0] + 20  # columnas de globos del frente (y de la planta)
+    balloons = [(1, f.P(T / 2, 700), fl), (9, f.P(T / 2, T + DOWEL_EDGE / 2), fl),
+                (2, f.P(OUT_W - T / 2, 700), fr), (3, f.P(OUT_W * 0.75, TOT - T / 2), fr),
+                (4, f.P(OUT_W * 0.8, T / 2), fr), (5, f.P(OUT_W * 0.8, CH + 1.5 * T), fr),
+                (6, f.P(OUT_W * 0.65, LAT_H - 40), fr), (12, f.P(OUT_W - FOOT_INSET, -FOOT_H / 2), fr)]
     # Planta (tapa superior y bisagras): u = 482 - X, v = 500 - Y (frente abajo)
     D = CD + T
     p = View(sh, 40, oy + TOT / 10 + 17)
@@ -1151,7 +1233,7 @@ def conjunto_mueble():
     p.dim((OUT_W, 0), (OUT_W, D), "v", 8)
     p.text((OUT_W / 2, D / 2), "tapa superior", 6, ha="center", va="center")
     sh.text((p.P(0, 0)[0] - 3, p.P(0, D / 2)[1]), "Planta", 8, ha="right", va="center", bold=True)
-    p.balloon((112, p.P(0, D)[1] + 12), (u2, D + 3), 11)
+    balloons.append((11, p.P(u2, D + 3), fr))
     # Corte A-A: u = 518 - Y (puerta a la izquierda, fondo a la derecha), v = Z + 18
     c = View(sh, 150, oy)
     cut = [(T, CD + T, 0, T),  # tapa inferior
@@ -1177,11 +1259,11 @@ def conjunto_mueble():
     c.dim((CD + 2 * T, 0), (CD + 2 * T, TOT), "v", 15)
     c.dim((T, TOT), (CD + 2 * T, TOT), "h", 6)
     sh.text((c.P(CD / 2, 0)[0], c.P(0, TOT)[1] + 12), "Corte A-A", 8, ha="center", bold=True)
-    for at, to, num in (((132, 75), (T / 2, 400), 8), ((229, 120), (CD + 1.5 * T, 600), 7),
-                        ((229, 182), (CD, TOT - T / 2), 3), ((229, 150), (CD * 0.7, CH + 1.5 * T), 5),
-                        ((140, 170), (1.5 * T, LAT_H - 20), 6), ((229, 42), (CD * 0.7, T / 2), 4),
-                        ((229, 28), (CD + 2 * T - 25, T / 2), 10), ((132, 28), (T + 0.3, T / 2), 13)):
-        c.balloon((at[0], at[1] + dy), to, num)
+    cl, cr = c.P(0, 0)[0] - 18, c.P(CD + 2 * T, 0)[0] + 26  # columnas de globos del corte
+    balloons += [(8, c.P(T / 2, 400), cl), (6, c.P(1.5 * T, LAT_H - 20), cl), (13, c.P(T + 0.3, T / 2), cl),
+                 (7, c.P(CD + 1.5 * T, 600), cr), (3, c.P(CD, TOT - T / 2), cr), (5, c.P(CD * 0.7, CH + 1.5 * T), cr),
+                 (4, c.P(CD * 0.7, T / 2), cr), (10, c.P(CD + 2 * T - 25, T / 2), cr)]
+    balloon_columns(sh, balloons)
     parts = mueble_parts()
     y = table(sh, 245, 282, MUEBLE_PARTS_COLS, parts, MUEBLE_PARTS_HEAD, rh=4.4, size=6.0)
     joints = [
@@ -1459,7 +1541,10 @@ def conjunto_mueble_iso():
     P = lambda p: (ox + p[0] * k, oy + p[1] * k)  # noqa: E731
     for a, b in segs:
         sh.line(P(a), P(b), "contorno")
-    # Globos: en el centro de la cara visible más grande de cada placa
+    # Globos: punto en el centro de la cara visible más grande de cada placa; globos en una columna a cada
+    # lado del dibujo
+    x0, x1 = ox + min(xs) * k, ox + max(xs) * k
+    items = []
     for name, b in zip(names, boxes):
         best = None
         for axis in range(3):
@@ -1473,12 +1558,8 @@ def conjunto_mueble_iso():
                 if best is None or area > best[0]:
                     best = (area, c)
         q = P(iso_xy(best[1]))
-        at = (q[0] + (25 if q[0] > 155 else -25), q[1] + 10)
-        sh.circle(at, 3.0, "fina", layer="TEXTO")
-        d = math.hypot(at[0] - q[0], at[1] - q[1])
-        sh.line((at[0] + (q[0] - at[0]) * 3 / d, at[1] + (q[1] - at[1]) * 3 / d), q, "cota", layer="TEXTO")
-        sh.circle(q, 0.45, "contorno", layer="TEXTO")
-        sh.text((at[0], at[1] - 0.2), str(pos[name]), 7, ha="center", va="center", bold=True)
+        items.append((pos[name], q, x0 - 12 if q[0] < (x0 + x1) / 2 else x1 + 12))
+    balloon_columns(sh, items, gap=10.0)
     y = table(sh, 250, 282, MUEBLE_PARTS_COLS, mueble_parts(), MUEBLE_PARTS_HEAD, rh=4.4, size=6.0)
     sh.text((250, y - 9), "Despiece isométrico del mueble", 8, bold=True)
     for i, t_ in enumerate((
@@ -1517,9 +1598,9 @@ def conjunto_puerta():
     f.dim((0, DOOR_H - DOOR_HINGE_FROM_END), (0, DOOR_H), "v", -8)
     f.dim((OUT_W, 0), (OUT_W, LATCH_FROM_BOTTOM), "v", 19)
     sh.text((f.P(OUT_W / 2, 0)[0], f.P(0, TOT)[1] + 8), "Frente, puerta cerrada", 7.5, ha="center", bold=True)
-    for at, to, num in (((20, 141), (-2, DOOR_H - DOOR_HINGE_FROM_END), 2), ((20, 64), (-2, DOOR_HINGE_FROM_END), 2),
-                        ((97, 120), (OUT_W + 5, LATCH_FROM_BOTTOM + 10), 3), ((65, 110), (OUT_W * 0.5, 600), 1)):
-        f.balloon(at, to, num)
+    fl, fr = f.P(0, 0)[0] - 18, f.P(OUT_W, 0)[0] + 27  # columnas de globos del frente
+    balloons = [(2, f.P(-2, DOOR_H - DOOR_HINGE_FROM_END), fl), (2, f.P(-2, DOOR_HINGE_FROM_END), fl),
+                (1, f.P(OUT_W * 0.5, 600), fr), (3, f.P(OUT_W + 5, LATCH_FROM_BOTTOM + 10), fr)]
     # Marco de la cámara sin puerta, con el burlete
     m = View(sh, 125, 40)
     m.rect(0, 0, OUT_W, TOT, lw="contorno")
@@ -1531,7 +1612,10 @@ def conjunto_puerta():
     m.dim((OUT_W, T), (OUT_W, CH + T), "v", 8)
     sh.text((m.P(OUT_W / 2, 0)[0], m.P(0, TOT)[1] + 8), "Marco sin puerta: burlete (gris)", 7.5, ha="center",
             bold=True)
-    m.balloon((160, 120), (OUT_W - T / 2, 600), 4)
+    balloons.append((4, m.P(OUT_W - T / 2, 600), m.P(OUT_W, 0)[0] + 16))
+    # Textos de las cotas de 1010 y del cierre, a la derecha de la puerta: los globos no los pisan
+    texts = [f.P(0, DOOR_H / 2)[1], f.P(0, LATCH_FROM_BOTTOM / 2)[1]]
+    balloon_columns(sh, balloons, avoid={fr: texts}, knees={fr: f.P(OUT_W, 0)[0] + 2})
     parts = [
         (1, "Placa puerta", "LI150-V3-02-01", 1, "MDF 18, 500 × 1010"),
         (2, "Bisagra ficha", "comercial", 2, "63 × 50, lado del husillo"),
