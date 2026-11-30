@@ -112,18 +112,30 @@ CUNA_FROM_SCREW_SIDE = 36.0  # [U] del brazo del husillo al lateral del husillo
 CUNA_X_MAX = CHAMBER_WIDTH - CUNA_FROM_SCREW_SIDE
 CUNA_X_MIN = CUNA_X_MAX - CUNA_WIDTH
 CUNA_DEPTH = 400.0
-# Muñones del eje y pernos de la varilla: barra Ø8 cortada que pasa por el ala
-# vertical del brazo, casi en su borde inferior, y va soldada. El eje no atraviesa
-# la bandeja: cada muñón termina dentro de su KFL08, sin llegar al lateral. El
-# perno de la varilla sale 30 mm.
+# Muñones del eje: barra Ø8 cortada que pasa por el ala vertical del brazo, casi
+# en su borde inferior, y va soldada. El eje no atraviesa la bandeja: cada muñón
+# termina dentro de su KFL08, sin llegar al lateral.
 CUNA_HOLE_FROM_BOTTOM = 4.5  # [S] centro del agujero sobre el borde inferior del ala
 STUB_DIAMETER = 8.0
 STUB_LENGTHS = {"izquierda": 22.0, "derecha": 38.0}  # [U] largo total, con los 3,2 del ala; derecha = lado del husillo
-LINK_PIN_OUT = 30.0
 CUNA_RISE = CUNA_LEG - CUNA_HOLE_FROM_BOTTOM  # cuna y bandeja más altas que en la plantilla base
+# Varilla de vínculo: en el brazo del husillo de cada cuna, un tornillo M4 x 25
+# ajustado al ala con una tuerca; el rulemán 624 va a presión en la planchuela,
+# sobre el tornillo, y una tuerca autofrenante lo retiene. La cabeza queda
+# adentro de la cuna, apoyada sobre el ala horizontal, así que el agujero va más
+# alto que el del eje.
+LINK_HOLE_FROM_BOTTOM = 6.8  # [S] centro del agujero sobre el borde inferior del ala: cabeza Ø7 sobre el ala de 3,2
+LINK_HOLE_DIAMETER = 4.5
+LINK_SCREW = (4.0, 25.0)  # M4 x 25: diámetro y largo bajo la cabeza
+LINK_SCREW_HEAD = (7.0, 4.0)  # cabeza cilíndrica Allen M4: diámetro y alto
+LINK_NUT = (7.0, 3.2)  # tuerca M4: entre caras y alto
+LINK_LOCKNUT = (7.0, 5.0)  # tuerca autofrenante M4: entre caras y alto [S]
+LINK_BEARING = (4.0, 13.0, 5.0)  # rulemán 624: interior, exterior y ancho
+LINK_Z_OFFSET = LINK_HOLE_FROM_BOTTOM - CUNA_HOLE_FROM_BOTTOM  # el tornillo queda sobre el eje de la bandeja
 LINKAGE_ARM = 100.0
 LINKAGE_Y = PIVOT_Y - LINKAGE_ARM
-LINKAGE_X = CHAMBER_WIDTH - 30.0  # cara de la planchuela del lado de la cuna, desde el lateral del husillo
+LINK_BEARING_X = CUNA_X_MAX + LINK_NUT[1]  # cara del rulemán del lado de la cuna, contra la tuerca
+LINKAGE_X = LINK_BEARING_X + (LINK_BEARING[2] - STEEL_THICKNESS) / 2  # cara de la planchuela del lado de la cuna: rulemán centrado
 LINKAGE_WIDTH = 20.0
 LINKAGE_LENGTH = 260.0  # Interpretation of the supplied "20x26cm".
 FAN_DIAMETER = 160.0  # Approximate measured diameter, nominal 6-inch fan.
@@ -283,7 +295,7 @@ COMPONENTS = [
         COUPLING_KP08_GAP, ROOF_HOLE_DIAMETER, MOTOR_SHAFT_DIAMETER, MOTOR_SHAFT_END_Z - SCREW_TOP_Z)),
     ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd con el alma en el plano del husillo; cuellos torcidos 90° y orejas plegadas hacia el fondo; tuerca T8 antijuego en dos mitades; perno soldado a la planchuela de la cuna de la bandeja 3, 40 mm sobre el eje, en la ranura"),
     ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; las orejas del carro pisan los rodillos"),
-    ("varilla_tres_bujes_tres_pernos", "Varilla, tres bujes y tres pernos", "Vínculo", "Planchuela interpretada %gx%gx%g; agujeros Ø8; pernos: muñones Ø8 soldados a la cuna como los del eje; a %g mm del lateral del husillo" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS, CHAMBER_WIDTH - LINKAGE_X)),
+    ("varilla_de_vinculo", "Varilla de vínculo y rulemanes", "Vínculo", "Planchuela interpretada %gx%gx%g con tres rulemanes 624 a presión, en los tornillos M4 x 25 de las cunas; a %g mm del lateral del husillo" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS, CHAMBER_WIDTH - LINKAGE_X)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
     ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; %g mm total / %g mm libres + lengüetas de %g mm plegadas hacia arriba; paño de %g mm a %g° hacia abajo, pliegues de %g° y %g°; paño superior vertical a %g mm del fondo; punto más bajo a %g mm del piso" % (
         CHAMBER_WIDTH + 2 * DEFLECTOR_TAB, CHAMBER_WIDTH, DEFLECTOR_TAB, DEFLECTOR_SEGMENTS[0],
@@ -308,7 +320,7 @@ COMPONENT_COLORS = {  # prefijo del componente: color sRGB
     "acople_8x8_motor": "#c8473d",
     "carro_plegado_corredera_perno": "#2f343a",
     "dos_finales_de_carrera": "#d9442c",
-    "varilla_tres_bujes_tres_pernos": "#5f6872",
+    "varilla_de_vinculo": "#5f6872",
     "plenum_superior_ventilador": "#d3d9df",
     "deflector_inferior_bandejas_0p5mm": "#d3d9df",
     "dos_reed": "#eef0f2",
@@ -322,12 +334,18 @@ PIECE_COLORS = {  # piezas de otro material dentro de su componente
     "carro_plegado_corredera_perno_pieza_004": "#9aa3ad",  # perno
     "plenum_superior_ventilador_pieza_002": "#2a2e33",  # ventilador
     "cuna_brazo_bandeja_%d_pieza_002" % REED_TRAY: "#eef0f2",  # imán de los reed
+    "varilla_de_vinculo_pieza_002": "#bfc5cb",  # rulemanes
+    "varilla_de_vinculo_pieza_003": "#bfc5cb",
+    "varilla_de_vinculo_pieza_004": "#bfc5cb",
     "dos_reed_pieza_001": "#c9a46a",  # tacos
     "dos_reed_pieza_003": "#c9a46a",
     "motorreductor_SP8_18_pieza_001": "#9aa3ad",  # brida
     "caja_bomba_electrovalvula_pieza_002": "#2a2e33",  # bomba
     "caja_bomba_electrovalvula_pieza_003": "#2a2e33",  # electroválvula
 }
+for _tray in range(1, len(AXIS_ZS) + 1):  # tornillo, tuerca y autofrenante de la varilla, después de la cuna (y del imán)
+    for _piece in range(3 if _tray == REED_TRAY else 2, (3 if _tray == REED_TRAY else 2) + 3):
+        PIECE_COLORS["cuna_brazo_bandeja_%d_pieza_%03d" % (_tray, _piece)] = "#9aa3ad"
 WALL_TRANSPARENCY = 85  # placas del mueble, para ver adentro
 
 
@@ -683,9 +701,9 @@ def carriage_pin_point():
 def make_cuna(center_z, index):
     """Four L10x10x3.2 profiles joined into a cradle; nominal 400 mm depth.
 
-    Agujeros Ø8 en el ala vertical para los muñones del eje (los dos brazos) y el
-    perno de la varilla (brazo del husillo). La cuna del carro lleva soldada la
-    planchuela del perno.
+    Agujeros Ø8 en el ala vertical para los muñones del eje (los dos brazos) y
+    Ø4,5 para el tornillo de la varilla (brazo del husillo). La cuna del carro
+    lleva soldada la planchuela del perno.
     """
     t, leg = STEEL_THICKNESS, CUNA_LEG
     y0 = PIVOT_Y - CUNA_DEPTH / 2.0
@@ -707,9 +725,10 @@ def make_cuna(center_z, index):
     result = profiles[0]
     for profile in profiles[1:]:
         result = result.fuse(profile)
-    for y, x0 in ((PIVOT_Y, CUNA_X_MIN - 1.0), (PIVOT_Y, CUNA_X_MAX - t), (LINKAGE_Y, CUNA_X_MAX - t)):
-        result = result.cut(Part.makeCylinder(STUB_DIAMETER / 2.0, t + 1.0, App.Vector(x0, y, center_z),
-                                              App.Vector(1, 0, 0)))
+    for y, x0, z, d in ((PIVOT_Y, CUNA_X_MIN - 1.0, center_z, STUB_DIAMETER),
+                        (PIVOT_Y, CUNA_X_MAX - t, center_z, STUB_DIAMETER),
+                        (LINKAGE_Y, CUNA_X_MAX - t - 1.0, center_z + LINK_Z_OFFSET, LINK_HOLE_DIAMETER)):
+        result = result.cut(Part.makeCylinder(d / 2.0, t + 2.0, App.Vector(x0, y, z), App.Vector(1, 0, 0)))
     if index == CARRIAGE_TRAY:
         pin_y, pin_z = carriage_pin_point()
         w, pt = CARRIAGE_PLATE
@@ -720,27 +739,50 @@ def make_cuna(center_z, index):
     return result.removeSplitter()
 
 
-def make_flat_linkage():
-    """Flat linkage 20x260x3.2, three pivot holes at measured axis levels.
+def make_hex_nut(x0, y, z, across_flats, height, bore):
+    """Tuerca hexagonal con el eje en X, desde x0 hacia +X."""
+    r = across_flats / math.sqrt(3.0)
+    pts = [App.Vector(x0, y + r * math.cos(math.radians(a)), z + r * math.sin(math.radians(a)))
+           for a in range(0, 360, 60)]
+    nut = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(App.Vector(height, 0, 0))
+    return nut.cut(Part.makeCylinder(bore / 2.0, height + 2.0, App.Vector(x0 - 1.0, y, z), App.Vector(1, 0, 0)))
 
-    Los pernos son muñones Ø8 soldados a la cuna, iguales a los del eje.
+
+def link_hardware(axis_z):
+    """Tornillo M4 x 25, tuerca y autofrenante de la varilla en el brazo del husillo de una cuna.
+
+    Van con la cuna: giran con ella alrededor del eje. El rulemán es de la varilla.
     """
-    z0 = (AXIS_ZS[0] + AXIS_ZS[-1] - LINKAGE_LENGTH) / 2.0
+    y, z, ax = LINKAGE_Y, axis_z + LINK_Z_OFFSET, App.Vector(1, 0, 0)
+    inner = CUNA_X_MAX - STEEL_THICKNESS  # cara interior del ala vertical
+    (d, length), (hd, hh) = LINK_SCREW, LINK_SCREW_HEAD
+    screw = Part.makeCylinder(hd / 2.0, hh, App.Vector(inner - hh, y, z), ax)
+    screw = screw.fuse(Part.makeCylinder(d / 2.0, length, App.Vector(inner, y, z), ax)).removeSplitter()
+    nut = make_hex_nut(CUNA_X_MAX, y, z, LINK_NUT[0], LINK_NUT[1], d)
+    locknut = make_hex_nut(LINK_BEARING_X + LINK_BEARING[2], y, z, LINK_LOCKNUT[0], LINK_LOCKNUT[1], d)
+    return [("Tornillo M4 x 25 de la varilla", screw), ("Tuerca M4 de la varilla", nut),
+            ("Tuerca autofrenante M4 de la varilla", locknut)]
+
+
+def make_flat_linkage():
+    """Planchuela 20 x 260 x 3,2 con tres rulemanes 624 a presión, centrados en su espesor.
+
+    Los agujeros Ø13 quedan a la altura de los tornillos de las cunas, a TRAY_AXIS_SPACING.
+    """
+    z0 = (AXIS_ZS[0] + AXIS_ZS[-1] - LINKAGE_LENGTH) / 2.0 + LINK_Z_OFFSET
     strip = Part.makeBox(STEEL_THICKNESS, LINKAGE_WIDTH, LINKAGE_LENGTH,
                          App.Vector(LINKAGE_X, LINKAGE_Y - LINKAGE_WIDTH / 2.0, z0))
-    parts = []
+    bore, outer, width = LINK_BEARING
+    ax = App.Vector(1, 0, 0)
+    bearings = []
     for axis_z in AXIS_ZS:
-        hole = Part.makeCylinder(4.0, STEEL_THICKNESS + 2,
-                                App.Vector(LINKAGE_X - 1, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
-        strip = strip.cut(hole)
-        # Nominal bushing size, pending measurement.
-        bushing = Part.makeCylinder(9.0, 12.0,
-                    App.Vector(LINKAGE_X, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
-        bore = Part.makeCylinder(4.0, 14.0,
-                    App.Vector(LINKAGE_X - 1, LINKAGE_Y, axis_z), App.Vector(1, 0, 0))
-        parts.append(bushing.cut(bore))
-        parts.append(make_stub(LINKAGE_Y, axis_z, "derecha", LINK_PIN_OUT))
-    return Part.makeCompound([strip.removeSplitter()] + parts)
+        z = axis_z + LINK_Z_OFFSET
+        strip = strip.cut(Part.makeCylinder(outer / 2.0, STEEL_THICKNESS + 2,
+                                            App.Vector(LINKAGE_X - 1, LINKAGE_Y, z), ax))
+        ring = Part.makeCylinder(outer / 2.0, width, App.Vector(LINK_BEARING_X, LINKAGE_Y, z), ax)
+        ring = ring.cut(Part.makeCylinder(bore / 2.0, width + 2, App.Vector(LINK_BEARING_X - 1, LINKAGE_Y, z), ax))
+        bearings.append(("Rulemán 624 de la varilla", ring))
+    return [("Varilla de vínculo", strip.removeSplitter())] + bearings
 
 
 def make_fan_support():
@@ -1000,7 +1042,7 @@ def precise_overrides():
     overrides = {FURNITURE: make_furniture()}
     for index, axis_z in enumerate(axes, start=1):
         overrides["cuna_brazo_bandeja_%d" % index] = [make_cuna(axis_z, index)] + (
-            [make_magnet()] if index == REED_TRAY else [])
+            [make_magnet()] if index == REED_TRAY else []) + link_hardware(axis_z)
         overrides["eje_bandeja_%d" % index] = [make_stub(PIVOT_Y, axis_z, side) for side in ("izquierda", "derecha")]
         overrides["soporte_KL08_%d_izquierda" % index] = [
             make_kl08_support(axis_z, "izquierda")
@@ -1012,7 +1054,7 @@ def precise_overrides():
     overrides["soporte_KP08_superior"] = [make_kp08_support(KP08_UPPER_Z)]
     overrides["soporte_KP08_inferior"] = [make_kp08_support(KP08_LOWER_Z)]
     overrides["acople_8x8_motor"] = [make_8x8_coupling()]
-    overrides["varilla_tres_bujes_tres_pernos"] = [make_flat_linkage()]
+    overrides["varilla_de_vinculo"] = make_flat_linkage()
     overrides["plenum_superior_ventilador"] = [make_fan_support()]
     overrides["deflector_inferior_bandejas_0p5mm"] = make_deflector()
     overrides["carro_plegado_corredera_perno"] = make_carriage()
@@ -1034,7 +1076,7 @@ def component_properties(component, name):
                             ("EspesorChapaProvisional", FAN_SUPPORT_THICKNESS), ("LargoInclinadoChapa", FAN_SUPPORT_LENGTH)):
             add_property(component, "App::PropertyLength", prop, "Ventilador y soporte", value)
         add_property(component, "App::PropertyAngle", "InclinacionRespectoTecho", "Ventilador y soporte", FAN_SUPPORT_ANGLE)
-    if name.startswith("cuna_brazo_bandeja_") or name == "varilla_tres_bujes_tres_pernos":
+    if name.startswith("cuna_brazo_bandeja_") or name == "varilla_de_vinculo":
         add_property(component, "App::PropertyLength", "EspesorAcero", "Cotas mecánicas", STEEL_THICKNESS)
         if name.startswith("cuna_"):
             add_property(component, "App::PropertyLength", "AlaPerfilL", "Cotas mecánicas", CUNA_LEG)
@@ -1140,7 +1182,7 @@ def build():
         SCREW_X, SCREW_Y, SCREW_BOTTOM_Z, SCREW_TOP_Z, KP08_UPPER_Z, KP08_LOWER_Z, PIVOT_Y, "/".join("%g" % z for z in AXIS_ZS)))
     add_property(root, "App::PropertyString", "DimensionesMueble", "Documentación", "Exterior %g x %g x %g mm; MDF %g mm; cajón %g x %g x %g mm" % (
         check_furniture(make_furniture()) + (BOARD_T, CHAMBER_WIDTH, DRAWER_DEPTH, DRAWER_HEIGHT)))
-    add_property(root, "App::PropertyString", "PendienteMedicion", "Documentación", "Motorreductor SP 8-18: brida, diámetro y largo del eje; caja de bomba y electroválvula; carro y finales de carrera pendientes de ajuste; confirmar planchuela 20x260, largos de cunas, diámetros de pernos/bujes")
+    add_property(root, "App::PropertyString", "PendienteMedicion", "Documentación", "Motorreductor SP 8-18: brida, diámetro y largo del eje; caja de bomba y electroválvula; carro y finales de carrera pendientes de ajuste; confirmar planchuela 20x260 y largos de cunas")
     add_property(root, "App::PropertyString", "STEPNeutral", "Documentación", os.path.basename(PRECISO_STEP_PATH))
     add_property(root, "App::PropertyStringList", "Advertencias", "Documentación", warnings)
 

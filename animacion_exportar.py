@@ -10,7 +10,7 @@ La geometría se tesela una sola vez y se guarda dentro del HTML; el movimiento
 se calcula en el navegador:
 
 * las tres bandejas giran el mismo ángulo sobre su eje (dirección X);
-* la varilla se traslada con su perno, sin girar;
+* la varilla y sus rulemanes se trasladan con los tornillos de las cunas, sin girar;
 * el carro y las tuercas suben y bajan lo mismo que el perno de la bandeja 3,
   que corre por la ranura.
 """
@@ -38,7 +38,7 @@ MAX_ANGLE = 45.0  # tope de búsqueda; el giro lo cortan los finales de carrera
 CLEARANCE = 0.5  # mm entre tuerca y soporte KP08 al fijar el límite
 TESSELLATION = 0.4  # mm
 CARRIAGE = "carro_plegado_corredera_perno"
-LINK = "varilla_tres_bujes_tres_pernos"
+LINK = "varilla_de_vinculo"
 WALLS = gen.FURNITURE
 SCREW = "husillo_8mm_400mm"
 
@@ -103,7 +103,7 @@ PALETTE = {
     "carro_plegado_corredera_perno": "chapa_negra",
     "dos_finales_de_carrera": "plastico_rojo",
     "dos_reed": "plastico_blanco",
-    "varilla_tres_bujes_tres_pernos": "acero_oscuro",
+    "varilla_de_vinculo": "acero_oscuro",
     "plenum_superior_ventilador": "aluminio",
     "deflector_inferior_bandejas_0p5mm": "aluminio",
     "fuente_calor": "acero",
@@ -117,6 +117,9 @@ PALETTE_PIECES = {
     "carro_plegado_corredera_perno_pieza_004": "acero",
     "plenum_superior_ventilador_pieza_002": "plastico_negro",
     "cuna_brazo_bandeja_%d_pieza_002" % gen.REED_TRAY: "plastico_blanco",  # imán de los reed
+    "varilla_de_vinculo_pieza_002": "zamac",  # rulemanes
+    "varilla_de_vinculo_pieza_003": "zamac",
+    "varilla_de_vinculo_pieza_004": "zamac",
     "dos_reed_pieza_001": "madera",  # tacos
     "dos_reed_pieza_003": "madera",
     "fc_bandeja_agua": "budinera",
@@ -131,6 +134,10 @@ PALETTE_PIECES = {
     "caja_bomba_electrovalvula_pieza_002": "plastico_negro",  # bomba
     "caja_bomba_electrovalvula_pieza_003": "plastico_negro",  # electroválvula
 }
+for _tray in range(1, len(gen.AXIS_ZS) + 1):  # tornillo, tuerca y autofrenante de la varilla
+    _first = 3 if _tray == gen.REED_TRAY else 2
+    for _piece in range(_first, _first + 3):
+        PALETTE_PIECES["cuna_brazo_bandeja_%d_pieza_%03d" % (_tray, _piece)] = "acero"
 
 
 def material_of(obj, component):
@@ -216,10 +223,7 @@ def kinematics(doc, groups):
         component = doc.getObject("eje_bandeja_%d" % n)
         pivots[n] = center_yz(features(component)[0], component)
 
-    link = doc.getObject(LINK)
-    pins = [o for o in features(link) if is_pin(o)]
-    low_pin = min((center_yz(o, link) for o in pins), key=lambda yz: yz[1])
-    link_arm = (low_pin[0] - pivots[1][0], low_pin[1] - pivots[1][1])
+    link_arm = (gen.LINKAGE_Y - gen.PIVOT_Y, gen.LINK_Z_OFFSET)  # tornillo de la varilla desde el eje de su bandeja
 
     carriage = doc.getObject(CARRIAGE)
     pin = next(o for o in features(carriage) if is_pin(o))
