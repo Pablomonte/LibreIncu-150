@@ -83,6 +83,16 @@ Miniaturas de los planos; cada una abre el PDF.
 
 *Cajón y tablero (LI150-V3-07-00).*
 
+## Esquema eléctrico
+
+Esquema eléctrico completo de la v3 en un folio: a la izquierda, 220 V CA (enchufe, diferencial, térmicas, luz, turbina, fuente y resistencia); a la derecha, 12 V CC, con los conectores y GPIO de la placa Olivia y los módulos que se conectan a cada uno. Los colores de los cables están en la leyenda del folio. La miniatura abre el PDF.
+
+<div style="text-align:center; display:flex; justify-content:center; align-items:flex-end; gap:12px; flex-wrap:wrap;">
+  <a href="planos/esquema-electrico-libreincu.pdf" title="Esquema eléctrico" style="text-align:center; font-size:0.7rem;"><img src="img/planos/esquema-electrico-libreincu.png" alt="Miniatura del esquema eléctrico de la LibreIncu 150 v3" style="width:420px; height:auto; display:block;">Esquema eléctrico</a>
+</div>
+
+*Esquema eléctrico de la LibreIncu 150 v3.*
+
 ## Archivos de fabricación
 
 | Archivo | Pieza |

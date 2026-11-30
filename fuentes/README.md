@@ -65,6 +65,8 @@ Antes de publicar cambios del exportador, ejecutar `python scripts/test_export_m
 
 `docs/planos/v3/` tiene los planos de fabricación de la v3 (LI150-V3), PDF y DXF, copiados sin cambios de `Rediseno/planos/`. Los escriben los generadores de `Rediseno/planos/fuentes/` (`todos.py`) con las cotas de `LibreIncu_Rediseno_Despiece.py`, `fuente_calor.py` y `plantillas_perforacion.py`; la lista, el código y las decisiones están en `Rediseno/PLANOS_V3.md`. `docs/planos/v3/corte/` tiene los DXF de corte de cada pieza, que escribe `Rediseno/planos/fuentes/dxf_corte.py`, copiados sin cambios de `Rediseno/planos/corte/`. `docs/img/planos/v3/*.png` son las miniaturas de los planos: la primera página de cada PDF, pasada a PNG de 420 px de ancho con `pdftoppm -scale-to 420`, sin retoques. `LI150-V3-06-04_desarrollo.png` (Figura 7) es el desarrollo de ese plano, recortado de la página pasada a 200 ppp.
 
+`docs/planos/esquema-electrico-libreincu.pdf` es el esquema eléctrico de la v3. Lo escribe `HardWare/Electro/esquema_libreincu.py` del repositorio Proyecto-Incubadora (`EsquemaLibreIncu.qet`, QElectroTech). El PDF sale del SVG que exporta QElectroTech, pasado a A3 apaisado con `chromium --headless --print-to-pdf`, con `viewBox` agregado y la fuente «Sans Serif» cambiada por DejaVu Sans. `docs/img/planos/esquema-electrico-libreincu.png` es su miniatura, de 420 px de ancho con `pdftoppm -scale-to 420`.
+
 ## Aclaraciones confirmadas por el usuario
 
 - Deflector: desarrollo de 215 mm, con paños de 115, 60 y 40 mm; ancho útil igual al de la cámara (464 mm); pestañas de 15 mm por lado; 494 mm de ancho total; pliegues de 50° y 20°; paño vertical a 60 mm del fondo y punto más bajo a 300 mm del piso.
