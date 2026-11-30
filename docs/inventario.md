@@ -17,12 +17,12 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |---|---:|
 | [Carcasa](#carcasa) | 24 |
 | [Estructura y bandejas](#estructura-y-bandejas) | 10 |
-| [Rotación](#rotacion) | 15 |
+| [Rotación](#rotacion) | 14 |
 | [Aire](#aire) | 4 |
-| [Calor y humedad](#calor-y-humedad) | 20 |
+| [Calor y humedad](#calor-y-humedad) | 22 |
 | [Tablero eléctrico](#tablero-electrico) | 22 |
-| [Tornillería](#tornilleria) | 13 |
-| **Total** | **108** (9 a definir) |
+| [Tornillería](#tornilleria) | 16 |
+| **Total** | **112** (7 a definir) |
 
 ## Carcasa
 
@@ -63,7 +63,7 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 3 u | Malla de bandeja | Malla electrosoldada galvanizada 25 x 25 x Ø2, a medida de bandeja |
 |   | 6 u | Maple plástico 30 huevos | Se cortan a medida: 1 bandeja de 50 + 2 de 58 = 166 huevos |
 |   | 3 u | Fleje une cunas | Ver fleje-une-cunas.stl |
-|   | 3 conj | Cuna / brazos de bandeja | Perfil L 10 x 10 x 3,2; brazos 400 mm nominal; agujeros Ø8 a 4,5 mm del borde inferior del ala (muñones y perno de la varilla) |
+|   | 3 conj | Cuna / brazos de bandeja | Perfil L 10 x 10 x 3,2; brazos 400 mm nominal; agujeros Ø8 a 4,5 mm del borde inferior del ala para los muñones y Ø4,5 a 6,8 mm para el tornillo M4 de la varilla |
 |   | 6 u | Muñón del eje de bandeja | Barra de acero Ø8: 3 de 22 mm (lado opuesto) y 3 de 38 mm (lado del husillo), soldados al ala de la cuna; terminan dentro del KFL08, a 1,2 mm del lateral |
 |   | 6 u | Soporte ovalado con rulemán KFL08 8 mm | 2 por eje |
 |   | **a definir** | Sunchos |  |
@@ -79,13 +79,12 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 2 u | Soporte KP08 8 mm | Superior e inferior del husillo |
 |   | 2 u | Final de carrera V-156-1C25 con rodillo (seguridad) | De plano contra el lateral, detrás del husillo; cortan el giro en los extremos |
 |   | 2 u | Sensor magnético reed cableado (posición) | 27 x 14 x 9, con imán; reed sobre taco de 10 mm, imán pegado a la cuna superior |
-|   | 1 u | Carro portatuercas / corredera | Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas |
+|   | 1 u | Carro portatuercas / corredera | Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas; agujeros de la brida de la tuerca Ø3,4 para M3 |
 |   | 2 u | Taco de los reed | Madera o plástico, 27 x 14 x 10 [S] |
 |   | 1 u | Perno del carro | Acero Ø8 (ranura de 8 mm), 22,4 mm, soldado a la planchuela |
 |   | 1 u | Planchuela del perno del carro | Planchuela 10 x 3,2 [S], 49,5 mm con punta redondeada; soldada al brazo del husillo de la cuna superior, con el perno 40 mm sobre el eje |
-|   | 1 u | Varilla de vínculo | Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø8 |
-|   | 3 u | Buje de la varilla | Ø8 nominal |
-|   | 3 u | Perno de la varilla | Barra de acero Ø8, 33,2 mm, soldada al ala del brazo del husillo; sale 30 mm |
+|   | 1 u | Varilla de vínculo | Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø13 con los rulemanes 624 a presión |
+|   | 3 u | Rulemán 624 (4 x 13 x 5) | Uno por bandeja, a presión en la varilla, sobre el tornillo M4 del brazo |
 |   | 1 u | Riel DIN 35 mm / chapa soporte motor | Riel DIN 1 m |
 
 ## Aire
@@ -102,23 +101,25 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 | ✓ | Cant. | Pieza | Medida / detalle |
 |:-:|--:|---|---|
 |   | 1 u | Resistencia plana 200 W 220 V | 180 x 65 |
+|   | 1,5 m | Cable siliconado de alta temperatura 1 mm² | Conexión de la resistencia |
 |   | 1 u | Contraplaca de la resistencia | Acero 1,5 mm; desarrollo 240 x 156,7; 2 plegados de 83° (pestañas de 20 arriba); DXF fuente_calor/contraplaca_desarrollo.dxf |
 |   | 1 u | Budinera de aluminio 340 x 130 x 62 |  |
 |   | 2 u | Perfil L de la budinera | L 20 x 20 x 2 [S], 462 mm: a lo ancho de la cámara de 464, con 1 mm de juego por punta [S] para sacar la budinera |
 |   | 1 u | Fusible térmico KSD301 NC 175 °C con orejas | Remachado a la punta de la budinera |
-|   | 10 u | Remache pop aluminio 3,2 x 8 | 2 fusible + 4 contraplaca [S] + 4 perfiles L [S] |
+|   | 12 u | Remache pop aluminio 3,2 x 8 | 2 fusible + 4 contraplaca [S] + 4 perfiles L [S] + 2 chapa de impacto [S] |
 |   | 1 u | Conector interlock macho (cable de la resistencia) |  |
 |   | 1 u | Conector interlock hembra de chasis (toma en carcasa) |  |
 |   | 1 u | Chapa de impacto del agua | Aluminio 2 mm; desarrollo 435 x 275 |
 |   | 1 u | Bomba de agua 12 V | 98 x 169 mm; en la caja estanca del cajón |
-|   | 1 u | Electroválvula 12 V 1/2" |  |
+|   | 1 u | Electroválvula 12 V 1/2" | Se sostiene por su salida de 1/2" en la pared de la caja estanca |
+|   | 1 conj | Contratuerca 1/2" BSP y junta de goma | Fijan la salida de la electroválvula a la pared de la caja estanca |
 |   | 1 pack | Boquilla de niebla Ø6 (pack x3) |  |
 |   | 1 u | Ménsula del aspersor | Sobre la carcasa |
 |   | 1 u | Acople rápido macho 10 mm - hembra 6 mm |  |
 |   | 1 u | Espiga 1/2" rosca hembra |  |
 |   | **a definir** | Manguera 10 mm |  |
-|   | **a definir** | Abrazadera 1/2" |  |
-|   | **a definir** | Abrazadera 3/8" |  |
+|   | 1 u | Abrazadera 1/2" |  |
+|   | 3 u | Abrazadera 3/8" |  |
 |   | 1 u | Kit de desagüe (aire acondicionado) |  |
 |   | 1 u | Caja estanca para bomba y electroválvula, con desagote | Caja IP65 dentro del cajón superior, 300 x 180 x 110 [S]; desagote en el punto más bajo con el kit de desagüe, afuera por el fondo |
 
@@ -137,9 +138,8 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 1 u | PCB Olivia |  |
 |   | 1 pack | Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10) | Bornes 220 V de la placa |
 |   | 1 u | Fuente switching 12 V 10 A |  |
-|   | 1 u | Step-down LM2596 (6 V) |  |
-|   | 1 u | Módulo relé 2 canales 5 V |  |
-|   | 1 u | Puente H BTS7960 |  |
+|   | 1 u | Puente H L298N | Canal A: motor de rotación; canal B: bomba y electroválvula del humidificador, en un solo sentido |
+|   | 1 u | Resistencia 10 kΩ 1/4 W | Pull-down de la entrada del canal B del L298N: la bomba queda apagada mientras arranca el ESP32 |
 |   | 1 u | Sensor BME280 |  |
 |   | 1 u | Cablecanal ranurado 20 x 20 (2 m) |  |
 |   | **a definir** | Cable 0,5 mm² |  |
@@ -147,22 +147,26 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 1 rollo | Termocontraible 6,4 mm (rollo 10 m) |  |
 |   | 1 u | Conector plug 2,1 x 5,5 macho a bornera | Conector de la fuente |
 |   | 1 u | Reflector LED 10 W 220 V | Luz interior |
-|   | 1 u | Interruptor de iluminación |  |
+|   | 1 u | Interruptor de iluminación | Tecla común de un punto 10 A |
+|   | 1 u | Gabinete de la placa Olivia | Impresión 3D, Rediseno/gabinete placa.stl |
 
 ## Tornillería
 
 | ✓ | Cant. | Pieza | Medida / detalle |
 |:-:|--:|---|---|
-|   | 102 u | Autoperforante 4,2 x 13 | 52 cuerpo + 30 conjunto + 2 bandeja piso + 18 de las plantillas (soportes de la nacedora, deflector y chapa del ventilador) |
-|   | 3 u | Autoperforante 4,2 x 19 |  |
-|   | 4 u | Autoperforante avellanado 3,2 x 13 |  |
-|   | 2 u | Tornillo cabeza en cruz M6 x 60 |  |
-|   | 6 u | Tornillo cabeza en cruz M6 x 16 |  |
-|   | 4 u | Tornillo cabeza en cruz M6 x 12 |  |
-|   | 3 u | Tuerca hexagonal M6 |  |
-|   | 13 u | Arandela plana M6 |  |
-|   | 12 u | Tornillo de soporte KFL08 | Tornillo para madera 4 x 20, cabeza tanque: 2 por soporte, 6 soportes; pre-agujero Ø3 x 12 en el lateral |
-|   | 4 u | Tornillo de soporte KP08 | Tornillo para madera 4 x 16, cabeza tanque: 2 por soporte, 2 soportes; pre-agujero Ø3 x 12 en el lateral |
-|   | 8 u | Tornillo para madera 4 x 16 (cajas del cajón) | Caja del tablero y caja de bomba al techo, por los agujeros de su fondo |
-|   | 8 u | Tornillo autorroscante 2,9 x 9,5 (brida de la tuerca T8) | 4 por mitad de tuerca, en agujeros de Ø3 del carro; largo 9,5 [S] |
-|   | 4 u | Precinto plástico 3,6 x 150 |  |
+|   | 12 u | Tornillo para madera 4 x 20 cabeza tanque | KFL08: 2 por soporte, 6 soportes; pre-agujero Ø3 x 12 en el lateral |
+|   | 20 u | Tornillo para madera 4 x 16 cabeza tanque | KP08: 2 por soporte (4); cajas del cajón al techo por los agujeros de su fondo, 4 por caja (8); ménsula del aspersor (2); reflector LED (2); fuente, a través de la caja del tablero (4) |
+|   | 4 u | Tornillo para madera 4 x 25 (bomba) | Bomba: por sus patas y el fondo de la caja, hasta el techo |
+|   | 2 u | Tornillo para madera 3,5 x 16 | Brida del motor al techo |
+|   | 6 u | Tornillo para madera 3 x 20 | Puente H L298N, por sus 4 agujeros Ø3, a través de la caja del tablero (4); toma interlock de chasis (2) |
+|   | 4 u | Separador plástico 5 mm | Bajo el L298N, para que sus soldaduras no apoyen en la caja |
+|   | 4 u | Tornillo para madera 3 x 30 | Reed: 2 cada uno, atraviesan el reed (9) y su taco (10) |
+|   | 4 u | Tornillo autorroscante 2,9 x 22 | Finales de carrera V-156: 2 cada uno, por los agujeros Ø3,1 del cuerpo de 10,3; pre-agujero Ø2 en el lateral |
+|   | 8 conj | Tornillo M3 x 12 con tuerca | Brida de la tuerca T8 al carro: 4 por mitad de tuerca |
+|   | 3 conj | Tornillo Allen M4 x 25, tuerca M4 y tuerca autofrenante M4 | Varilla de vínculo: el tornillo se ajusta al brazo de cada cuna con la tuerca, con la cabeza adentro; la autofrenante retiene el rulemán 624 |
+|   | 1 conj | Arandela plana M8 y arandela de retención a presión Ø8 | Perno del carro, del otro lado de la ranura |
+|   | 14 u | Autoperforante 4,2 x 13 | Chapa del ventilador: 3 por pestaña (6); deflector: 1 por pestaña, 3 por lado (6); bandeja nacedora, lateral con fondo (2) |
+|   | 6 u | Autoperforante 4,2 x 19 | Soportes de la nacedora: 3 por soporte, por los agujeros Ø4,5 del L de 3,2 |
+|   | 4 conj | Tornillo M4 x 16 con tuerca y arandela | Ventilador a su chapa |
+|   | 8 u | Tornillo autorroscante 3,5 x 13 cabeza tanque | Dentro de la caja del tablero: riel DIN (2), cablecanal (2), gabinete de la placa Olivia (4) |
+|   | 20 u | Precinto plástico 3,6 x 150 | Cables de la cámara y del cajón |
