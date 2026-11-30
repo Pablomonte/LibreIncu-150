@@ -61,7 +61,7 @@ row("Bandejas", "Chapa ranurada de bandeja", 42, "u", "Chapa galvanizada 0,3 mm,
 row("Bandejas", "Malla de bandeja", 3, "u", "Malla electrosoldada galvanizada 25 x 25 x Ø2, a medida de bandeja", E_EST, "INTI 09-02", "", None, None, "V1: 'tejido alambre' 20 (sin unidad)")
 row("Bandejas", "Maple plástico 30 huevos", 6, "u", "Se cortan a medida: 1 bandeja de 50 + 2 de 58 = 166 huevos", E_EST, "INTI 09-00 / 10-00", "", None, None, "V1 decía 60 maples: parece cantidad de lote")
 row("Bandejas", "Fleje une cunas", 3, "u", "Ver fleje-une-cunas.stl", E_EST, "Rediseno", "", None, None, "Cantidad [S]: uno por bandeja")
-row("Bandejas", "Cuna / brazos de bandeja", 3, "conj", "Perfil L 10 x 10 x 3,2; brazos 400 mm nominal; agujeros Ø8 a 4,5 mm del borde inferior del ala (muñones y perno de la varilla)", E_EST, "CAD", "", None, None, "Largo de brazos pendiente de confirmar")
+row("Bandejas", "Cuna / brazos de bandeja", 3, "conj", "Perfil L 10 x 10 x 3,2; brazos 400 mm nominal; agujeros Ø8 a 4,5 mm del borde inferior del ala para los muñones y Ø4,5 a 6,8 mm para el tornillo M4 de la varilla", E_EST, "CAD", "", None, None, "Largo de brazos pendiente de confirmar")
 row("Bandejas", "Muñón del eje de bandeja", 6, "u", "Barra de acero Ø8: 3 de 22 mm (lado opuesto) y 3 de 38 mm (lado del husillo), soldados al ala de la cuna; terminan dentro del KFL08, a 1,2 mm del lateral", E_EST, "CAD / MUEBLE", "", None, None, "No atraviesa la bandeja")
 row("Bandejas", "Soporte ovalado con rulemán KFL08 8 mm", 6, "u", "Comercial; 2 por eje", E_EST, "CAD / COMPRAS", ML + "soporte-ovalado-con-ruleman-klf08-8mm-x-2u/up/MLAU3043806222", 9500, 1, "Corregido: V1 decía 3. El enlace de Compras es pack x2: elegir pack al comprar")
 row("Bandejas", "Sunchos", None, "", "", E_EST, "V1", "", None, None, "Sin cantidad ni uso definido")
@@ -74,13 +74,12 @@ row("Rotación", "Tuerca THSL 8 mm antijuego", 2, "u", "Comercial", E_ROT, "COMP
 row("Rotación", "Soporte KP08 8 mm", 2, "u", "Comercial; superior e inferior del husillo", E_ROT, "CAD / COMPRAS", ML + "rodamiento-kp08-para-tornillo-thsl-808-3d-kfl-08-8mm-cnc/up/MLAU135006623", 6700, 1, "Corregido: V1 decía 1")
 row("Rotación", "Final de carrera V-156-1C25 con rodillo (seguridad)", 2, "u", "Comercial; de plano contra el lateral, detrás del husillo; cortan el giro en los extremos", E_ROT, "CAD", "", None, None, "Nuevo en V1. Falta enlace: el de Compras es de un ME-8111")
 row("Rotación", "Sensor magnético reed cableado (posición)", 2, "u", "Comercial, 27 x 14 x 9, con imán; reed sobre taco de 10 mm, imán pegado a la cuna superior", E_ROT, "V1 / INTI 00", ART + "MLA-878544727-sensor-magnetico-para-alarma-puerta-y-ventana-seguridad-_JM", 4200, 1, "Dan la posición de la bandeja; los V-156 quedan como seguridad")
-row("Rotación", "Carro portatuercas / corredera", 1, "u", "Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas", E_ROT, "CAD", "", None, None, "Las orejas entran 1,7 mm en el lateral (pendiente)")
+row("Rotación", "Carro portatuercas / corredera", 1, "u", "Chapa de acero 3,2 mm; DXF carro_portatuercas_corredera-Body.dxf; cuellos torcidos 90° y orejas plegadas; agujeros de la brida de la tuerca Ø3,4 para M3", E_ROT, "CAD", "", None, None, "El DXF tiene los agujeros de la brida en Ø3. Las orejas entran 1,7 mm en el lateral (pendiente)")
 row("Rotación", "Taco de los reed", 2, "u", "Madera o plástico, 27 x 14 x 10 [S]", E_ROT, "CAD", "", None, None, "Nuevo: separa el reed del lateral y deja 8 mm al imán")
 row("Rotación", "Perno del carro", 1, "u", "Acero Ø8 (ranura de 8 mm), 22,4 mm, soldado a la planchuela", E_ROT, "CAD", "", None, None, "")
 row("Rotación", "Planchuela del perno del carro", 1, "u", "Planchuela 10 x 3,2 [S], 49,5 mm con punta redondeada; soldada al brazo del husillo de la cuna superior, con el perno 40 mm sobre el eje", E_ROT, "CAD", "", None, None, "Nuevo")
-row("Rotación", "Varilla de vínculo", 1, "u", "Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø8", E_ROT, "CAD", "", None, None, "Medida interpretada de '20x26cm': confirmar")
-row("Rotación", "Buje de la varilla", 3, "u", "Ø8 nominal", E_ROT, "CAD", "", None, None, "Medidas sin definir")
-row("Rotación", "Perno de la varilla", 3, "u", "Barra de acero Ø8, 33,2 mm, soldada al ala del brazo del husillo; sale 30 mm", E_ROT, "CAD", "", None, None, "Misma barra que los muñones del eje")
+row("Rotación", "Varilla de vínculo", 1, "u", "Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø13 con los rulemanes 624 a presión", E_ROT, "CAD", "", None, None, "Medida interpretada de '20x26cm': confirmar")
+row("Rotación", "Rulemán 624 (4 x 13 x 5)", 3, "u", "Comercial; uno por bandeja, a presión en la varilla, sobre el tornillo M4 del brazo", E_ROT, "Pablo", "", None, None, "")
 row("Rotación", "Riel DIN 35 mm / chapa soporte motor", 1, "u", "Riel DIN 1 m", E_ROT, "V1", ML + "riel-din-1-metro-35mm-soporte-p-gabinete-pack-x10u-roker/p/MLA2130513234", 9978, 1, "El enlace es pack x10: elegir pack al comprar")
 
 sec("Aire")
@@ -91,23 +90,25 @@ row("Aire", "L para el ventilador", None, "", "", E_AIRE, "V1", "", None, None, 
 
 sec("Calor y humedad")
 row("Calor", "Resistencia plana 200 W 220 V", 1, "u", "Comercial, 180 x 65", E_CAL, "V1", ART + "MLA-913198984-resistencia-para-incubadora-de-huevos-electrica-200w-220v-_JM", 24000, 1, "Espesor pendiente (4 mm [S])")
+row("Calor", "Cable siliconado de alta temperatura 1 mm²", 1.5, "m", "Comercial; conexión de la resistencia", E_CAL, "COMPRAS 24 11", ML + "cable-alta-temperatura-siliconado-1-mm-normalizado-x-metro/up/MLAU286603261", 3000, 1, "Precio por metro")
 row("Calor", "Contraplaca de la resistencia", 1, "u", "Acero 1,5 mm; desarrollo 240 x 156,7; 2 plegados de 83° (pestañas de 20 arriba); DXF fuente_calor/contraplaca_desarrollo.dxf", E_CAL, "CAD", "", None, None, "Nuevo. Desarrollo con radio 1,5 y K=0,4 [S]: ajustar a la plegadora")
 row("Calor", "Budinera de aluminio 340 x 130 x 62", 1, "u", "Comercial", E_CAL, "V1 / INTI 12-00", ART + "MLA-849023158-budinera-budin-ingles-flanera-aluminio-34cm-pettish-online-_JM", 19800, 1, "Base real pendiente (325 x 115 [S])")
 row("Calor", "Perfil L de la budinera", 2, "u", "L 20 x 20 x 2 [S], 462 mm: a lo ancho de la cámara de 464, con 1 mm de juego por punta [S] para sacar la budinera", E_CAL, "CAD / MUEBLE", "", None, None, "Nuevo. Espesor y material pendientes")
 row("Calor", "Fusible térmico KSD301 NC 175 °C con orejas", 1, "u", "Comercial; remachado a la punta de la budinera", E_CAL, "V1 / CAD", ML + "protector-termico-termostato-nc-250v-10a-corte-fijo-175/p/MLA69086954", 4000, 1, "Precio: fila sin nombre de V1 en 'Humedad'. Verificar medidas contra la pieza comprada")
-row("Calor", "Remache pop aluminio 3,2 x 8", 10, "u", "Comercial; 2 fusible + 4 contraplaca [S] + 4 perfiles L [S]", E_CAL, "CAD", "", None, None, "Nuevo. Solo los 2 del fusible están dibujados")
+row("Calor", "Remache pop aluminio 3,2 x 8", 12, "u", "Comercial; 2 fusible + 4 contraplaca [S] + 4 perfiles L [S] + 2 chapa de impacto [S]", E_CAL, "CAD", "", None, None, "Solo los 2 del fusible están dibujados")
 row("Calor", "Conector interlock macho (cable de la resistencia)", 1, "u", "Comercial", E_CAL, "V1", ML + "conector-macho-interlock-pc-220v-3-patas-cable-10-unidades/up/MLAU3919701742", 20959, 10, "Corregido: V1 decía 0,1 y calculaba con el precio del pack")
 row("Calor", "Conector interlock hembra de chasis (toma en carcasa)", 1, "u", "Comercial", E_CAL, "V1", ML + "conector-pc-220v-3-patas-chasis-hembra-interlock-10-unidades/up/MLAU3908377597", 19399, 10, "")
 row("Humedad", "Chapa de impacto del agua", 1, "u", "Aluminio 2 mm; desarrollo 435 x 275", E_CAL, "INTI 12-02 / CAD", "", None, None, "V1: 'alumnio 3mm'; se usa 2 mm como el plano. Borde a 298 mm, 1,7 mm bajo el deflector")
 row("Humedad", "Bomba de agua 12 V", 1, "u", "Comercial, 98 x 169 mm; en la caja estanca del cajón", E_CAL, "V1", ML + "bomba-presurizadora-kushiro-presion-25k-casa-rodante-color-negro-fase-electrica-12-vcc-frecuencia-1000/p/MLA19685226", 53600, 1, "")
-row("Humedad", "Electroválvula 12 V 1/2\"", 1, "u", "Comercial", E_CAL, "V1", ML + "valvula-solenoide-12v-rosca-macho-12-pulgada-para-riego/p/MLA2110445391", 30000, 1, "")
+row("Humedad", "Electroválvula 12 V 1/2\"", 1, "u", "Comercial; se sostiene por su salida de 1/2\" en la pared de la caja estanca", E_CAL, "V1", ML + "valvula-solenoide-12v-rosca-macho-12-pulgada-para-riego/p/MLA2110445391", 30000, 1, "")
+row("Humedad", "Contratuerca 1/2\" BSP y junta de goma", 1, "conj", "Fijan la salida de la electroválvula a la pared de la caja estanca", E_CAL, "propuesta", "", None, None, "[S]")
 row("Humedad", "Boquilla de niebla Ø6 (pack x3)", 1, "pack", "Comercial", E_CAL, "V1", ML + "boquilla-para-niebla-6mm-refrigeracion-sin-tee-06mm/up/MLAU396279771", 14016, 1, "")
 row("Humedad", "Ménsula del aspersor", 1, "u", "Sobre la carcasa", E_CAL, "V1", "", None, None, "V1: 'L para el aspersor'. Reemplaza al INTI 12-03. Medida sin definir")
 row("Humedad", "Acople rápido macho 10 mm - hembra 6 mm", 1, "u", "Comercial", E_CAL, "V1", ML + "acople-rapido-neumatico-macho-10mm-conector-hembra-6mm/up/MLAU167120969", 5723, 1, "")
 row("Humedad", "Espiga 1/2\" rosca hembra", 1, "u", "Comercial", E_CAL, "V1", "", None, None, "")
 row("Humedad", "Manguera 10 mm", None, "m", "", E_CAL, "V1", "", None, None, "Sin largo. El INTI usa poliuretano 8 x 1,25, 700 mm")
-row("Humedad", "Abrazadera 1/2\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
-row("Humedad", "Abrazadera 3/8\"", None, "u", "", E_CAL, "V1", "", None, None, "Sin cantidad")
+row("Humedad", "Abrazadera 1/2\"", 1, "u", "", E_CAL, "V1 / COMPRAS 24 11", "", None, None, "Compras 24 11: «3 chiquitas una grande»")
+row("Humedad", "Abrazadera 3/8\"", 3, "u", "", E_CAL, "V1 / COMPRAS 24 11", "", None, None, "Compras 24 11: «3 chiquitas una grande»")
 row("Humedad", "Kit de desagüe (aire acondicionado)", 1, "u", "Comercial", E_CAL, "V1", ML + "kit-para-desague-universal-aire-acond-split-58/up/MLAU3915315181", 10000, 1, "Desagote de la caja estanca de bomba y electroválvula")
 row("Humedad", "Caja estanca para bomba y electroválvula, con desagote", 1, "u", "Caja IP65 dentro del cajón superior, 300 x 180 x 110 [S]; desagote en el punto más bajo con el kit de desagüe, afuera por el fondo", E_CAL, "Pablo", "", None, None, "Medida según bomba (98 x 169) y electroválvula; alto máximo 112 (cajón)")
 
@@ -123,9 +124,8 @@ row("Eléctrico", "Bornera de neutros riel DIN", 1, "u", "Comercial", E_ELEC, "V
 row("Eléctrico", "PCB Olivia", 1, "u", "", E_ELEC, "V1", "", 40000, 1, "Represupuestar: 20 USD cada una + impuestos")
 row("Eléctrico", "Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10)", 1, "pack", "Bornes 220 V de la placa", E_ELEC, "COMPRAS", ML + "pack-x10-bornera-apilable-pcb-paso-762mm-2-bornes-20a-300v/up/MLAU213764024", None, None, "Nuevo en V1. ¿Cuántas por placa?")
 row("Eléctrico", "Fuente switching 12 V 10 A", 1, "u", "Comercial", E_ELEC, "V1", ML + "fuente-switching-metalica-12v-10a-tiras-de-led/up/MLAU140308058", 12900, 1, "")
-row("Eléctrico", "Step-down LM2596 (6 V)", 1, "u", "Comercial", E_ELEC, "V1", ART + "MLA-723761124-fuente-step-down-dc-dc-lm2596-125v-35v-3a-arduino-nubbeo-_JM", 5000, 1, "")
-row("Eléctrico", "Módulo relé 2 canales 5 V", 1, "u", "Comercial", E_ELEC, "V1", ML + "modulo-rele-relay-2-canales-5v-arduino-250v-10a/up/MLAU123667319", 5500, 1, "")
-row("Eléctrico", "Puente H BTS7960", 1, "u", "Comercial", E_ELEC, "V1", ML + "driver-puente-h-bts7960-43a-motor-dc-para-arduino-raspberry/up/MLAU3893610927", 12000, 1, "")
+row("Eléctrico", "Puente H L298N", 1, "u", "Comercial; canal A: motor de rotación; canal B: bomba y electroválvula del humidificador, en un solo sentido", E_ELEC, "V1 / COMPRAS 24 11", ML + "modulo-puente-h-con-l298/p/MLA2039428160", 5500, 1, "El humidificador comparte el puente H de la rotación: sin BTS7960, relé ni step-down. Verificar la corriente de la bomba (L298N: 2 A por canal)")
+row("Eléctrico", "Resistencia 10 kΩ 1/4 W", 1, "u", "Pull-down de la entrada del canal B del L298N: la bomba queda apagada mientras arranca el ESP32", E_ELEC, "V1", "", None, None, "[S]: confirmar con el cableado del canal B")
 row("Eléctrico", "Sensor BME280", 1, "u", "Comercial", E_ELEC, "V1", ML + "modulo-sensor-bme280-presion-temperatura-humedad-arduino-5v/up/MLAU3925191885", 40000, 1, "Salen 15 trayendo de China")
 row("Eléctrico", "Cablecanal ranurado 20 x 20 (2 m)", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "cablecanal-ranurado-grueso--20x20mm--gris--2mts/up/MLAU158727130", 12708, 1, "")
 row("Eléctrico", "Cable 0,5 mm²", None, "m", "", E_ELEC, "V1", "", None, None, "Sin largo")
@@ -133,22 +133,27 @@ row("Eléctrico", "Cable 0,75 mm²", None, "m", "", E_ELEC, "V1", "", None, None
 row("Eléctrico", "Termocontraible 6,4 mm (rollo 10 m)", 1, "rollo", "Comercial", E_ELEC, "COMPRAS", ML + "rollo-termocontraible-tacsa--64-mm-14--10-mtrs/up/MLAU621807312", None, None, "Nuevo en V1. Rinde para varias incubadoras")
 row("Eléctrico", "Conector plug 2,1 x 5,5 macho a bornera", 1, "u", "Comercial (conector de la fuente)", E_ELEC, "V1", ML + "adaptador-plug-macho-21x55-a-bornera-camaras-10-unidades/up/MLAU305287997", None, 10, "")
 row("Eléctrico", "Reflector LED 10 W 220 V", 1, "u", "Comercial (luz interior)", E_ELEC, "V1", ART + "MLA-862597264-reflector-led-10w-luz-fria-apto-exterior-800lm-_JM", 5818, 1, "Compras propone un listón T5 LED 30 cm: elegir uno")
-row("Eléctrico", "Interruptor de iluminación", 1, "u", "Comercial", E_ELEC, "V1", "", None, None, "")
+row("Eléctrico", "Interruptor de iluminación", 1, "u", "Comercial, tecla común de un punto 10 A", E_ELEC, "V1 / COMPRAS 24 11", "", None, None, "")
+row("Eléctrico", "Gabinete de la placa Olivia", 1, "u", "Impresión 3D, Rediseno/gabinete placa.stl", E_ELEC, "planos v3", "", None, None, "LI150-V3-07-01")
 
+# Fijaciones de todo lo que no es carpintería del mueble (la carpintería está en Carcasa).
 sec("Tornillería")
-row("Tornillería", "Autoperforante 4,2 x 13", 102, "u", "52 cuerpo + 30 conjunto + 2 bandeja piso + 18 de las plantillas (soportes de la nacedora, deflector y chapa del ventilador)", E_CARC, "INTI 00 / 01-00 / 11-00", "", None, None, "Revisar contra v3: el humidificador ya no lleva sus 9")
-row("Tornillería", "Autoperforante 4,2 x 19", 3, "u", "", E_CARC, "INTI 00 / 02-00", "", None, None, "")
-row("Tornillería", "Autoperforante avellanado 3,2 x 13", 4, "u", "", E_CARC, "INTI 00", "", None, None, "")
-row("Tornillería", "Tornillo cabeza en cruz M6 x 60", 2, "u", "", E_EST, "INTI 00", "", None, None, "")
-row("Tornillería", "Tornillo cabeza en cruz M6 x 16", 6, "u", "", E_EST, "INTI 02-00", "", None, None, "")
-row("Tornillería", "Tornillo cabeza en cruz M6 x 12", 4, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
-row("Tornillería", "Tuerca hexagonal M6", 3, "u", "", E_EST, "INTI 00", "", None, None, "")
-row("Tornillería", "Arandela plana M6", 13, "u", "", E_EST, "INTI 00 / 02-00", "", None, None, "")
-row("Tornillería", "Tornillo de soporte KFL08", 12, "u", "Tornillo para madera 4 x 20, cabeza tanque: 2 por soporte, 6 soportes; pre-agujero Ø3 x 12 en el lateral", E_ROT, "planos v3", "", None, None, "Tipo [U]; largo [S]")
-row("Tornillería", "Tornillo de soporte KP08", 4, "u", "Tornillo para madera 4 x 16, cabeza tanque: 2 por soporte, 2 soportes; pre-agujero Ø3 x 12 en el lateral", E_ROT, "planos v3", "", None, None, "Tipo [U]; largo [S]")
-row("Tornillería", "Tornillo para madera 4 x 16 (cajas del cajón)", 8, "u", "Caja del tablero y caja de bomba al techo, por los agujeros de su fondo", E_ELEC, "planos v3", "", None, None, "Cantidad [S]: según las cajas")
-row("Tornillería", "Tornillo autorroscante 2,9 x 9,5 (brida de la tuerca T8)", 8, "u", "4 por mitad de tuerca, en agujeros de Ø3 del carro; largo 9,5 [S]", E_ROT, "CAD", "", None, None, "Nuevo")
-row("Tornillería", "Precinto plástico 3,6 x 150", 4, "u", "", E_PM, "INTI 00", "", None, None, "")
+row("Tornillería", "Tornillo para madera 4 x 20 cabeza tanque", 12, "u", "KFL08: 2 por soporte, 6 soportes; pre-agujero Ø3 x 12 en el lateral", E_EST, "planos v3", "", None, None, "Largo [S]")
+row("Tornillería", "Tornillo para madera 4 x 16 cabeza tanque", 20, "u", "KP08: 2 por soporte (4); cajas del cajón al techo por los agujeros de su fondo, 4 por caja (8); ménsula del aspersor (2); reflector LED (2); fuente, a través de la caja del tablero (4)", E_ROT, "planos v3", "", None, None, "Pre-agujero Ø3 x 12. [S]: 4 por caja; fuente según sus agujeros")
+row("Tornillería", "Tornillo para madera 4 x 25 (bomba)", 4, "u", "Bomba: por sus patas y el fondo de la caja, hasta el techo", E_CAL, "propuesta", "", None, None, "[S]: largo según las patas de la bomba")
+row("Tornillería", "Tornillo para madera 3,5 x 16", 2, "u", "Brida del motor al techo", E_ROT, "CAD", "", None, None, "[S]: agujeros Ø3,5 a 48 entre centros; medir la brida")
+row("Tornillería", "Tornillo para madera 3 x 20", 6, "u", "Puente H L298N, por sus 4 agujeros Ø3, a través de la caja del tablero (4); toma interlock de chasis (2)", E_ELEC, "propuesta", "", None, None, "[S]: fijación de la toma")
+row("Tornillería", "Separador plástico 5 mm", 4, "u", "Bajo el L298N, para que sus soldaduras no apoyen en la caja", E_ELEC, "propuesta", "", None, None, "[S]")
+row("Tornillería", "Tornillo para madera 3 x 30", 4, "u", "Reed: 2 cada uno, atraviesan el reed (9) y su taco (10)", E_ROT, "CAD", "", None, None, "Largo [S]: según los agujeros del reed")
+row("Tornillería", "Tornillo autorroscante 2,9 x 22", 4, "u", "Finales de carrera V-156: 2 cada uno, por los agujeros Ø3,1 del cuerpo de 10,3; pre-agujero Ø2 en el lateral", E_ROT, "CAD", "", None, None, "[S]: medir los agujeros del final comprado")
+row("Tornillería", "Tornillo M3 x 12 con tuerca", 8, "conj", "Brida de la tuerca T8 al carro: 4 por mitad de tuerca", E_ROT, "CAD", "", None, None, "")
+row("Tornillería", "Tornillo Allen M4 x 25, tuerca M4 y tuerca autofrenante M4", 3, "conj", "Varilla de vínculo: el tornillo se ajusta al brazo de cada cuna con la tuerca, con la cabeza adentro; la autofrenante retiene el rulemán 624", E_ROT, "Pablo", "", None, None, "")
+row("Tornillería", "Arandela plana M8 y arandela de retención a presión Ø8", 1, "conj", "Perno del carro, del otro lado de la ranura", E_ROT, "Pablo", "", None, None, "")
+row("Tornillería", "Autoperforante 4,2 x 13", 14, "u", "Chapa del ventilador: 3 por pestaña (6); deflector: 1 por pestaña, 3 por lado (6); bandeja nacedora, lateral con fondo (2)", E_AIRE, "planos v3 / INTI 11-00", "", None, None, "Agujeros Ø4,5 en las pestañas; pre-agujero Ø3 en el lateral")
+row("Tornillería", "Autoperforante 4,2 x 19", 6, "u", "Soportes de la nacedora: 3 por soporte, por los agujeros Ø4,5 del L de 3,2", E_CAL, "planos v3", "", None, None, "[S]: con 4,2 x 13 quedarían menos de 10 mm en el MDF")
+row("Tornillería", "Tornillo M4 x 16 con tuerca y arandela", 4, "conj", "Ventilador a su chapa", E_AIRE, "propuesta", "", None, None, "[S]: largo según el marco del ventilador")
+row("Tornillería", "Tornillo autorroscante 3,5 x 13 cabeza tanque", 8, "u", "Dentro de la caja del tablero: riel DIN (2), cablecanal (2), gabinete de la placa Olivia (4)", E_ELEC, "propuesta", "", None, None, "[S]: según la caja y el gabinete")
+row("Tornillería", "Precinto plástico 3,6 x 150", 20, "u", "Cables de la cámara y del cajón", E_PM, "propuesta", "", None, None, "Cantidad [S]")
 
 
 # Precios de tiendas web (no ML), consultados el 12/11/2026 con buscador.
@@ -181,9 +186,7 @@ WEB = {
     "Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10)": ("http://sycelectronica.com.ar/articulo.php?codigo=KF7.62-2P", round(10 * 1.105 * USD, 2), 1, "SYC: U$S 1 + IVA c/u, a %d $/U$S" % USD),
     "Termocontraible 6,4 mm (rollo 10 m)": ("https://alef.com.ar/tienda/electricidad/terminales-cintas-y-aislaciones/termocontraible-6-4-mm-x-10-mtrs/", 7678, 1, ""),
     "Conector plug 2,1 x 5,5 macho a bornera": ("https://www.tanyx.com.ar/productos/ficha-macho-c-bornera-5-52-1-2-5/", 380, 1, ""),
-    "Interruptor de iluminación": ("https://electrocity.com.ar/productos/llave-interruptor-a-palanca-metal-interruptor-bipolar-posicion-01-ppanel-8a-250vca/", 6628, 1, "Llave a palanca bipolar para panel"),
     "Autoperforante 4,2 x 13": ("https://aluherrajes.com/producto/tornillo-punta-mecha-cabeza-tanque-42-x-13mm/", 18.24 * 500, 500, "Caja x500"),
-    "Tornillo cabeza en cruz M6 x 16": ("https://ansaldi.ar/producto/torn-c-hexag-zinc-m6-x-16", 88.74, 1, "Precio de cabeza hexagonal"),
     "Precinto plástico 3,6 x 150": ("https://urquinet.com.ar/productos/precinto-plastico-150-x-36mm-bolsa-100-unidades/", 2145, 100, "Bolsa x100"),
 }
 for i, item in enumerate(R):
@@ -263,10 +266,12 @@ def build(SRC, DST):
         ("Referencias", ""),
         ("V1", "Hoja 'Despiece V1' de este archivo: precios y enlaces."),
         ("COMPRAS", "Hoja 'Compras' de este archivo."),
+        ("COMPRAS 24 11", "Hoja 'Compras 24 11' de la planilla LibreIncu nuevo en Google (24/11/2026)."),
         ("CAD", "Rediseno/LibreIncu_Rediseno_Despiece.py y fuente_calor.py (salida: LibreIncu_Rediseno_Despiece.FCStd)."),
         ("INTI", "Planos ALT-INC001 (OT 216-7256), Proyecto-Incubadora/HardWare/Mecanica."),
         ("MUEBLE", "Mueble con cajón superior (mueble-cortes.pdf, 25/11/2026)."),
         ("planos v3", "Planos LI150-V3 en Rediseno/planos/."),
+        ("propuesta", "Fijación propuesta en la revisión de tornillería del 30/11/2026; no está en los planos ni en el CAD."),
         ("[S]", "Supuesto: medir o confirmar antes de comprar o cortar."),
         ("", ""),
         ("Uso", ""),
