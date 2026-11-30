@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="DejaVu Sans, sans-serif">
+  <!-- Módulo BTS7960 (IBT-2): bornes de potencia a la izquierda, tira de 8 pines a la derecha,
+       con la conexión de cada pin a J6 de Olivia. Esquema propio, no a escala. -->
+  <rect width="760" height="560" fill="#ffffff"/>
+
+  <!-- placa -->
+  <rect x="200" y="30" width="270" height="500" rx="12" fill="#e8efe5" stroke="#3d4a3b" stroke-width="3"/>
+  <text x="335" y="70" text-anchor="middle" font-size="22" font-weight="bold" fill="#26302a">BTS7960</text>
+  <text x="335" y="96" text-anchor="middle" font-size="18" fill="#3d4a3b">módulo IBT-2</text>
+  <!-- disipador -->
+  <rect x="235" y="120" width="140" height="300" rx="6" fill="#cfd4d9" stroke="#7b848c" stroke-width="2"/>
+  <g stroke="#9aa3ab" stroke-width="3">
+    <line x1="235" y1="150" x2="375" y2="150"/><line x1="235" y1="180" x2="375" y2="180"/>
+    <line x1="235" y1="210" x2="375" y2="210"/><line x1="235" y1="240" x2="375" y2="240"/>
+    <line x1="235" y1="270" x2="375" y2="270"/><line x1="235" y1="300" x2="375" y2="300"/>
+    <line x1="235" y1="330" x2="375" y2="330"/><line x1="235" y1="360" x2="375" y2="360"/>
+    <line x1="235" y1="390" x2="375" y2="390"/>
+  </g>
+
+  <!-- bornes de potencia -->
+  <g font-size="20" font-weight="bold" text-anchor="middle">
+    <rect x="160" y="135" width="44" height="44" rx="4" fill="#2f6fb5" stroke="#1d4675" stroke-width="2"/>
+    <text x="182" y="164" fill="#ffffff">B+</text>
+    <rect x="160" y="185" width="44" height="44" rx="4" fill="#2f6fb5" stroke="#1d4675" stroke-width="2"/>
+    <text x="182" y="214" fill="#ffffff">B−</text>
+    <rect x="160" y="320" width="44" height="44" rx="4" fill="#2f6fb5" stroke="#1d4675" stroke-width="2"/>
+    <text x="182" y="349" fill="#ffffff">M+</text>
+    <rect x="160" y="370" width="44" height="44" rx="4" fill="#2f6fb5" stroke="#1d4675" stroke-width="2"/>
+    <text x="182" y="399" fill="#ffffff">M−</text>
+  </g>
+  <g font-size="19" text-anchor="end" fill="#26302a">
+    <text x="148" y="164">+12 V</text>
+    <text x="148" y="214">GND fuente</text>
+    <text x="148" y="349">bomba +</text>
+    <text x="148" y="399">bomba −</text>
+  </g>
+  <text x="148" y="250" text-anchor="end" font-size="16" fill="#5b6670">alimentación</text>
+  <text x="148" y="435" text-anchor="end" font-size="16" fill="#5b6670">carga</text>
+
+  <!-- tira de 8 pines -->
+  <g font-size="18" text-anchor="end" fill="#26302a">
+    <text x="440" y="137">RPWM</text>
+    <text x="440" y="187">LPWM</text>
+    <text x="440" y="237">R_EN</text>
+    <text x="440" y="287">L_EN</text>
+    <text x="440" y="337">R_IS</text>
+    <text x="440" y="387">L_IS</text>
+    <text x="440" y="437">VCC</text>
+    <text x="440" y="487">GND</text>
+  </g>
+  <g fill="#f2c14e" stroke="#8a6a12" stroke-width="2">
+    <rect x="452" y="121" width="18" height="18"/><rect x="452" y="171" width="18" height="18"/>
+    <rect x="452" y="221" width="18" height="18"/><rect x="452" y="271" width="18" height="18"/>
+    <rect x="452" y="321" width="18" height="18"/><rect x="452" y="371" width="18" height="18"/>
+    <rect x="452" y="421" width="18" height="18"/><rect x="452" y="471" width="18" height="18"/>
+  </g>
+
+  <!-- conexiones a J6 -->
+  <g stroke-width="4" fill="none">
+    <line x1="470" y1="130" x2="520" y2="130" stroke="#1565c0"/>
+    <line x1="470" y1="180" x2="520" y2="180" stroke="#222222"/>
+    <line x1="470" y1="230" x2="520" y2="230" stroke="#e65100"/>
+    <line x1="470" y1="280" x2="520" y2="280" stroke="#e65100"/>
+    <line x1="470" y1="330" x2="500" y2="330" stroke="#9e9e9e" stroke-dasharray="5 5"/>
+    <line x1="470" y1="380" x2="500" y2="380" stroke="#9e9e9e" stroke-dasharray="5 5"/>
+    <line x1="470" y1="430" x2="520" y2="430" stroke="#e65100"/>
+    <line x1="470" y1="480" x2="520" y2="480" stroke="#222222"/>
+  </g>
+  <g font-size="19" fill="#26302a">
+    <text x="528" y="137"><tspan font-weight="bold" fill="#1565c0">Hum / GPIO 17</tspan></text>
+    <text x="528" y="160" font-size="15" fill="#5b6670">+ 10 kΩ a GND</text>
+    <text x="528" y="187">GND</text>
+    <text x="528" y="237" fill="#e65100">3,3 V</text>
+    <text x="528" y="287" fill="#e65100">3,3 V</text>
+    <text x="508" y="337" font-size="16" fill="#7a7a7a">sin conectar</text>
+    <text x="508" y="387" font-size="16" fill="#7a7a7a">sin conectar</text>
+    <text x="528" y="437" fill="#e65100">3,3 V (VCC de J6)</text>
+    <text x="528" y="487">GND de J6</text>
+  </g>
+</svg>

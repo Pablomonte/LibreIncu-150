@@ -6,6 +6,14 @@ El manual publicado está en `docs/`, una página por etapa (orden en `mkdocs.ym
 
 `manual-montaje-original.md` conserva el adjunto proporcionado por el usuario sin modificaciones. Las imágenes se extrajeron de las URLs de HackMD incluidas en ese adjunto. `imagenes.json` registra la URL original, el nombre descriptivo y el SHA-256 de cada archivo. Las fotografías se conservan sin retoques ni reconstrucción.
 
+## Esquemas
+
+`esquemas/modulo-ibt2.svg` y `esquemas/conexion-bomba.svg` son dibujos propios del módulo IBT-2 y del cableado de la bomba (Figuras 22 y 23), no a escala. Se pasan a `docs/img/manual/*.png` de 760 × 560 con Chromium sin ventana:
+
+```bash
+chromium --headless --hide-scrollbars --window-size=760,560 --screenshot=docs/img/manual/modulo-ibt2.png "file://$PWD/fuentes/esquemas/modulo-ibt2.svg"
+```
+
 ## Mueble
 
 `mueble-cortes.pdf` es el plano del mueble con cajón superior proporcionado por el usuario el 25/11/2026, sin modificaciones (SHA-256 `226a592268ce3cc338ac445159ce3b76d7c0f422a2d282bd7ffb7545192d5481`). `docs/img/manual/mueble-vistas.png` es su página renderizada a 200 ppp con `pdftoppm`, recortada a las dos vistas; la lista de corte y las medidas de la página *Compra y corte* se transcriben de ese PDF, pasadas de cm a mm.
@@ -75,12 +83,11 @@ Antes de publicar cambios del exportador, ejecutar `python scripts/test_export_m
 - Ventilador: corrido 11 mm del centro de la chapa hacia su borde bajo, para que no toque el techo.
 - Caja de bomba y electroválvula: desagote afuera, por el fondo.
 - Utilizar vistas CAD para la disposición general y fotos reales para los detalles que el CAD no muestra.
-- Relé de la bomba: puede elegirse IN1 o IN2; la entrada controlada por Hum/GPIO17 y la salida NO utilizada por la bomba deben pertenecer al mismo canal.
+- Bomba y electroválvula: puente H BTS7960 (IBT-2) en un solo sentido, Hum/GPIO 17 a RPWM, activo en alto; la electroválvula va en paralelo con la bomba. El firmware correspondiente es la rama `humidifier-active-high` de Proyecto-Incubadora (`HUMID_ON = 1`).
 
 ## Criterios de corrección
 
-- Las conexiones J11, J6 y J9 se transcriben de los rótulos de las fotografías de la fuente; VCC de J6 (3,3 V) se distingue de JVCC del módulo de relés (5 V).
-- Se eliminó la segunda aparición de la misma foto del step-down.
+- Las conexiones J11, J6 y J9 se transcriben de los rótulos de las fotografías de la fuente.
 - Se reemplazaron los títulos genéricos de las imágenes por descripciones y pies de figura. La fotografía del mecanismo se identifica como conjunto; los planos KP08 y KFL08/KL08 se identifican por separado.
 - Los ángulos del deflector se expresan como inclinación principal y pliegues, siguiendo la tabla original, sin atribuir todos los ángulos a planos absolutos respecto de la horizontal.
 - Se retiraron del sitio los renders, modelos y manifiestos de la mecánica anterior. Los recursos gráficos del manual son las fotografías de referencia, las capturas del FCStd congelado, los desarrollos acotados de los DXF, los planos de la v3 y el plano del mueble.

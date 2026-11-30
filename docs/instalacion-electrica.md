@@ -19,10 +19,10 @@ El tablero eléctrico y de control va en el cajón superior del mueble, arriba d
 | Componente | Descripción |
 |---|---|
 | Protecciones | Disyuntor diferencial e interruptores termomagnéticos. |
-| Alimentación | Fuente de 220 V CA a 12 V CC y step-down de 12 V CC a 5 V CC. |
-| Placa Olivia Control | ESP32 con WiFi; salida TRIAC para la resistencia de 200 W a 220 V CA; comunicación I2C con el BME280; entradas para los sensores de posición de las bandejas y salidas para puente H y relés. |
-| Módulo puente H | Control del motor de rotación. |
-| Módulo de relés | Control de la bomba del humidificador. |
+| Alimentación | Fuente de 220 V CA a 12 V CC. |
+| Placa Olivia Control | ESP32 con WiFi; salida TRIAC para la resistencia de 200 W a 220 V CA; comunicación I2C con el BME280; entradas para los sensores de posición de las bandejas y salidas para los dos puentes H. |
+| Puente H L298N | Control del motor de rotación. |
+| Puente H BTS7960 (módulo IBT-2) | Control de la bomba y la electroválvula del humidificador. |
 
 ![Placa Olivia y conexiones de potencia rotuladas en la fuente original](img/manual/placa-olivia-potencia.png){ width=440 }
 
@@ -58,33 +58,43 @@ La salida TRIAC **OUT_B** de la placa (**GPIO 14**) alimenta la resistencia de 2
 | VCC | 3,3 V |
 | GND | GND |
 
-## Relé del humidificador
+## Puente H de la bomba
 
-**Conector J6.** La alimentación de los relés del módulo, **JVCC**, se conecta a la salida de **5 V CC** del step-down.
+La bomba y la electroválvula del humidificador se accionan con el puente H BTS7960 (módulo IBT-2), usado en un solo sentido. **Hum/GPIO 17** se pone en alto mientras la bomba debe funcionar.
+
+**Conector J6.**
 
 <div style="display:flex; justify-content:center; align-items:flex-start; gap:12px; flex-wrap:wrap;">
   <img src="img/manual/j6-humidificador.png" alt="Conector J6 rotulado con VCC de 3,3 V, Hum/GPIO 17 y GND" style="width:30%; height:auto;">
-  <img src="img/manual/modulo-reles.png" alt="Módulo de dos relés utilizado en el equipo real" style="width:30%; height:auto;">
-  <img src="img/manual/step-down.png" alt="Step-down utilizado para la alimentación del módulo de relés" style="width:19%; height:auto;">
+  <img src="img/manual/modulo-ibt2.png" alt="Esquema del módulo IBT-2 con los bornes B+, B−, M+ y M− y la tira de pines RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC y GND, con la conexión de cada pin a J6" style="width:34%; height:auto;">
+  <img src="img/manual/conexion-bomba.png" alt="Esquema de cableado: J6 de Olivia y una resistencia de 10 kΩ al IBT-2, la fuente de 12 V a B+ y B−, y la bomba y la electroválvula en paralelo en M+ y M−" style="width:34%; height:auto;">
 </div>
 
-*Figuras 21–23. J6, módulo de relés y step-down. La alimentación JVCC de los relés es de 5 V; Hum/GPIO 17 debe accionar el mismo canal cuya salida normalmente abierta conmuta la bomba.*
+*Figuras 21–23. J6, módulo IBT-2 y cableado de la bomba. Seguir los rótulos impresos en el módulo.*
 
-| Señal de J6 | PinOut ESP32 |
+| Señal de J6 | PinOut ESP32 | Conexión al IBT-2 |
+|---|---|---|
+| VCC | 3,3 V | VCC, R_EN y L_EN |
+| Hum | GPIO 17 | RPWM |
+| GND | GND | GND y LPWM |
+
+- **R_EN y L_EN** van los dos a 3,3 V: si uno queda suelto, la bomba no arranca.
+- **LPWM** a GND fija el sentido: con GPIO 17 en alto, M+ queda a 12 V y M− a GND.
+- Una **resistencia de 10 kΩ entre RPWM y GND** mantiene la bomba apagada mientras arranca el ESP32 o si se desconecta el cable de señal.
+- **R_IS y L_IS** quedan sin conectar.
+
+| Borne del IBT-2 | Conexión |
 |---|---|
-| VCC | 3,3 V |
-| Hum | GPIO 17 |
-| GND | GND |
+| B+ | +12 V de la fuente |
+| B− | GND de la fuente |
+| M+ | Bomba (+) y un terminal de la electroválvula |
+| M− | Bomba (−) y el otro terminal de la electroválvula |
 
-Los contactos **NO —normalmente abiertos—** del relé se conectan como interruptor en uno de los cables de alimentación de la bomba de agua.
-
-Conectar **Hum/GPIO 17 a la entrada IN1 o IN2 del canal elegido**. La bomba debe conectarse a la salida NO de **ese mismo relé**. Puede utilizarse cualquiera de los dos canales, siempre que la entrada de control y la salida de la bomba correspondan al mismo relé.
-
-Conectar GND y VCC del módulo a las señales correspondientes de J6, conservando la alimentación JVCC de los relés a 5 V CC.
+La electroválvula va en paralelo con la bomba: abre solo mientras la bomba funciona y evita el goteo de la boquilla. Usar cable de 0,75 mm² o más en los bornes de potencia.
 
 ## Puente H de rotación
 
-**Conector J9 — Motor A.** Retirar el jumper que normalmente puentea **ENA** en el módulo.
+**Conector J9 — Motor A.** Retirar el jumper que normalmente puentea **ENA** en el módulo L298N.
 
 <div style="display:flex; justify-content:center; align-items:flex-start; gap:12px; flex-wrap:wrap;">
   <img src="img/manual/j9-puente-h.png" alt="Conector J9 rotulado con GND y GPIO 2, 15 y 13" style="width:25%; height:auto;">
