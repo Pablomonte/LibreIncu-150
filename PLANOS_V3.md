@@ -64,10 +64,10 @@ Prioridad: **1** para cortar y armar el mueble y el cajón; **2** piezas de la c
 | LI150-V3-02-02 | Perfil U de la puerta | 1010 y 500, alas a 45°; corte y desarrollo | 3 |
 | **03 Bandejas** | | | |
 | LI150-V3-03-00 | Conjunto bandeja | Cuna, chapa ranurada, malla, maple y fleje; bandejas de 50 y 58 huevos | 2 |
-| LI150-V3-03-01 | Cuna | Perfil L 10 × 10 × 3,2; agujeros Ø8 a 4,5 del borde; muñones de 22 y 38, a 1,2 del lateral; perno de la varilla. Variante superior con planchuela del perno del carro e imán. H2: brazos a 1:2 | 2 |
+| LI150-V3-03-01 | Cuna | Perfil L 10 × 10 × 3,2; agujeros Ø8 a 4,5 del borde para los muñones y Ø4,5 a 6,8 para el tornillo de la varilla; muñones de 22 y 38, a 1,2 del lateral; tornillo M4 × 25 de la varilla con tuerca y autofrenante. Variante superior con planchuela del perno del carro e imán. H2: brazos a 1:2 | 2 |
 | LI150-V3-03-02 | Chapa ranurada de bandeja | Tira de 390 × 35, 7 ranuras de 0,5 × 18 cada 48,75; 14 por bandeja, encastradas. DXF de corte `chapa_ranurada_bandeja.dxf` | 2 |
 | LI150-V3-03-03 | Malla y cortes de maple | Bandejas de 50 y 58 huevos | 3 |
-| LI150-V3-03-04 | Varilla de vínculo | Planchuela 20 × 3,2 × 260, 3 agujeros Ø8 | 2 |
+| LI150-V3-03-04 | Varilla de vínculo | Planchuela 20 × 3,2 × 260, 3 agujeros Ø13 con rulemanes 624 a presión | 2 |
 | LI150-V3-03-05 | Fleje une cunas | Desde `fleje-une-cunas.stl` | 3 |
 | LI150-V3-03-06 | Bandeja nacedora (piso) | Chapa lateral 0,9 y fondo 0,3; apoyo en la cámara de 464 | 2 |
 | **04 Rotación** | | | |
@@ -110,6 +110,8 @@ Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_per
 - **Desagote de la caja de bomba.** Afuera, por un pase de Ø20 en el fondo.
 - **Lugar en el cajón.** Entran la caja del tablero contra el frente, el motor en la esquina del husillo y el fondo, y la caja de bomba en la esquina del lateral opuesto y el fondo (LI150-V3-07-00). Los prensacables PG13,5 van en la cara trasera de la caja del tablero, entre la caja de bomba y el motor.
 - **Tornillos de los KFL08 y KP08.** Para madera, cabeza tanque: 4 × 20 en los KFL08 y 4 × 16 en los KP08, con pre-agujero Ø3 × 12 en el lateral.
+- **Varilla de vínculo.** Un rulemán 624 a presión en cada agujero de la planchuela, sobre un tornillo Allen M4 × 25 ajustado al brazo de la cuna con tuerca M4; una autofrenante M4 lo retiene. El agujero del tornillo va a 6,8 del borde de abajo del ala para que la cabeza apoye sobre el ala horizontal.
+- **Carro.** Tuerca T8 con tornillos M3 × 12 y tuerca, agujeros de Ø3,4 en las orejas. El perno del carro lleva del otro lado una arandela plana M8 y una arandela de retención a presión Ø8.
 - **Puerta.** Sin ventana.
 
 ## Para decidir
@@ -118,7 +120,7 @@ Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_per
 2. **Caja de bomba y electroválvula.** Elegir la caja (en el CAD, 300 × 180 × 110) y medir el tercer lado de la bomba y la electroválvula. Con eso se dibuja el 06-06.
 3. **Bisagras ficha 63 × 50.** Cada hoja mide unos 25 y los cantos de la tapa superior y de la puerta, 18: verificar con la pieza o usar una bisagra más angosta. Con eso se dibujan el corte de la junta trasera (01-03), el detalle de la bisagra montada (02-00) y los agujeros (01-03, 02-01).
 4. **Cierre de tracción y burlete.** Medir el tirador (gancho y cuerpo) y el alto del burlete D comprimido: definen el detalle del cierre y el corte del burlete con la puerta cerrada (02-00), y la luz entre la puerta y el mueble.
-5. **Bandeja.** Qué lleva cada bandeja además de la cuna y la chapa ranurada (malla, maple, fleje) y con qué medidas: 03-00, 03-03 y 03-05 (desde `fleje-une-cunas.stl`).
+5. **Bandeja.** Qué lleva cada bandeja además de la cuna y la chapa ranurada (malla, maple, fleje) y con qué medidas: 03-00, 03-03 y 03-05 (desde `fleje-une-cunas.stl`). La bandeja no puede apoyar sobre el borde de arriba del brazo del husillo junto al tornillo de la varilla: la cabeza Allen M4 (Ø7, centro a 6,8 del borde de abajo) sobresale 0,3 de ese borde. En el CAD, el marco provisorio de la bandeja la toca (1,8 mm³ por bandeja en `interferencias.py`).
 6. **Bandeja nacedora.** Apoya en los soportes de la nacedora, igual que los perfiles L de la budinera: definir si convive con la budinera o la reemplaza, y su ancho para la cámara de 464 (03-06).
 7. **Ménsula del aspersor.** No está en el CAD: posición, forma y fijación (06-05).
 8. **Gabinete de la placa Olivia.** Se dibuja desde `gabinete placa.FCStd` (07-01), con FreeCAD.

@@ -404,12 +404,14 @@ def cuna():
     leg, D, W = G.CUNA_LEG, G.CUNA_DEPTH, G.CUNA_WIDTH
     back = G.PIVOT_Y - D / 2
     out = []
-    for label, holes in (("Brazo del husillo · 1 u por cuna", (G.LINKAGE_Y - back, G.PIVOT_Y - back)),
-                         ("Brazo opuesto · 1 u por cuna", (G.PIVOT_Y - back,))):
+    stub = (G.PIVOT_Y - back, G.CUNA_HOLE_FROM_BOTTOM, G.STUB_DIAMETER)
+    link = (G.LINKAGE_Y - back, G.LINK_HOLE_FROM_BOTTOM, G.LINK_HOLE_DIAMETER)
+    for label, holes in (("Brazo del husillo · 1 u por cuna", (link, stub)),
+                         ("Brazo opuesto · 1 u por cuna", (stub,))):
         pc = Piece("LI150-V3-03-01 %s · L 10 × 10 × 3,2, ala vertical; extremos a 45°" % label)
         pc.rect(0, 0, D, leg)
-        for u in holes:
-            pc.hole((u, G.CUNA_HOLE_FROM_BOTTOM), G.STUB_DIAMETER)
+        for u, h, d in holes:
+            pc.hole((u, h), d)
         out.append(pc)
     pc = Piece("LI150-V3-03-01 Travesaño · 2 u por cuna · L 10 × 10 × 3,2; extremos a 45°")
     pc.rect(0, 0, W, leg)
@@ -420,10 +422,10 @@ def cuna():
 def varilla():
     L, Wd = G.LINKAGE_LENGTH, G.LINKAGE_WIDTH
     z0 = (G.AXIS_ZS[0] + G.AXIS_ZS[-1] - L) / 2
-    pc = Piece("LI150-V3-03-04 Varilla de vínculo · planchuela 20 × 3,2 · 1 u")
+    pc = Piece("LI150-V3-03-04 Varilla de vínculo · planchuela 20 × 3,2 · 1 u · agujeros a presión del rulemán 624")
     pc.rect(0, 0, L, Wd)
     for z in G.AXIS_ZS:
-        pc.hole((z - z0, Wd / 2), 8.0)
+        pc.hole((z - z0, Wd / 2), G.LINK_BEARING[1])
     return pc
 
 

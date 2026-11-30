@@ -90,11 +90,12 @@ def conjunto_rotacion():
     V.lateral_parts(v, True, "l", labels=False)
     for z in G.AXIS_ZS:
         cuna_side(v, z)
-    z0 = (G.AXIS_ZS[0] + G.AXIS_ZS[-1] - G.LINKAGE_LENGTH) / 2
+    z0 = (G.AXIS_ZS[0] + G.AXIS_ZS[-1] - G.LINKAGE_LENGTH) / 2 + G.LINK_Z_OFFSET
     v.rect(G.LINKAGE_Y - G.LINKAGE_WIDTH / 2, z0, G.LINKAGE_Y + G.LINKAGE_WIDTH / 2, z0 + G.LINKAGE_LENGTH,
            lw="contorno")
     for z in G.AXIS_ZS:
-        v.circle((G.LINKAGE_Y, z), 8.0)
+        v.circle((G.LINKAGE_Y, z + G.LINK_Z_OFFSET), G.LINK_BEARING[1])
+        v.circle((G.LINKAGE_Y, z + G.LINK_Z_OFFSET), G.LINK_SCREW[0])
     pin = G.carriage_pin_point()
     v.circle(pin, G.CARRIAGE_PIN_DIAMETER, lw="contorno")
     lo, hi = G.carriage_ear_faces()
@@ -132,11 +133,11 @@ def conjunto_rotacion():
         (3, "Acople 8:8 Ø%s × %s" % (fmt(G.COUPLING_DIAMETER), fmt(G.COUPLING_LENGTH)), "comercial", 1),
         (4, "Motorreductor SP 8-18 con su brida", "LI150-V3-04-02", 1),
         (5, "Carro", "LI150-V3-04-01", 1),
-        (6, "Tuerca T8 antijuego en dos mitades; autorroscantes 2,9 × 9,5", "comercial", "1 + 8"),
+        (6, "Tuerca T8 antijuego en dos mitades; tornillos M3 × 12 con tuerca", "comercial", "1 + 8"),
         (7, "Perno del carro y planchuela", "LI150-V3-04-03", 1),
         (8, "Final de carrera V-156-1C25", "comercial", 2),
         (9, "Reed con imán, sobre su taco", "comercial / 04-03", 2),
-        (10, "Varilla de vínculo", "LI150-V3-03-04", 1),
+        (10, "Varilla de vínculo con 3 rulemanes 624", "LI150-V3-03-04", 1),
         (11, "Cuna", "LI150-V3-03-01", 3),
         (12, "Soporte KFL08 (tornillo para madera %s)" % V.KFL08_SCREW, "comercial", 6),
     ]
@@ -152,8 +153,8 @@ def conjunto_rotacion():
         "El perno del carro va %s sobre el eje de la bandeja superior, a %s del eje hacia el fondo; las orejas "
         "del carro pisan los rodillos de los finales de carrera." % (fmt(G.CARRIAGE_PIN_RISE),
                                                                      fmt(G.CARRIAGE_PIN_RADIUS)),
-        "Varilla de vínculo en los pernos de las tres cunas, a %s del lateral; las tres bandejas giran juntas."
-        % fmt(CW - G.LINKAGE_X),
+        "Varilla de vínculo con sus rulemanes en los tornillos M4 de las tres cunas, a %s del lateral; las tres "
+        "bandejas giran juntas." % fmt(CW - G.LINKAGE_X - G.STEEL_THICKNESS),
         "Posiciones de los agujeros en el lateral: LI150-V3-01-01 y su hoja H2.",
     ])
     return sh

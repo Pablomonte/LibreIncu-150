@@ -727,7 +727,7 @@ ROTULO
 40
 1.778
 1
-R00 26/11/2026
+R00 30/11/2026
 50
 0.000
 72
@@ -2030,6 +2030,38 @@ TEXTO
 1.524
 1
 borde de abajo de la cuna (40 sobre el eje).
+50
+0.000
+0
+TEXT
+8
+TEXTO
+10
+110.000
+20
+131.400
+30
+0
+40
+1.524
+1
+Del otro lado del carro: arandela plana M8 y
+50
+0.000
+0
+TEXT
+8
+TEXTO
+10
+110.000
+20
+127.200
+30
+0
+40
+1.524
+1
+arandela de retención a presión Ø8.
 50
 0.000
 0

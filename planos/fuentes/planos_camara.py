@@ -97,15 +97,24 @@ def cuna():
     for (u0, v0), (du, dv) in (((0, 0), (1, 1)), ((W, 0), (-1, 1)), ((0, D), (1, -1)), ((W, D), (-1, -1))):
         p.line((u0, v0), (u0 + du * leg, v0 + dv * leg), lw="fina")
     vp, vl = D - pivot, D - link
-    for u0, u1, vv in ((-out_h, 0, vp), (W, W + out_o, vp), (-G.LINK_PIN_OUT, 0, vl)):
+    for u0, u1, vv in ((-out_h, 0, vp), (W, W + out_o, vp)):
         p.rect(u0, vv - G.STUB_DIAMETER / 2, u1, vv + G.STUB_DIAMETER / 2, lw="contorno")
+    # Tornillo de la varilla: cabeza adentro, tuerca, rulemán 624 (de la varilla) y autofrenante afuera
+    sd, sl = G.LINK_SCREW
+    hd, hh = G.LINK_SCREW_HEAD
+    nut, bw, lock = G.LINK_NUT[1], G.LINK_BEARING[2], G.LINK_LOCKNUT[1]
+    link_out = sl - t  # el tornillo sale de la cara exterior del brazo
+    for u0, u1, w, ls in ((t, t + hh, hd, "-"), (-link_out, 0, sd, "-"), (-nut, 0, G.LINK_NUT[0], "-"),
+                          (-nut - bw, -nut, G.LINK_BEARING[1], "--"),
+                          (-nut - bw - lock, -nut - bw, G.LINK_LOCKNUT[0], "-")):
+        p.rect(min(u0, u1), vl - w / 2, max(u0, u1), vl + w / 2, lw="contorno", ls=ls)
     p.line((-out_h - 12, vp), (W + out_o + 12, vp), "eje", "-.", layer="EJES")
     p.text((W + out_o + 12, vp), "eje", 6, dx=1, ha="left", va="center")
     p.dim((0, 0), (W, 0), "h", -8)
     p.dim((W, 0), (W, D), "v", 18)
     p.dim((-out_h, vp), (0, vp), "h", 6)
     p.dim((W, vp), (W + out_o, vp), "h", 6)
-    p.dim((-G.LINK_PIN_OUT, vl), (0, vl), "h", 6)
+    p.dim((-link_out, vl), (0, vl), "h", 9)
     p.dim((0, D), (0, vp), "v", -12)
     p.dim((0, D), (0, vl), "v", -20)
     sh.text((p.P(W / 2, 0)[0], p.P(0, D)[1] + 8), "Planta (frente abajo, brazo del husillo a la izquierda)", 7.5,
@@ -114,16 +123,16 @@ def cuna():
            ha="center", va="center")
     p.text((0, D - 20), "fondo", 6, dx=4, ha="left", va="top")
     rows = [
-        (1, "Brazo del husillo", "L 10 × 10 × 3,2", 1, "%s; agujeros Ø%s del eje y de la varilla" % (fmt(D),
-                                                                                              fmt(G.STUB_DIAMETER))),
+        (1, "Brazo del husillo", "L 10 × 10 × 3,2", 1, "%s; agujeros Ø%s del eje y Ø%s de la varilla" % (
+            fmt(D), fmt(G.STUB_DIAMETER), fmt(G.LINK_HOLE_DIAMETER))),
         (2, "Brazo opuesto", "L 10 × 10 × 3,2", 1, "%s; agujero Ø%s del eje" % (fmt(D), fmt(G.STUB_DIAMETER))),
         (3, "Travesaño", "L 10 × 10 × 3,2", 2, fmt(W)),
         (4, "Muñón del lado del husillo", "barra Ø8", 1, "%s, soldado; sale %s" % (fmt(G.STUB_LENGTHS["derecha"]),
                                                                                  fmt(out_h))),
         (5, "Muñón del lado opuesto", "barra Ø8", 1, "%s, soldado; sale %s" % (fmt(G.STUB_LENGTHS["izquierda"]),
                                                                              fmt(out_o))),
-        (6, "Perno de la varilla", "barra Ø8", 1, "%s, soldado; sale %s" % (fmt(G.LINK_PIN_OUT + t),
-                                                                          fmt(G.LINK_PIN_OUT))),
+        (6, "Tornillo de la varilla", "M4 × %s Allen" % fmt(G.LINK_SCREW[1]), 1,
+         "con tuerca M4 contra el ala; afuera, rulemán y autofrenante"),
         (7, "Planchuela del perno del carro", "LI150-V3-04-03", "1 (sup.)", "soldada a la cara exterior"),
         (8, "Perno del carro", "LI150-V3-04-03", "1 (sup.)", "soldado a la planchuela"),
             (9, "Imán de los reed", "comercial", "1 (sup.)", "%s × %s, pegado" % (fmt(G.REED_BODY[0]), fmt(G.REED_BODY[1]))),
@@ -133,8 +142,12 @@ def cuna():
     notes(sh, NOTES_X, y - 7, [
         "Por cuna. Las tres cunas son iguales; la superior lleva además 7, 8 y 9.",
         "Medidas por fuera; esquinas a %s." % CUNA_CORNER,
-        "Agujeros Ø%s en el ala vertical, centro a %s del borde de abajo: plantilla LI150-V3-P-06."
+        "Agujeros en el ala vertical (plantilla LI150-V3-P-06): Ø%s de los muñones, centro a %s del borde de"
         % (fmt(G.STUB_DIAMETER), fmt(G.CUNA_HOLE_FROM_BOTTOM)),
+        "abajo; Ø%s del tornillo de la varilla, centro a %s del borde de abajo." % (
+            fmt(G.LINK_HOLE_DIAMETER), fmt(G.LINK_HOLE_FROM_BOTTOM)),
+        "Tornillo de la varilla: cabeza adentro de la cuna, sobre el ala horizontal; el rulemán 624 va a",
+        "presión en la varilla (LI150-V3-03-04) y la autofrenante lo retiene.",
         "Muñones: terminan dentro del KFL08, a %s del lateral." % fmt(G.stub_end_gap("derecha")),
         "Imán: canto contra el borde de arriba del brazo, a %s del eje hacia el fondo." % fmt(-G.MAGNET_FROM_AXIS),
         "Perno del carro: %s sobre el eje; la planchuela va a %s del extremo del fondo." % (
@@ -160,8 +173,8 @@ def cuna_brazos():
     magnet = D / 2 + G.MAGNET_FROM_AXIS
     b.rect(0, 0, D, leg, lw="contorno")
     b.line((0, leg - t), (D, leg - t), ls="--", layer="OCULTAS")
-    for u in (pivot, link):
-        b.hole((u, G.CUNA_HOLE_FROM_BOTTOM), G.STUB_DIAMETER)
+    b.hole((pivot, G.CUNA_HOLE_FROM_BOTTOM), G.STUB_DIAMETER)
+    b.hole((link, G.LINK_HOLE_FROM_BOTTOM), G.LINK_HOLE_DIAMETER)
     # Variante superior: planchuela del perno del carro e imán
     b.poly([(plate_at - pw / 2, 0), (plate_at + pw / 2, 0), (plate_at + pw / 2, rise)], closed=False,
            ls="--", layer="REFERENCIA")
@@ -177,6 +190,7 @@ def cuna_brazos():
     b.dim((0, leg), (magnet, leg), "h", 22)
     b.dim((0, 0), (plate_at, 0), "h", -15)
     b.dim((pivot, 0), (pivot, G.CUNA_HOLE_FROM_BOTTOM), "v", 8)
+    b.dim((link, 0), (link, G.LINK_HOLE_FROM_BOTTOM), "v", 8)
     b.dim((plate_at + pw / 2, 0), (plate_at + pw / 2, rise), "v", 6)
     b.dim((D, 0), (D, leg), "v", 6)
     sh.text((b.P(0, 0)[0], b.P(0, leg)[1] + 33), "Brazo del husillo visto desde afuera", 7.5, bold=True)
@@ -202,8 +216,10 @@ def cuna_brazos():
     sh.text((60, 54), "Corte del perfil L %s × %s × %s: ala vertical afuera, ala horizontal adentro y abajo."
             % (fmt(leg), fmt(leg), fmt(t)), 6)
     notes(sh, NOTES_X, 120, [
-        "Agujeros Ø%s, centro a %s del borde de abajo del ala vertical (plantilla LI150-V3-P-06)." % (
+        "Muñón: agujero Ø%s, centro a %s del borde de abajo del ala vertical (plantilla LI150-V3-P-06)." % (
             fmt(G.STUB_DIAMETER), fmt(G.CUNA_HOLE_FROM_BOTTOM)),
+        "Tornillo de la varilla: agujero Ø%s, centro a %s del borde de abajo." % (
+            fmt(G.LINK_HOLE_DIAMETER), fmt(G.LINK_HOLE_FROM_BOTTOM)),
         "Distancias desde el extremo del fondo; el eje va en el centro del brazo.",
         "Planchuela y perno del carro: LI150-V3-04-03.",
         "Imán de los reed: %s × %s, canto contra el borde de arriba." % (fmt(G.REED_BODY[0]), fmt(G.REED_BODY[1])),
@@ -220,23 +236,26 @@ def varilla():
     v = View(sh, 30, 130)
     v.rect(0, 0, L, Wd, lw="contorno")
     for u in holes:
-        v.hole((u, Wd / 2), 8.0)
+        v.hole((u, Wd / 2), G.LINK_BEARING[1])
     v.line((-5, Wd / 2), (L + 5, Wd / 2), "eje", "-.", layer="EJES")
     v.dim((0, Wd), (holes[0], Wd), "h", 6)
     v.dim((0, Wd), (holes[1], Wd), "h", 12)
     v.dim((0, Wd), (holes[2], Wd), "h", 18)
     v.dim((0, 0), (L, 0), "h", -8)
     v.dim((L, 0), (L, Wd), "v", 8)
-    v.text((holes[0], Wd / 2), "3 × Ø8", 6, dy=-7, ha="center", va="top")
+    v.text((holes[0], Wd / 2), "3 × Ø%s a presión" % fmt(G.LINK_BEARING[1]), 6, dy=-16, ha="center", va="top")
     c = View(sh, 20 + L / 2 + 25, 130)
     c.fill_rect(0, 0, G.STEEL_THICKNESS, Wd)
     c.rect(0, 0, G.STEEL_THICKNESS, Wd, lw="contorno")
     c.dim((0, 0), (G.STEEL_THICKNESS, 0), "h", -6)
     notes(sh, 20, 95, [
         "Agujeros a %s entre centros: los ejes de las tres bandejas." % fmt(G.TRAY_AXIS_SPACING),
-        "Va en los pernos de la varilla de las tres cunas, del lado del husillo, a %s del lateral;" % fmt(
-            G.CHAMBER_WIDTH - G.LINKAGE_X),
-        "los pernos están a %s del eje de cada bandeja, hacia el fondo (LI150-V3-03-01)." % fmt(G.LINKAGE_ARM),
+        "En cada agujero, un rulemán 624 (%s × %s × %s) a presión, centrado en el espesor." % tuple(
+            fmt(x) for x in G.LINK_BEARING),
+        "Los rulemanes van en los tornillos M4 de las tres cunas, del lado del husillo; la cara de la",
+        "planchuela queda a %s del lateral. Tornillos a %s del eje de cada bandeja, hacia el fondo, y %s" % (
+            fmt(G.CHAMBER_WIDTH - G.LINKAGE_X - G.STEEL_THICKNESS), fmt(G.LINKAGE_ARM), fmt(G.LINK_Z_OFFSET)),
+        "más arriba (LI150-V3-03-01).",
     ])
     return sh
 
@@ -273,7 +292,7 @@ def carro():
     xs = [p for e in ents if e[0] == "line" for p in (e[1][0], e[2][0])]
     sh.text((v.P(min(xs), 0)[0], v.P(0, ry + 20)[1]), "Desarrollo (chapa plana)", 8, bold=True)
     rows = [("Agujero Ø10,5", "2", "tuerca T8 antijuego, en dos mitades"),
-            ("Agujero Ø3", "8", "autorroscantes 2,9 × 9,5 de la brida de la tuerca"),
+            ("Agujero Ø3,4", "8", "tornillos M3 × 12 con tuerca, de la brida de la tuerca"),
             ("Ranura de 8", "1", "perno del carro Ø%s (LI150-V3-04-03)" % fmt(G.CARRIAGE_PIN_DIAMETER))]
     y = table(sh, NOTES_X, 282, [(30, "l"), (10, "c"), (100, "l")], rows, ("Elemento", "Cant.", "Para"), rh=4.6)
     notes(sh, NOTES_X, y - 7, [
@@ -323,7 +342,9 @@ def piezas_rotacion():
     sh.text((110, 150), "2. Perno del carro", 7.5, bold=True)
     notes(sh, 110, 144, ["Barra de acero Ø%s (la ranura del carro mide 8); 1 u." % fmt(d),
                          "Soldado a la planchuela, con el centro a %s del" % fmt(rise),
-                         "borde de abajo de la cuna (%s sobre el eje)." % fmt(G.CARRIAGE_PIN_RISE)],
+                         "borde de abajo de la cuna (%s sobre el eje)." % fmt(G.CARRIAGE_PIN_RISE),
+                         "Del otro lado del carro: arandela plana M8 y",
+                         "arandela de retención a presión Ø8."],
           size=6, step=4.2)
     # 3. Taco de los reed
     L, B = G.REED_BODY[0], G.REED_BODY[1]
