@@ -24,7 +24,7 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 
 1. Colocar un KFL08 en cada muñón de la cuna.
 2. Presentar la cuna y atornillar los dos soportes a los laterales con tornillos para madera de 4 × 20 mm, con el centro del eje a **260 mm del fondo** y a **255, 375 y 495 mm del techo**.
-3. Colocar la varilla de vínculo en los pernos Ø8 de las tres cunas, soldados en el brazo del lado del husillo a 100 mm del eje, hacia el fondo.
+3. **Varilla de vínculo.** Clavar a presión un rulemán 624 en cada agujero de Ø13 mm de la varilla, centrado en su espesor. En el brazo del lado del husillo de cada cuna, a 100 mm del eje hacia el fondo, pasar un tornillo Allen M4 × 25 mm desde adentro, con la cabeza sobre el ala horizontal, y ajustarlo al ala con una tuerca M4. Calzar los rulemanes de la varilla en los tres tornillos y retener cada uno con una tuerca autofrenante M4. La varilla tiene que girar libre en los rulemanes.
 
 !!! note "Plantilla"
     Los agujeros de los laterales se marcan con las plantillas de perforación, para que los seis soportes queden alineados. Cada lateral tiene una plantilla superior, que se apoya contra el techo y el fondo, y una inferior, que se apoya contra el piso y el fondo.
@@ -45,7 +45,7 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 ### Husillo y motor
 
 1. **Montar el carro en el husillo.**
-    - Colocar las dos mitades de la tuerca antijuego, una en cada oreja del carro, y fijar cada brida con cuatro tornillos autorroscantes de 2,9 mm.
+    - Colocar las dos mitades de la tuerca antijuego, una en cada oreja del carro, y fijar cada brida con cuatro tornillos M3 × 12 mm con tuerca.
     - Enhebrar el carro sobre el husillo.
     - Ajustar la altura inicial, de la mitad del husillo hacia abajo.
 2. **Montar los soportes KP08 y el motor.**
@@ -65,7 +65,7 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 El alma del carro queda paralela al lateral, en el plano del husillo, con la ranura horizontal. El perno del carro va soldado a una planchuela de 10 mm, en el brazo del lado del husillo de la cuna superior, 40 mm sobre el eje y 180 mm hacia el fondo. El perno corre por la ranura: al subir y bajar el carro, las bandejas giran.
 
 1. Verificar que el carro suba y baje sin rozar el lateral.
-2. Colocar el perno de la planchuela de la cuna superior en la ranura.
+2. Colocar el perno de la planchuela de la cuna superior en la ranura y retenerlo del otro lado del carro con una arandela plana M8 y una arandela de retención a presión de 8 mm.
 
 ### Sensores y finales de carrera
 

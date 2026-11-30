@@ -21,7 +21,7 @@
     "excluidos": [],
     "camara": "iso",
     "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-    "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d"
+    "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47"
   },
   {
     "archivo": "husillo-kp08-acople.png",
@@ -34,7 +34,7 @@
     "excluidos": [],
     "camara": "iso",
     "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-    "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d"
+    "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47"
   },
   {
     "archivo": "corte-lateral.png",
@@ -62,7 +62,7 @@
     ],
     "camara": "side",
     "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-    "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d"
+    "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47"
   },
   {
     "archivo": "fuente-de-calor.png",
@@ -74,7 +74,7 @@
     ],
     "camara": "iso",
     "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-    "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d"
+    "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47"
   },
   {
     "archivo": "fuente-de-calor-inferior.png",
@@ -86,7 +86,7 @@
     ],
     "camara": "iso-below",
     "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-    "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d"
+    "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47"
   },
   {
     "archivo": "carro-y-finales-de-carrera.png",
@@ -101,6 +101,6 @@
     "excluidos": [],
     "camara": "iso",
     "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-    "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d"
+    "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47"
   }
 ]

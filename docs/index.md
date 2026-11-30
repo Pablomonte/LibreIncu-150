@@ -92,8 +92,8 @@ Medidas en mm. Las posiciones se toman dentro de la cámara: ancho desde un late
 | Separación vertical entre ejes | 120 |
 | Separación entre cuna y lateral | 20 del lado opuesto y 36 del lado del husillo |
 | Muñones de las cunas (largo total) | 22 del lado opuesto y 38 del lado del husillo; terminan a 1,2 del lateral |
-| Pernos de la varilla de vínculo | 100 del eje, hacia el fondo |
-| Varilla de vínculo | Planchuela 20 × 3,2 × 260 |
+| Tornillos de la varilla de vínculo | M4 × 25; 100 del eje hacia el fondo y 2,3 sobre el eje |
+| Varilla de vínculo | Planchuela 20 × 3,2 × 260 con 3 rulemanes 624 a presión |
 
 ### Rotación
 

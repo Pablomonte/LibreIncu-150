@@ -1,6 +1,6 @@
 {
   "fuente": "LibreIncu_Rediseno_Despiece.FCStd",
-  "sha256_fuente": "e0fe8cd26baf64f2f6fa92c50387fc10a56c6d0adf9bdf3635e779dc3540d27d",
+  "sha256_fuente": "c7a150cb52701865fed5cce9b4c0efd9770b3a5e7bf98574af2c5e3473f7de47",
   "unidades": "mm",
   "freecad": [
     "1",
@@ -43,6 +43,9 @@
         "bandeja_1_pieza_021",
         "bandeja_1_pieza_022",
         "cuna_brazo_bandeja_1_pieza_001",
+        "cuna_brazo_bandeja_1_pieza_002",
+        "cuna_brazo_bandeja_1_pieza_003",
+        "cuna_brazo_bandeja_1_pieza_004",
         "soporte_KL08_1_izquierda_pieza_001",
         "soporte_KL08_1_derecha_pieza_001",
         "eje_bandeja_2_pieza_001",
@@ -70,6 +73,9 @@
         "bandeja_2_pieza_021",
         "bandeja_2_pieza_022",
         "cuna_brazo_bandeja_2_pieza_001",
+        "cuna_brazo_bandeja_2_pieza_002",
+        "cuna_brazo_bandeja_2_pieza_003",
+        "cuna_brazo_bandeja_2_pieza_004",
         "soporte_KL08_2_izquierda_pieza_001",
         "soporte_KL08_2_derecha_pieza_001",
         "eje_bandeja_3_pieza_001",
@@ -98,6 +104,9 @@
         "bandeja_3_pieza_022",
         "cuna_brazo_bandeja_3_pieza_001",
         "cuna_brazo_bandeja_3_pieza_002",
+        "cuna_brazo_bandeja_3_pieza_003",
+        "cuna_brazo_bandeja_3_pieza_004",
+        "cuna_brazo_bandeja_3_pieza_005",
         "soporte_KL08_3_izquierda_pieza_001",
         "soporte_KL08_3_derecha_pieza_001",
         "husillo_8mm_400mm_pieza_001",
@@ -211,13 +220,10 @@
         "carro_plegado_corredera_perno_pieza_004",
         "dos_finales_de_carrera_pieza_001",
         "dos_finales_de_carrera_pieza_002",
-        "varilla_tres_bujes_tres_pernos_pieza_001",
-        "varilla_tres_bujes_tres_pernos_pieza_002",
-        "varilla_tres_bujes_tres_pernos_pieza_003",
-        "varilla_tres_bujes_tres_pernos_pieza_004",
-        "varilla_tres_bujes_tres_pernos_pieza_005",
-        "varilla_tres_bujes_tres_pernos_pieza_006",
-        "varilla_tres_bujes_tres_pernos_pieza_007",
+        "varilla_de_vinculo_pieza_001",
+        "varilla_de_vinculo_pieza_002",
+        "varilla_de_vinculo_pieza_003",
+        "varilla_de_vinculo_pieza_004",
         "plenum_superior_ventilador_pieza_001",
         "plenum_superior_ventilador_pieza_002",
         "deflector_inferior_bandejas_0p5mm_pieza_001",
@@ -253,8 +259,8 @@
         "fc_soporte_nacedora_2"
       ],
       "original": {
-        "solidos": 242,
-        "volumen_mm3": 61617264.77302758,
+        "solidos": 248,
+        "volumen_mm3": 61608290.47479457,
         "limites_mm": [
           -18.0,
           -18.0,
@@ -265,8 +271,8 @@
         ]
       },
       "step_reimportado": {
-        "solidos": 242,
-        "volumen_mm3": 61617261.707416646,
+        "solidos": 248,
+        "volumen_mm3": 61608287.49629757,
         "limites_mm": [
           -18.0,
           -18.0,
@@ -1119,7 +1125,7 @@
           "objeto": "cuna_brazo_bandeja_1_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840894,
+            "volumen_mm3": 84930.12027058838,
             "limites_mm": [
               20.0,
               60.0,
@@ -1131,7 +1137,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840797,
+            "volumen_mm3": 84930.12027058733,
             "limites_mm": [
               20.0,
               60.0,
@@ -1139,6 +1145,87 @@
               428.0,
               460.0,
               484.5
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_1_pieza_002",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848795,
+            "limites_mm": [
+              420.8,
+              156.5,
+              477.8,
+              449.8,
+              163.5,
+              484.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848795,
+            "limites_mm": [
+              420.8,
+              156.5,
+              477.8,
+              449.8,
+              163.5,
+              484.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_1_pieza_003",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745081,
+            "limites_mm": [
+              428.0,
+              155.9585481156726,
+              477.8,
+              431.2000000000001,
+              164.0414518843274,
+              484.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745252,
+            "limites_mm": [
+              428.0,
+              155.95854811566647,
+              477.8,
+              431.2,
+              164.04145188432352,
+              484.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_1_pieza_004",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539187,
+            "limites_mm": [
+              436.2,
+              155.9585481156726,
+              477.8,
+              441.2,
+              164.0414518843274,
+              484.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539508,
+            "limites_mm": [
+              436.2,
+              155.95854811566647,
+              477.8,
+              441.2,
+              164.04145188432352,
+              484.8
             ]
           }
         },
@@ -1848,7 +1935,7 @@
           "objeto": "cuna_brazo_bandeja_2_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840905,
+            "volumen_mm3": 84930.12027058838,
             "limites_mm": [
               20.0,
               60.0,
@@ -1860,7 +1947,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840858,
+            "volumen_mm3": 84930.120270588,
             "limites_mm": [
               20.0,
               60.0,
@@ -1868,6 +1955,87 @@
               428.0,
               460.0,
               604.5
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_2_pieza_002",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              597.8,
+              449.8,
+              163.5,
+              604.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              597.8,
+              449.8,
+              163.5,
+              604.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_2_pieza_003",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745097,
+            "limites_mm": [
+              428.0,
+              155.9585481156726,
+              597.8,
+              431.2000000000001,
+              164.0414518843274,
+              604.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745267,
+            "limites_mm": [
+              428.0,
+              155.95854811566647,
+              597.8,
+              431.2,
+              164.04145188432352,
+              604.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_2_pieza_004",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539213,
+            "limites_mm": [
+              436.2,
+              155.9585481156726,
+              597.8,
+              441.2,
+              164.0414518843274,
+              604.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539537,
+            "limites_mm": [
+              436.2,
+              155.95854811566647,
+              597.8,
+              441.2,
+              164.04145188432352,
+              604.8
             ]
           }
         },
@@ -2577,7 +2745,7 @@
           "objeto": "cuna_brazo_bandeja_3_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 86384.74707455267,
+            "volumen_mm3": 86479.78397673294,
             "limites_mm": [
               20.0,
               60.0,
@@ -2589,7 +2757,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 86384.74707455227,
+            "volumen_mm3": 86479.7839767319,
             "limites_mm": [
               20.0,
               60.0,
@@ -2624,6 +2792,87 @@
               437.0,
               218.5,
               724.5
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_3_pieza_003",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              717.8,
+              449.8,
+              163.5,
+              724.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              717.8,
+              449.8,
+              163.5,
+              724.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_3_pieza_004",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745097,
+            "limites_mm": [
+              428.0,
+              155.9585481156726,
+              717.8,
+              431.2000000000001,
+              164.0414518843274,
+              724.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745267,
+            "limites_mm": [
+              428.0,
+              155.95854811566647,
+              717.8,
+              431.2,
+              164.04145188432352,
+              724.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_3_pieza_005",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539216,
+            "limites_mm": [
+              436.2,
+              155.9585481156726,
+              717.8,
+              441.2,
+              164.0414518843274,
+              724.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539537,
+            "limites_mm": [
+              436.2,
+              155.95854811566647,
+              717.8,
+              441.2,
+              164.04145188432352,
+              724.8
             ]
           }
         },
@@ -5520,7 +5769,7 @@
           "objeto": "carro_plegado_corredera_perno_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 6306.564800662154,
+            "volumen_mm3": 6255.092946621801,
             "limites_mm": [
               437.99778573541465,
               23.253903986720147,
@@ -5532,7 +5781,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 6306.564805210735,
+            "volumen_mm3": 6255.09295117966,
             "limites_mm": [
               437.997785735415,
               23.253903986719997,
@@ -5679,191 +5928,110 @@
           }
         },
         {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_001",
+          "objeto": "varilla_de_vinculo_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 16157.451368408549,
+            "volumen_mm3": 15365.77001970392,
             "limites_mm": [
-              434.0,
+              432.09999999999997,
               150.0,
-              469.0,
-              437.2,
+              471.3,
+              435.29999999999995,
               170.0,
-              729.0
+              731.3
             ]
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 16157.45136840855,
+            "volumen_mm3": 15365.77001970392,
             "limites_mm": [
-              434.0,
+              432.1,
               150.0,
-              469.0,
-              437.2,
+              471.3,
+              435.3,
               170.0,
-              729.0
+              731.3
             ]
           }
         },
         {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_002",
+          "objeto": "varilla_de_vinculo_pieza_002",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 2450.442269800035,
+            "volumen_mm3": 600.8295949990484,
             "limites_mm": [
-              434.0,
-              151.0,
-              470.0,
-              446.0,
-              169.0,
-              488.0
+              431.2,
+              153.5,
+              474.8,
+              436.2,
+              166.5,
+              487.8
             ]
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 2450.442269800035,
+            "volumen_mm3": 600.8295949990484,
             "limites_mm": [
-              434.0,
-              151.0,
-              470.0,
-              446.0,
-              169.0,
-              488.0
+              431.2,
+              153.5,
+              474.8,
+              436.2,
+              166.5,
+              487.8
             ]
           }
         },
         {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_003",
+          "objeto": "varilla_de_vinculo_pieza_003",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 1668.8140175868991,
+            "volumen_mm3": 600.8295949990487,
             "limites_mm": [
-              424.8,
-              156.0,
-              475.0,
-              458.0,
-              164.0,
-              483.0
+              431.2,
+              153.5,
+              594.8,
+              436.2,
+              166.5,
+              607.8
             ]
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 1668.8140175868982,
+            "volumen_mm3": 600.8295949990487,
             "limites_mm": [
-              424.8,
-              156.0,
-              475.0,
-              458.0,
-              164.0,
-              483.0
+              431.2,
+              153.5,
+              594.8,
+              436.2,
+              166.5,
+              607.8
             ]
           }
         },
         {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_004",
+          "objeto": "varilla_de_vinculo_pieza_004",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 2450.442269800039,
+            "volumen_mm3": 600.8295949990487,
             "limites_mm": [
-              434.0,
-              151.0,
-              590.0,
-              446.0,
-              169.0,
-              608.0
+              431.2,
+              153.5,
+              714.8,
+              436.2,
+              166.5,
+              727.8
             ]
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 2450.442269800039,
+            "volumen_mm3": 600.8295949990487,
             "limites_mm": [
-              434.0,
-              151.0,
-              590.0,
-              446.0,
-              169.0,
-              608.0
-            ]
-          }
-        },
-        {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_005",
-          "global": {
-            "solidos": 1,
-            "volumen_mm3": 1668.8140175868996,
-            "limites_mm": [
-              424.8,
-              156.0,
-              595.0,
-              458.0,
-              164.0,
-              603.0
-            ]
-          },
-          "step_reimportado": {
-            "solidos": 1,
-            "volumen_mm3": 1668.8140175868991,
-            "limites_mm": [
-              424.8,
-              156.0,
-              595.0,
-              458.0,
-              164.0,
-              603.0
-            ]
-          }
-        },
-        {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_006",
-          "global": {
-            "solidos": 1,
-            "volumen_mm3": 2450.442269800039,
-            "limites_mm": [
-              434.0,
-              151.0,
-              710.0,
-              446.0,
-              169.0,
-              728.0
-            ]
-          },
-          "step_reimportado": {
-            "solidos": 1,
-            "volumen_mm3": 2450.442269800039,
-            "limites_mm": [
-              434.0,
-              151.0,
-              710.0,
-              446.0,
-              169.0,
-              728.0
-            ]
-          }
-        },
-        {
-          "objeto": "varilla_tres_bujes_tres_pernos_pieza_007",
-          "global": {
-            "solidos": 1,
-            "volumen_mm3": 1668.8140175868996,
-            "limites_mm": [
-              424.8,
-              156.0,
-              715.0,
-              458.0,
-              164.0,
-              723.0
-            ]
-          },
-          "step_reimportado": {
-            "solidos": 1,
-            "volumen_mm3": 1668.8140175868991,
-            "limites_mm": [
-              424.8,
-              156.0,
-              715.0,
-              458.0,
-              164.0,
-              723.0
+              431.2,
+              153.5,
+              714.8,
+              436.2,
+              166.5,
+              727.8
             ]
           }
         },
@@ -6822,7 +6990,7 @@
           }
         }
       ],
-      "sha256_step": "118d2e7e522c9ddb7bdaffc18b201ec0357864b3afc9d1b49bc69d922144dba3"
+      "sha256_step": "635be80a953fa447eae61d484ac736942957cd9c24847043ca08ede3cb9b46ab"
     },
     {
       "archivo": "bandejas-y-soportes.step",
@@ -6852,6 +7020,9 @@
         "bandeja_1_pieza_021",
         "bandeja_1_pieza_022",
         "cuna_brazo_bandeja_1_pieza_001",
+        "cuna_brazo_bandeja_1_pieza_002",
+        "cuna_brazo_bandeja_1_pieza_003",
+        "cuna_brazo_bandeja_1_pieza_004",
         "soporte_KL08_1_izquierda_pieza_001",
         "soporte_KL08_1_derecha_pieza_001",
         "eje_bandeja_2_pieza_001",
@@ -6879,6 +7050,9 @@
         "bandeja_2_pieza_021",
         "bandeja_2_pieza_022",
         "cuna_brazo_bandeja_2_pieza_001",
+        "cuna_brazo_bandeja_2_pieza_002",
+        "cuna_brazo_bandeja_2_pieza_003",
+        "cuna_brazo_bandeja_2_pieza_004",
         "soporte_KL08_2_izquierda_pieza_001",
         "soporte_KL08_2_derecha_pieza_001",
         "eje_bandeja_3_pieza_001",
@@ -6907,12 +7081,15 @@
         "bandeja_3_pieza_022",
         "cuna_brazo_bandeja_3_pieza_001",
         "cuna_brazo_bandeja_3_pieza_002",
+        "cuna_brazo_bandeja_3_pieza_003",
+        "cuna_brazo_bandeja_3_pieza_004",
+        "cuna_brazo_bandeja_3_pieza_005",
         "soporte_KL08_3_izquierda_pieza_001",
         "soporte_KL08_3_derecha_pieza_001"
       ],
       "original": {
-        "solidos": 82,
-        "volumen_mm3": 469674.7622463952,
+        "solidos": 91,
+        "volumen_mm3": 472098.93917369784,
         "limites_mm": [
           0.0,
           58.0,
@@ -6923,8 +7100,8 @@
         ]
       },
       "step_reimportado": {
-        "solidos": 82,
-        "volumen_mm3": 469674.7622463753,
+        "solidos": 91,
+        "volumen_mm3": 472098.9391736779,
         "limites_mm": [
           0.0,
           58.0,
@@ -7588,7 +7765,7 @@
           "objeto": "cuna_brazo_bandeja_1_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840894,
+            "volumen_mm3": 84930.12027058838,
             "limites_mm": [
               20.0,
               60.0,
@@ -7600,7 +7777,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840797,
+            "volumen_mm3": 84930.12027058733,
             "limites_mm": [
               20.0,
               60.0,
@@ -7608,6 +7785,87 @@
               428.0,
               460.0,
               484.5
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_1_pieza_002",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848795,
+            "limites_mm": [
+              420.8,
+              156.5,
+              477.8,
+              449.8,
+              163.5,
+              484.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848795,
+            "limites_mm": [
+              420.8,
+              156.5,
+              477.8,
+              449.8,
+              163.5,
+              484.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_1_pieza_003",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745081,
+            "limites_mm": [
+              428.0,
+              155.9585481156726,
+              477.8,
+              431.2000000000001,
+              164.0414518843274,
+              484.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745252,
+            "limites_mm": [
+              428.0,
+              155.95854811566647,
+              477.8,
+              431.2,
+              164.04145188432352,
+              484.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_1_pieza_004",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539187,
+            "limites_mm": [
+              436.2,
+              155.9585481156726,
+              477.8,
+              441.2,
+              164.0414518843274,
+              484.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539508,
+            "limites_mm": [
+              436.2,
+              155.95854811566647,
+              477.8,
+              441.2,
+              164.04145188432352,
+              484.8
             ]
           }
         },
@@ -8317,7 +8575,7 @@
           "objeto": "cuna_brazo_bandeja_2_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840905,
+            "volumen_mm3": 84930.12027058838,
             "limites_mm": [
               20.0,
               60.0,
@@ -8329,7 +8587,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 84835.08336840858,
+            "volumen_mm3": 84930.120270588,
             "limites_mm": [
               20.0,
               60.0,
@@ -8337,6 +8595,87 @@
               428.0,
               460.0,
               604.5
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_2_pieza_002",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              597.8,
+              449.8,
+              163.5,
+              604.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              597.8,
+              449.8,
+              163.5,
+              604.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_2_pieza_003",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745097,
+            "limites_mm": [
+              428.0,
+              155.9585481156726,
+              597.8,
+              431.2000000000001,
+              164.0414518843274,
+              604.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745267,
+            "limites_mm": [
+              428.0,
+              155.95854811566647,
+              597.8,
+              431.2,
+              164.04145188432352,
+              604.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_2_pieza_004",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539213,
+            "limites_mm": [
+              436.2,
+              155.9585481156726,
+              597.8,
+              441.2,
+              164.0414518843274,
+              604.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539537,
+            "limites_mm": [
+              436.2,
+              155.95854811566647,
+              597.8,
+              441.2,
+              164.04145188432352,
+              604.8
             ]
           }
         },
@@ -9046,7 +9385,7 @@
           "objeto": "cuna_brazo_bandeja_3_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 86384.74707455267,
+            "volumen_mm3": 86479.78397673294,
             "limites_mm": [
               20.0,
               60.0,
@@ -9058,7 +9397,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 86384.74707455227,
+            "volumen_mm3": 86479.7839767319,
             "limites_mm": [
               20.0,
               60.0,
@@ -9093,6 +9432,87 @@
               437.0,
               218.5,
               724.5
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_3_pieza_003",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              717.8,
+              449.8,
+              163.5,
+              724.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 468.0973053848779,
+            "limites_mm": [
+              420.8,
+              156.5,
+              717.8,
+              449.8,
+              163.5,
+              724.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_3_pieza_004",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745097,
+            "limites_mm": [
+              428.0,
+              155.9585481156726,
+              717.8,
+              431.2000000000001,
+              164.0414518843274,
+              724.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 95.58039734745267,
+            "limites_mm": [
+              428.0,
+              155.95854811566647,
+              717.8,
+              431.2,
+              164.04145188432352,
+              724.8
+            ]
+          }
+        },
+        {
+          "objeto": "cuna_brazo_bandeja_3_pieza_005",
+          "global": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539216,
+            "limites_mm": [
+              436.2,
+              155.9585481156726,
+              717.8,
+              441.2,
+              164.0414518843274,
+              724.8
+            ]
+          },
+          "step_reimportado": {
+            "solidos": 1,
+            "volumen_mm3": 149.34437085539537,
+            "limites_mm": [
+              436.2,
+              155.95854811566647,
+              717.8,
+              441.2,
+              164.04145188432352,
+              724.8
             ]
           }
         },
@@ -9151,7 +9571,7 @@
           }
         }
       ],
-      "sha256_step": "f37fcb28c43c3aec99b3dc6781c5056ad49cff4f747ab7a0c6dfce4474597900"
+      "sha256_step": "529daf0011c094b216fb3b4b8d7f6ab17609e982c23f88a2ae75f5a0e9ac81d6"
     },
     {
       "archivo": "husillo-kp08-acople.step",
@@ -12124,7 +12544,7 @@
           }
         }
       ],
-      "sha256_step": "1a09dec776aef8ee5946f5c105bc20dd23592cb6e6acd07c0ae5621fab2f56bb"
+      "sha256_step": "cc9b097239d1f6630dbe83a1a089c4dc9941eea4a752ceecb9025948149906ce"
     },
     {
       "archivo": "deflector.step",
@@ -12418,7 +12838,7 @@
           "diferencia_volumen_interseccion_mm3": 0.0
         }
       ],
-      "sha256_step": "8cd6f5ec174fa2a21fcf0947171e6c8df6cc45ace644a995d8ed042a9ed6dea5"
+      "sha256_step": "412b1c9c7e3d103c7623c65b8b7c8c3513ebb80cea54e459c57934cc3ce918a8"
     },
     {
       "archivo": "fuente-de-calor.step",
@@ -12813,7 +13233,7 @@
           }
         }
       ],
-      "sha256_step": "49915d29a99de7b7644f7606c748946c8f8a2ebd76f7901f620ca6b2635b3a03"
+      "sha256_step": "ddb03b3fb75aeffc5ac8af778756d1aa76099413cc859db4544d8080ce980c80"
     },
     {
       "archivo": "carro-y-finales-de-carrera.step",
@@ -12831,7 +13251,7 @@
       ],
       "original": {
         "solidos": 10,
-        "volumen_mm3": 34215.50866134091,
+        "volumen_mm3": 34164.03680730149,
         "limites_mm": [
           431.2,
           0.5,
@@ -12843,7 +13263,7 @@
       },
       "step_reimportado": {
         "solidos": 10,
-        "volumen_mm3": 34215.508664573616,
+        "volumen_mm3": 34164.03681054128,
         "limites_mm": [
           431.2,
           0.5,
@@ -12859,7 +13279,7 @@
           "objeto": "carro_plegado_corredera_perno_pieza_001",
           "global": {
             "solidos": 1,
-            "volumen_mm3": 6306.564800662154,
+            "volumen_mm3": 6255.092946621801,
             "limites_mm": [
               437.99778573541465,
               23.253903986720147,
@@ -12871,7 +13291,7 @@
           },
           "step_reimportado": {
             "solidos": 1,
-            "volumen_mm3": 6306.5648052107135,
+            "volumen_mm3": 6255.0929511796385,
             "limites_mm": [
               437.997785735415,
               23.253903986719997,
@@ -13126,7 +13546,7 @@
           }
         }
       ],
-      "sha256_step": "29c8d5882c387961921f52fc15910a67b4efb7bc2b46893857bdddf905dae9ca"
+      "sha256_step": "b4c718c3827d3d6e8f3683a65f4546f259c09968a8674b82c78ba409a8c7ba50"
     }
   ]
 }

@@ -39,7 +39,7 @@ Las medidas generales del mueble (exterior, cámara y cajón) están en [Dimensi
 | Soportes de la bandeja nacedora | 2 | Perfil L 20 × 20 × 3,2 | 420 | [Fuente de calor](montaje-mecanico.md#fuente-de-calor) |
 | Perfiles L de la budinera | 2 | Perfil L 20 × 20 × 2 | 462: 1 de juego contra cada lateral, para sacar la budinera | [Fuente de calor](montaje-mecanico.md#fuente-de-calor) |
 | Muñones de las cunas | 6 | Barra de acero Ø8 | 3 de 22 (lado opuesto) y 3 de 38 (lado del husillo) | [Bandejas](montaje-mecanico.md#bandejas) |
-| Varilla de vínculo | 1 | Planchuela 20 × 3,2 | 260 | 3 agujeros Ø8 |
+| Varilla de vínculo | 1 | Planchuela 20 × 3,2 | 260 | 3 agujeros Ø13 para los rulemanes 624, a presión |
 
 ## Deflector
 
@@ -105,7 +105,7 @@ La contraplaca aprieta la resistencia contra el fondo de la budinera. Es una U c
 
 ## Carro
 
-El carro usa la chapa original de 3,2 mm, sin cambiar sus medidas ([`carro_portatuercas_corredera-Body.dxf`](cad/carro_portatuercas_corredera-Body.dxf)). Lleva una ranura horizontal para el perno de la bandeja y dos orejas para las mitades de la tuerca antijuego: cada oreja tiene un agujero de Ø10,5 mm para el cuerpo de la tuerca y cuatro de Ø3 mm para los tornillos de 2,9 mm de su brida.
+El carro usa la chapa original de 3,2 mm, sin cambiar sus medidas ([`carro_portatuercas_corredera-Body.dxf`](cad/carro_portatuercas_corredera-Body.dxf)). Lleva una ranura horizontal para el perno de la bandeja y dos orejas para las mitades de la tuerca antijuego: cada oreja tiene un agujero de Ø10,5 mm para el cuerpo de la tuerca y cuatro de Ø3,4 mm para los tornillos M3 de su brida.
 
 ![Desarrollo del carro con la ranura del perno, las orejas de la tuerca y las zonas de torsión y plegado](img/cad/desarrollo-carro.png){ width=420 }
 

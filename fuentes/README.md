@@ -83,6 +83,8 @@ Antes de publicar cambios del exportador, ejecutar `python scripts/test_export_m
 - Ventilador: corrido 11 mm del centro de la chapa hacia su borde bajo, para que no toque el techo.
 - Caja de bomba y electroválvula: desagote afuera, por el fondo.
 - Utilizar vistas CAD para la disposición general y fotos reales para los detalles que el CAD no muestra.
+- Varilla de vínculo: un rulemán 624 a presión en cada agujero de la planchuela, sobre un tornillo M4 × 25 ajustado a la cuna con tuerca y retenido con una tuerca autofrenante.
+- Carro: la tuerca T8 va con tornillos M3 y tuerca; el perno del carro se retiene con una arandela plana M8 y una arandela de retención a presión.
 - Bomba y electroválvula: puente H BTS7960 (IBT-2) en un solo sentido, Hum/GPIO 17 a RPWM, activo en alto; la electroválvula va en paralelo con la bomba. El firmware correspondiente es la rama `humidifier-active-high` de Proyecto-Incubadora (`HUMID_ON = 1`).
 
 ## Criterios de corrección
