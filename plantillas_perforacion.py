@@ -2,7 +2,7 @@
 
 Laterales: KFL08, KP08, finales de carrera, reed, chapa del ventilador (parte
 superior, contra techo y fondo) y soportes de la nacedora y deflector (parte
-inferior, contra piso y fondo). Cunas: muñones, pernos e imán de los reed.
+inferior, contra piso y fondo). Cunas: muñones, tornillos de la varilla e imán de los reed.
 
 Toma las cotas de LibreIncu_Rediseno_Despiece.py (sin FreeCAD) y escribe en
 plantillas/ un PDF a escala 1:1, el mismo dibujo en mosaico A4 y un DXF por
@@ -38,19 +38,21 @@ for _name in ("FreeCAD", "Part"):  # solo se leen constantes del generador
 import LibreIncu_Rediseno_Despiece as G  # noqa: E402
 import fuente_calor  # noqa: E402
 
-VERSION = "v2"
+VERSION = "v3"
 FECHA = datetime.date.today().strftime("%d/%m/%Y")
 MM = 1 / 25.4
 
-# Cunas: los muñones del eje y los pernos de la varilla son la misma pieza (barra
-# Ø8 cortada y soldada, sale 30 mm); pasan por el ala vertical del brazo, casi en
-# el borde inferior. El perno del carro va soldado en una planchuela.
+# Cunas: los muñones del eje son barra Ø8 cortada y soldada, que pasa por el ala
+# vertical del brazo, casi en el borde inferior. La varilla va en un tornillo M4
+# ajustado al ala con tuerca; su agujero queda más alto para que la cabeza apoye
+# sobre el ala horizontal. El perno del carro va soldado en una planchuela.
 CUNA_HOLE_FROM_TOP = G.CUNA_LEG - G.CUNA_HOLE_FROM_BOTTOM  # centro del agujero bajo el borde superior
 CUNA_HOLE_D = G.STUB_DIAMETER
+LINK_HOLE_FROM_TOP = G.CUNA_LEG - G.LINK_HOLE_FROM_BOTTOM
 CUNA_BACK = G.PIVOT_Y - G.CUNA_DEPTH / 2  # cara exterior del travesaño del fondo
-CUNA_HOLES = (  # (distancia desde el extremo del fondo, rótulo, solo en)
-    (G.LINKAGE_Y - CUNA_BACK, "Perno de la varilla", "las 3 cunas"),
-    (G.PIVOT_Y - CUNA_BACK, "Muñón del eje", "las 3 cunas"),
+CUNA_HOLES = (  # (distancia desde el extremo del fondo, rótulo, solo en, Ø, centro bajo el borde superior)
+    (G.LINKAGE_Y - CUNA_BACK, "Tornillo de la varilla", "las 3 cunas", G.LINK_HOLE_DIAMETER, LINK_HOLE_FROM_TOP),
+    (G.PIVOT_Y - CUNA_BACK, "Muñón del eje", "las 3 cunas", CUNA_HOLE_D, CUNA_HOLE_FROM_TOP),
 )
 CARRO_PLATE_AT = G.PIVOT_Y - G.CARRIAGE_PIN_RADIUS - CUNA_BACK  # centro de la planchuela del perno del carro
 
@@ -579,9 +581,9 @@ def cunas():
         sh.text((x0 + 160, top + 1.5), "borde superior del ala: apoyar aquí", 5, va="bottom")
         sh.text((x0 + 160, top - prof - 2), "borde inferior del ala (%s mm)" % fmt(prof), 5, va="top")
         sh.text((x0, top - prof - 15), note, 5.5, va="top")
-        for d, name, where in holes:
-            c = Q(d, CUNA_HOLE_FROM_TOP)
-            sh.hole(c, CUNA_HOLE_D)
+        for d, name, where, dia, from_top in holes:
+            c = Q(d, from_top)
+            sh.hole(c, dia)
             sh.text((c[0], top + 3.5), "%s · %s mm" % (name, fmt(d)), 5.5, ha="center", va="bottom")
             sh.text((c[0], top - prof - 3), where, 5, ha="center", va="top")
         if len(holes) > 1:  # planchuela del perno del carro, solo en la cuna superior
@@ -605,12 +607,16 @@ def cunas():
     sh.text((tx, 60), "LibreIncu v3 · Plantilla de perforación", 7, bold=True)
     sh.text((tx, 54), sh.title, 8, bold=True)
     for i, s in enumerate((
-        "Agujeros Ø%s, centro a %s mm del borde inferior del ala (%s del superior)."
+        "Muñón: agujero Ø%s, centro a %s mm del borde inferior del ala (%s del superior)."
         % (fmt(CUNA_HOLE_D), fmt(G.CUNA_HOLE_FROM_BOTTOM), fmt(CUNA_HOLE_FROM_TOP)),
+        "Tornillo de la varilla: agujero Ø%s, centro a %s mm del borde inferior (%s del superior)."
+        % (fmt(G.LINK_HOLE_DIAMETER), fmt(G.LINK_HOLE_FROM_BOTTOM), fmt(LINK_HOLE_FROM_TOP)),
         "Muñones: barra Ø8 soldada, de %s mm del lado del husillo y %s mm del lado opuesto (largo total,"
         % (fmt(G.STUB_LENGTHS["derecha"]), fmt(G.STUB_LENGTHS["izquierda"])),
-        "con los %s del ala); terminan dentro del KFL08, a %s del lateral. Perno de la varilla: sale %s mm."
-        % (fmt(G.STEEL_THICKNESS), fmt(G.stub_end_gap("derecha")), fmt(G.LINK_PIN_OUT)),
+        "con los %s del ala); terminan dentro del KFL08, a %s del lateral."
+        % (fmt(G.STEEL_THICKNESS), fmt(G.stub_end_gap("derecha"))),
+        "Varilla: tornillo M4 × %s con la cabeza adentro de la cuna, ajustado al ala con tuerca."
+        % fmt(G.LINK_SCREW[1]),
         "Perno del carro: soldado a una planchuela de %s × %s que lo sube %s mm sobre los agujeros."
         % (fmt(G.CARRIAGE_PLATE[0]), fmt(G.CARRIAGE_PLATE[1]), fmt(G.CARRIAGE_PIN_RISE)),
         "Distancias desde el extremo, brazo de %s mm." % fmt(G.CUNA_DEPTH),
