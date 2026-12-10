@@ -17,12 +17,12 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |---|---:|
 | [Carcasa](#carcasa) | 24 |
 | [Estructura y bandejas](#estructura-y-bandejas) | 10 |
-| [Rotación](#rotacion) | 14 |
-| [Aire](#aire) | 4 |
+| [Rotación](#rotacion) | 13 |
+| [Aire](#aire) | 3 |
 | [Calor y humedad](#calor-y-humedad) | 22 |
-| [Tablero eléctrico](#tablero-electrico) | 22 |
+| [Tablero eléctrico](#tablero-electrico) | 23 |
 | [Tornillería](#tornilleria) | 16 |
-| **Total** | **112** (7 a definir) |
+| **Total** | **111** (6 a definir) |
 
 ## Carcasa
 
@@ -49,7 +49,7 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 2,9 m | Burlete autoadhesivo doble tipo D 18 mm | 2 x 464 + 2 x 974 (marco de la cámara) |
 |   | 16 u | Tarugo 8 x 40 mm | 6 laterales-tapa inferior, 6 laterales-techo, 2 laterales-frente del cajón, 2 frente-techo |
 |   | 18 u | Tornillo para madera 4 x 40 (fondo) | Cabeza fresada; 6 por lateral, 3 en la tapa inferior y 3 en el techo; avellanado Ø8,5 x 90° en el fondo y pre-agujero Ø3 x 25 en el canto |
-|   | 1 u | Ventana vertical |  |
+|   | 28 u | Tornillo para madera 3,5 x 16 cabeza fresada (bisagras y cierre) | Bisagras ficha: 3 por hoja, 6 por bisagra, 4 bisagras (24); cierre de tracción (4) |
 |   | **a definir** | Pintura |  |
 |   | **a definir** | Sellador y pegamento | Sin siliconas acéticas cerca de la fuente de calor |
 
@@ -85,7 +85,6 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 1 u | Planchuela del perno del carro | Planchuela 10 x 3,2 [S], 49,5 mm con punta redondeada; soldada al brazo del husillo de la cuna superior, con el perno 40 mm sobre el eje |
 |   | 1 u | Varilla de vínculo | Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø13 con los rulemanes 624 a presión |
 |   | 3 u | Rulemán 624 (4 x 13 x 5) | Uno por bandeja, a presión en la varilla, sobre el tornillo M4 del brazo |
-|   | 1 u | Riel DIN 35 mm / chapa soporte motor | Riel DIN 1 m |
 
 ## Aire
 
@@ -94,7 +93,6 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 1 u | Turbina / ventilador 6" 220 V con rulemán |  |
 |   | 1 u | Chapa soporte del ventilador (plenum superior) | Chapa 0,5 mm, 494 x 227: 464 de ancho más pestañas de 15 mm plegadas hacia arriba; inclinada 41° |
 |   | 1 u | Deflector inferior de bandejas | Aluminio 0,5 mm; desarrollo 494 x 215 (paños 115 / 60 / 40, lengüetas de 15); pliegues 50° y 20°; DXF Deflector_Aire.dxf |
-|   | **a definir** | L para el ventilador |  |
 
 ## Calor y humedad
 
@@ -135,6 +133,7 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 1 u | Térmica 5 A | Riel DIN |
 |   | 2 u | Térmica 1 A | Riel DIN |
 |   | 1 u | Bornera de neutros riel DIN |  |
+|   | 1 u | Riel DIN 35 mm (1 m) | Para el disyuntor, las térmicas y la bornera de neutros, en la caja del tablero |
 |   | 1 u | PCB Olivia |  |
 |   | 1 pack | Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10) | Bornes 220 V de la placa |
 |   | 1 u | Fuente switching 12 V 10 A |  |
