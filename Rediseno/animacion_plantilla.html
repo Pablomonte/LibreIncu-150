@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volteo de bandejas LibreIncu</title>
+<style>
+  :root {
+    --bg: #eef1f4; --panel: #ffffffee; --ink: #1b2430; --muted: #5b6776;
+    --line: #cfd6de; --accent: #1f6feb; --warn: #b4540a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12171d; --panel: #1b222bee; --ink: #e6ebf1; --muted: #9aa7b6;
+      --line: #313b47; --accent: #6aa5ff; --warn: #f0a35a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12171d; --panel: #1b222bee; --ink: #e6ebf1; --muted: #9aa7b6;
+    --line: #313b47; --accent: #6aa5ff; --warn: #f0a35a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  #panel {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    backdrop-filter: blur(6px);
+  }
+  #top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  h1 { font-size: 15px; margin: 0; flex: 1 1 180px; }
+  button, select {
+    font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 96px; }
+  label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+  #slider { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  #theta { flex: 1; min-width: 0; accent-color: var(--accent); }
+  #readout { font-variant-numeric: tabular-nums; min-width: 172px; text-align: right; }
+  #limit { margin: 6px 0 0; color: var(--muted); font-size: 13px; min-height: 18px; }
+  #limit.hit { color: var(--warn); }
+  #hint { position: fixed; top: 12px; left: 16px; color: var(--muted); font-size: 13px; }
+  #error { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; }
+  #full { display: none; color: var(--accent); font-size: 13px; text-decoration: none; }
+  /* ?embebido: dentro de otra página (inicio del manual). Sin velocidad, panel compacto,
+     la rueda solo acerca con Ctrl y el gesto vertical desplaza la página. */
+  body.embebido { font-size: 13px; }
+  body.embebido #view { touch-action: pan-y; }
+  body.embebido #panel { left: 10px; right: 10px; bottom: 10px; padding: 8px 10px; border-radius: 10px; }
+  body.embebido #panel h1, body.embebido #speedLabel { display: none; }
+  body.embebido button { padding: 4px 9px; }
+  body.embebido #slider { margin-top: 6px; }
+  body.embebido #readout { min-width: 150px; }
+  body.embebido #limit { font-size: 12px; margin-top: 4px; }
+  body.embebido #hint { top: 8px; left: 10px; font-size: 12px; }
+  body.embebido #full { display: inline; margin-left: auto; }
+  body.embebido #play, body.embebido #viewAll, body.embebido #viewCarriage,
+  body.embebido #slider, body.embebido #limit { display: none; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="hint">Arrastrar: girar · Rueda o pellizco: acercar · Botón derecho: desplazar</div>
+<div id="panel">
+  <div id="top">
+    <h1>Volteo de bandejas</h1>
+    <button id="play" class="primary">Pausar</button>
+    <label id="speedLabel">Velocidad
+      <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </label>
+    <button id="viewAll">Vista general</button>
+    <button id="viewCarriage">Ver carro</button>
+    <label><input type="checkbox" id="walls" checked> Paredes</label>
+    <a id="full" target="_blank" rel="noopener">Abrir visor completo ↗</a>
+  </div>
+  <div id="slider">
+    <input type="range" id="theta" step="0.1">
+    <div id="readout"></div>
+  </div>
+  <p id="limit"></p>
+</div>
+<div id="error">No se pudo iniciar el visor 3D. Abrí el archivo en un navegador con WebGL (Firefox, Chrome).</div>
+/*__THREE__*/
+<script>
+const DATA = /*__DATA__*/null;
+(function () {
+  const query = new URLSearchParams(location.search);
+  const embedded = query.has("embebido");
+  if (embedded) {
+    document.body.classList.add("embebido");
+    document.getElementById("hint").textContent = "Arrastrar: girar · Ctrl + rueda: acercar";
+    document.getElementById("full").href = location.pathname;
+    // Seguir el tema claro u oscuro del manual (MkDocs Material), si la página es del mismo origen.
+    const syncTheme = () => {
+      try {
+        const scheme = window.parent.document.body.getAttribute("data-md-color-scheme");
+        if (scheme) document.documentElement.dataset.theme = scheme === "slate" ? "dark" : "light";
+      } catch (e) { /* otro origen o archivo local: queda el tema del sistema */ }
+    };
+    syncTheme();
+    try {
+      new MutationObserver(syncTheme).observe(window.parent.document.body,
+        { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+    } catch (e) { /* sin acceso a la página contenedora */ }
+  }
+  const fail = () => { document.getElementById("error").style.display = "grid"; };
+  if (typeof THREE === "undefined") return fail();
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return fail(); }
+  const kin = DATA.kin;
+  const host = document.getElementById("view");
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.physicallyCorrectLights = false;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
+  camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xf4f7fb, 0x6b6257, 0.85));
+  const sun = new THREE.DirectionalLight(0xfff4e6, 0.9);  // luz principal, sigue a la cámara
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xdfe9ff, 0.35);  // relleno desde arriba y atrás
+  fill.position.set(-0.4, 0.6, 1.0);
+  scene.add(fill);
+
+  function decode(b64, Type) {
+    const raw = atob(b64), bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return new Type(bytes.buffer);
+  }
+  const groups = {};
+  for (const [name, meshes] of Object.entries(DATA.groups)) {
+    const group = new THREE.Group();
+    group.matrixAutoUpdate = false;
+    for (const m of meshes) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(decode(m.positions, Float32Array), 3));
+      geometry.setIndex(new THREE.BufferAttribute(decode(m.indices, Uint32Array), 1));
+      const solid = m.opacity >= 0.99;
+      const material = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(m.color[0], m.color[1], m.color[2]).convertSRGBToLinear(),
+        metalness: m.metalness, roughness: m.roughness, flatShading: true,
+        side: THREE.DoubleSide, transparent: !solid, opacity: m.opacity, depthWrite: solid,
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      if (!solid) mesh.renderOrder = name === "paredes" ? 2 : 1;  // transparentes después de los sólidos
+      group.add(mesh);
+      if (solid) {
+        group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35),
+          new THREE.LineBasicMaterial({ color: 0x1c232b, transparent: true, opacity: 0.22 })));
+      }
+    }
+    groups[name] = group;
+    scene.add(group);
+  }
+
+  // Cinemática ---------------------------------------------------------------
+  const m1 = new THREE.Matrix4(), m2 = new THREE.Matrix4(), m3 = new THREE.Matrix4();
+  function rotated(arm, rad) {
+    return [arm[0] * Math.cos(rad) - arm[1] * Math.sin(rad), arm[0] * Math.sin(rad) + arm[1] * Math.cos(rad)];
+  }
+  let theta = 0;
+  function pose(deg) {
+    theta = deg;
+    const rad = deg * Math.PI / 180;
+    for (const n of [1, 2, 3]) {
+      const [py, pz] = kin.pivots[n];
+      m1.makeTranslation(0, py, pz); m2.makeRotationX(rad); m3.makeTranslation(0, -py, -pz);
+      groups["bandeja" + n].matrix.copy(m1).multiply(m2).multiply(m3);
+    }
+    const link = rotated(kin.linkArm, rad);
+    groups.varilla.matrix.makeTranslation(0, link[0] - kin.linkArm[0], link[1] - kin.linkArm[1]);
+    const lift = rotated(kin.pinArm, rad)[1] - kin.pinArm[1];
+    groups.carro.matrix.makeTranslation(0, 0, lift);
+    for (const g of Object.values(groups)) g.matrixWorldNeedsUpdate = true;
+    readout.textContent = deg.toFixed(1).replace(".", ",") + "°  ·  carro " +
+      (lift >= 0 ? "+" : "−") + Math.abs(lift).toFixed(0) + " mm";
+    slider.value = deg;
+    const atMax = deg >= kin.thetaMax - 0.05, atMin = deg <= kin.thetaMin + 0.05;
+    limitText.classList.toggle("hit", atMax || atMin);
+    limitText.textContent = atMax ? "Límite: " + kin.reasonMax + "."
+      : atMin ? "Límite: " + kin.reasonMin + "."
+      : "Recorrido: de " + String(kin.thetaMin).replace(".", ",") + "° a +" + String(kin.thetaMax).replace(".", ",") + "°.";
+  }
+
+  // Cámara: órbita sencilla con Z hacia arriba ----------------------------------
+  const target = new THREE.Vector3();
+  const orbit = { radius: 2600, azimuth: 0, polar: 1.25 };
+  function placeCamera() {
+    const s = Math.sin(orbit.polar);
+    camera.position.set(
+      target.x + orbit.radius * s * Math.cos(orbit.azimuth),
+      target.y + orbit.radius * s * Math.sin(orbit.azimuth),
+      target.z + orbit.radius * Math.cos(orbit.polar));
+    camera.lookAt(target);
+    sun.position.copy(camera.position).add(new THREE.Vector3(0, 0, 600));
+  }
+  function setView(center, radius, azimuth, polar) {
+    target.set(center[0], center[1], center[2]);
+    orbit.radius = radius; orbit.azimuth = azimuth; orbit.polar = polar;
+    placeCamera();
+  }
+  const [W, D, H] = kin.chamber;
+  // La puerta está en y = profundidad; el husillo, cerca de x = ancho.
+  // Embebido: más cerca y con el modelo algo más arriba, para que el panel no lo tape.
+  const viewAll = () => embedded ? setView([W / 2, D / 2, H * 0.36], 2650, 0.62, 1.32)
+                                 : setView([W / 2, D / 2, H / 2], 2900, 0.62, 1.32);
+  const viewCarriage = () => setView(kin.carriageFocus, 620, 0.25, 1.25);
+
+  const pointers = new Map();
+  let pinch = 0;
+  const canvas = renderer.domElement;
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, e); });
+  canvas.addEventListener("pointerup", (e) => { pointers.delete(e.pointerId); pinch = 0; });
+  canvas.addEventListener("pointercancel", (e) => { pointers.delete(e.pointerId); pinch = 0; });
+  canvas.addEventListener("pointermove", (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    pointers.set(e.pointerId, e);
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinch) orbit.radius = Math.min(9000, Math.max(120, orbit.radius * pinch / dist));
+      pinch = dist;
+    } else if (e.buttons & 2 || e.shiftKey) {
+      const k = orbit.radius * 0.0011;
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+      const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+      target.addScaledVector(right, -(e.clientX - prev.clientX) * k).addScaledVector(up, (e.clientY - prev.clientY) * k);
+    } else {
+      orbit.azimuth -= (e.clientX - prev.clientX) * 0.006;
+      orbit.polar = Math.min(3.0, Math.max(0.12, orbit.polar - (e.clientY - prev.clientY) * 0.006));
+    }
+    placeCamera();
+  });
+  canvas.addEventListener("wheel", (e) => {
+    if (embedded && !e.ctrlKey && !e.metaKey) return;  // dejar desplazar la página
+    e.preventDefault();
+    orbit.radius = Math.min(9000, Math.max(120, orbit.radius * Math.exp(e.deltaY * 0.001)));
+    placeCamera();
+  }, { passive: false });
+
+  // Controles ------------------------------------------------------------------
+  const slider = document.getElementById("theta"), readout = document.getElementById("readout");
+  const limitText = document.getElementById("limit"), playButton = document.getElementById("play");
+  slider.min = kin.thetaMin; slider.max = kin.thetaMax;
+  let playing = true, phase = 0, last = performance.now();
+  const mid = (kin.thetaMax + kin.thetaMin) / 2, amp = (kin.thetaMax - kin.thetaMin) / 2;
+  function setPlaying(on) { playing = on; playButton.textContent = on ? "Pausar" : "Reproducir"; }
+  playButton.addEventListener("click", () => {
+    if (!playing) phase = Math.asin(Math.max(-1, Math.min(1, (theta - mid) / amp)));
+    setPlaying(!playing);
+  });
+  slider.addEventListener("input", () => { setPlaying(false); pose(parseFloat(slider.value)); });
+  document.getElementById("viewAll").addEventListener("click", viewAll);
+  document.getElementById("viewCarriage").addEventListener("click", viewCarriage);
+  document.getElementById("walls").addEventListener("change", (e) => { groups.paredes.visible = e.target.checked; });
+  const speed = document.getElementById("speed");
+  const speedFactor = () => embedded ? 1 : parseFloat(speed.value);
+
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  // Para revisar una pose fija: ?angulo=-30&vista=carro
+  resize();
+  if (query.get("vista") === "carro") viewCarriage(); else viewAll();
+  if (query.has("angulo")) {
+    setPlaying(false);
+    pose(Math.max(kin.thetaMin, Math.min(kin.thetaMax, parseFloat(query.get("angulo")) || 0)));
+  } else {
+    pose(mid);
+  }
+  // Sin dibujar mientras el visor no se ve (fuera de pantalla en la página contenedora).
+  let visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(canvas);
+  }
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (visible) {
+      if (playing) {
+        phase += dt * speedFactor() * 2 * Math.PI / 9;  // un ciclo cada 9 s
+        pose(mid + amp * Math.sin(phase));
+      }
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
