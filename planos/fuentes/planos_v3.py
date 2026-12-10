@@ -1,9 +1,9 @@
 """Planos de fabricación de la LibreIncu 150 v3: mueble, puerta y cajón, y la hoja común a todos los planos.
 
 Toma las cotas de LibreIncu_Rediseno_Despiece.py, fuente_calor.py y
-plantillas_perforacion.py (sin FreeCAD) y escribe en Rediseno/planos/ un PDF y
-un DXF por plano, con el nombre LI150-V3-CC-PP_nombre. El DXF lleva las vistas
-en tamaño real y el rótulo escalado. Uso: python3 -I planos/fuentes/planos_v3.py
+plantillas_perforacion.py (sin FreeCAD) y escribe en Rediseno/planos/ un PDF por
+plano, con el nombre LI150-V3-CC-PP_nombre. Los DXF de corte de las piezas los
+escribe dxf_corte.py. Uso: python3 -I planos/fuentes/planos_v3.py
 
 Las fijaciones del mueble y de la puerta (tarugos, tornillos del fondo,
 bisagras, cierre y patas) se definen acá: no se dibujan en el CAD.
@@ -89,9 +89,6 @@ SIZES = {"A3": (420.0, 297.0), "A4": (297.0, 210.0), "A3V": (297.0, 420.0), "A4V
 PT = 72 / 25.4  # puntos por mm
 LW = {"contorno": 0.5, "fina": 0.25, "cota": 0.18, "eje": 0.18}
 DASH = {"-": "-", "--": (0, (3 * PT, 1.5 * PT)), "-.": (0, (8 * PT, 1.5 * PT, 1.5 * PT, 1.5 * PT))}
-LTYPE = {"-": "CONTINUOUS", "--": "DASHED", "-.": "CENTER"}
-LAYERS = {"CONTORNO": 7, "OCULTAS": 8, "EJES": 1, "COTAS": 4, "REFERENCIA": 8, "AGUJEROS": 5, "CORTE": 9,
-          "TEXTO": 7, "ROTULO": 7}
 GREY = (0.82, 0.82, 0.82)
 
 
@@ -109,7 +106,7 @@ def slug(text):
 
 # Hoja ------------------------------------------------------------------------
 class Sheet:
-    """Dibujo en mm de papel que se escribe a PDF y a DXF (este, en tamaño real)."""
+    """Dibujo en mm de papel que se escribe a PDF."""
 
     def __init__(self, code, folder, title, material, qty, scale, size="A3", name=None, sheet=None):
         """`sheet`: hoja de un detalle a otra escala ("H2", "H3"...); la hoja 1 no lleva sufijo."""
@@ -191,73 +188,9 @@ class Sheet:
         fig.savefig(path, metadata={"CreationDate": None})
         plt.close(fig)
 
-    def save_dxf(self, path):
-        k = self.scale
-        n = lambda v: "%.3f" % (v * k)  # noqa: E731
-        out = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "9", "$DWGCODEPAGE", "3", "ANSI_1252",
-               "9", "$INSUNITS", "70", "4", "9", "$LTSCALE", "40", "%g" % k,
-               "9", "$EXTMIN", "10", "0", "20", "0", "9", "$EXTMAX", "10", n(self.W), "20", n(self.H),
-               "0", "ENDSEC", "0", "SECTION", "2", "TABLES",
-               "0", "TABLE", "2", "LTYPE", "70", "3",
-               "0", "LTYPE", "2", "CONTINUOUS", "70", "0", "3", "Solid line", "72", "65", "73", "0", "40", "0.0",
-               "0", "LTYPE", "2", "DASHED", "70", "0", "3", "__ __ __", "72", "65", "73", "2", "40", "4.5",
-               "49", "3.0", "49", "-1.5",
-               "0", "LTYPE", "2", "CENTER", "70", "0", "3", "____ _ ____", "72", "65", "73", "4", "40", "12.5",
-               "49", "8.0", "49", "-1.5", "49", "1.5", "49", "-1.5",
-               "0", "ENDTAB", "0", "TABLE", "2", "LAYER", "70", str(len(LAYERS))]
-        for name, color in LAYERS.items():
-            out += ["0", "LAYER", "2", name, "70", "0", "62", str(color), "6", "CONTINUOUS"]
-        out += ["0", "ENDTAB", "0", "TABLE", "2", "STYLE", "70", "1",
-                "0", "STYLE", "2", "STANDARD", "70", "0", "40", "0.0", "41", "1.0", "50", "0.0", "71", "0",
-                "42", "2.5", "3", "txt", "4", "", "0", "ENDTAB", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES"]
-        for it in self.items:
-            kind = it[0]
-            if kind == "line":
-                _, p, q, _, ls, layer = it
-                out += ["0", "LINE", "8", layer, "6", LTYPE[ls], "10", n(p[0]), "20", n(p[1]), "30", "0",
-                        "11", n(q[0]), "21", n(q[1]), "31", "0"]
-            elif kind == "circle":
-                _, c, r, _, ls, layer = it
-                out += ["0", "CIRCLE", "8", layer, "6", LTYPE[ls], "10", n(c[0]), "20", n(c[1]), "30", "0", "40", n(r)]
-            elif kind == "arc":
-                _, c, r, a0, a1, _, ls, layer = it
-                out += ["0", "ARC", "8", layer, "6", LTYPE[ls], "10", n(c[0]), "20", n(c[1]), "30", "0", "40", n(r),
-                        "50", "%.3f" % a0, "51", "%.3f" % a1]
-            elif kind == "fill":
-                _, pts, _, layer = it
-                if len(pts) == 4:  # SOLID: el orden de R12 es 1, 2, 4, 3
-                    order = (pts[0], pts[1], pts[3], pts[2])
-                else:
-                    order = (pts[0], pts[1], pts[2], pts[2])
-                out += ["0", "SOLID", "8", layer]
-                for i, p in enumerate(order):
-                    out += [str(10 + i), n(p[0]), str(20 + i), n(p[1]), str(30 + i), "0"]
-            else:
-                _, p, s, size, ha, va, rot, _, layer = it
-                h = size / PT * 0.72  # altura de mayúscula en mm de papel
-                lines = s.split("\n")
-                step = size / PT * 1.25
-                ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
-                halign = {"left": 0, "center": 1, "right": 2}[ha]
-                valign = {"baseline": 0, "bottom": 1, "center": 2, "top": 3}[va]
-                shift = {"top": 0, "center": (len(lines) - 1) / 2, "bottom": len(lines) - 1,
-                         "baseline": len(lines) - 1}[va]
-                for i, line in enumerate(lines):
-                    d = (shift - i) * step
-                    q = (p[0] - d * sa, p[1] + d * ca)
-                    out += ["0", "TEXT", "8", layer, "10", n(q[0]), "20", n(q[1]), "30", "0", "40", n(h),
-                            "1", line, "50", "%.3f" % rot]
-                    if halign or valign:
-                        out += ["72", str(halign), "73", str(valign), "11", n(q[0]), "21", n(q[1]), "31", "0"]
-        out += ["0", "ENDSEC", "0", "EOF"]
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="cp1252", errors="replace", newline="\r\n") as fh:
-            fh.write("\n".join(out) + "\n")
-
     def save(self):
         base = os.path.join(PLANOS, self.folder, self.name)
         self.save_pdf(base + ".pdf")
-        self.save_dxf(base + ".dxf")
         return base
 
 

@@ -7,7 +7,7 @@ Planos de fabricación de la LibreIncu 150 v3. Cotas en mm.
 | Uso | Ubicación |
 |---|---|
 | Trabajo: fuentes y salidas | `Rediseno/planos/` (git de `Rediseno`), junto a `plantillas/` |
-| Publicación: PDF y DXF | `HardWare/Mecanica/v3/` del repo `Pablomonte/LibreIncu-150` (rama `LibreIncu-150`) |
+| Publicación: PDF y DXF de corte | `docs/planos/v3/` (y `corte/`) del repo `Pablomonte/LibreIncu-150` (rama `LibreIncu-150`) |
 | Manual | Miniaturas en `docs/img/planos/v3/` y lista en Anexos |
 
 ```
@@ -15,17 +15,18 @@ Rediseno/planos/
 ├── README.md               árbol de planos: código, título, revisión
 ├── fuentes/                generadores de los planos (todos.py los corre): leen las cotas del CAD
 ├── LI150-V3-AP_arbol.pdf
-├── LI150-V3-00_conjunto-general.pdf / .dxf
+├── LI150-V3-00_conjunto-general.pdf
 ├── 01-mueble/
 ├── 02-puerta/
 ├── 03-bandejas/
 ├── 04-rotacion/
 ├── 05-aire/
 ├── 06-calor-humedad/
-└── 07-tablero/
+├── 07-tablero/
+└── corte/                  DXF de corte de cada pieza, a 1:1
 ```
 
-Cada plano se entrega en PDF y DXF con el nombre `LI150-V3-CC-PP_nombre`. El DXF lleva las vistas en tamaño real. Uso: `python3 -I planos/fuentes/todos.py`.
+Cada plano se entrega en PDF con el nombre `LI150-V3-CC-PP_nombre`. Cada pieza que se corta tiene además su DXF de corte a 1:1, `corte/LI150-V3-CC-PP_nombre_corte.dxf`. Uso: `python3 -I planos/fuentes/todos.py`.
 
 ## Código y rótulo
 

@@ -67,8 +67,8 @@ En el CAD no hay interferencias entre componentes. La bandeja inferior pasa a 1,
 ## 3. Convenciones de los planos
 
 1. **Código, rótulo y nombre** según `PLANOS_V3.md`. Revisión R00 con la fecha del día. Una escala por hoja, de la serie 1:1, 1:2, 1:5 o 1:10.
-2. **Archivos.** Cada plano va en PDF y en DXF R12. En el DXF, las vistas van en tamaño real, con el rótulo escalado y las capas CONTORNO, OCULTAS, EJES, COTAS, REFERENCIA, AGUJEROS, CORTE, TEXTO y ROTULO. El DXF del 03-02 es la excepción: es el DXF de corte de la tira.
-   - Un detalle a otra escala va en otra hoja con su propio código de hoja, o dibujado en tamaño real en el DXF y escalado solo en el PDF. Elegir un criterio, aplicarlo en todos los planos y anotarlo en `PLANOS_V3.md`.
+2. **Archivos.** Cada plano va en PDF. Cada pieza que se corta lleva además un DXF de corte R12: solo la pieza a 1:1, sin rótulo, con una capa por operación (CORTE, PLEGADO, agujeros por diámetro y profundidad) y las cotas en la capa COTAS. Los planos de conjunto no llevan DXF.
+   - Un detalle a otra escala va en otra hoja con su propio código de hoja (H2, H3).
 3. **Orientación de las vistas.**
    - **Laterales:** vistos desde adentro de la cámara, con coordenadas desde el canto trasero y el inferior. El canto trasero va a la derecha en el lateral del husillo y a la izquierda en el opuesto.
    - **Plantas:** frente abajo, fondo arriba, lateral del husillo a la izquierda.

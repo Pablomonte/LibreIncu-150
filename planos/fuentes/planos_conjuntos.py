@@ -427,7 +427,7 @@ def arbol():
     C.notes(sh, 300, ty - 6 - 4.6 * len(TEMPLATES) - 8, width=55, lines=[
         "Código LI150-V3-CC-PP: CC conjunto, PP pieza; 00 es el plano de conjunto.",
         "Los detalles a otra escala van en otra hoja del mismo plano, con el código seguido de H2, H3.",
-        "Cada plano en PDF y DXF; el DXF lleva las vistas en tamaño real.",
+        "Cada plano en PDF. Las piezas que se cortan tienen además su DXF de corte a 1:1 en corte/.",
     ])
     return sh
 

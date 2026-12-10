@@ -27,6 +27,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import chapa_ranurada as CR  # noqa: E402
 import planos_camara as C  # noqa: E402
 import planos_perfiles as PF  # noqa: E402
 import planos_v3 as V  # noqa: E402
@@ -50,6 +51,7 @@ class Piece:
         self.xs, self.ys = set(), set()  # coordenadas que se acotan por coordenadas
         self.folds_x, self.folds_y = set(), set()
         self.dim_box = None  # contorno teórico para acotar (esquinas vivas), si difiere del dibujado
+        self.num = fmt  # formato de los números de las cotas
 
     def line(self, p, q, layer="CORTE"):
         self.ents.append(("line", tuple(p), tuple(q), layer))
@@ -157,7 +159,7 @@ def add_dims(pc):
             for v, s in ((a, 1), (b, -1)):
                 line((xb, v), (xb - tick * 0.35, v + s * tick))
                 line((xb, v), (xb + tick * 0.35, v + s * tick))
-            text((xb - math.copysign(h * 0.4, off), (a + b) / 2), fmt(abs(b - a)), rot=90.0)
+            text((xb - math.copysign(h * 0.4, off), (a + b) / 2), pc.num(abs(b - a)), rot=90.0)
         else:
             yb = y0 - off
             for u in (a, b):
@@ -166,7 +168,7 @@ def add_dims(pc):
             for u, s in ((a, 1), (b, -1)):
                 line((u, yb), (u + s * tick, yb + tick * 0.35))
                 line((u, yb), (u + s * tick, yb - tick * 0.35))
-            text(((a + b) / 2, yb + h * 0.4), fmt(abs(b - a)))
+            text(((a + b) / 2, yb + h * 0.4), pc.num(abs(b - a)))
 
     def ordinate_x(values, datum, at_top):
         """Coordenadas en X desde `datum`, escritas arriba o abajo de la pieza."""
@@ -180,7 +182,7 @@ def add_dims(pc):
         for v, t in zip(vals, pos):
             line((v, ye + s * 0.5), (v, knee))
             line((v, knee), (t, end))
-            label = "0" if abs(v - datum) < 1e-6 else fmt(abs(v - datum))
+            label = "0" if abs(v - datum) < 1e-6 else pc.num(abs(v - datum))
             text((t + h * 0.5, end + s * 0.3 * h), label, rot=90.0, align="left" if at_top else "right")
 
     def ordinate_y(values, datum, at_right):
@@ -194,7 +196,7 @@ def add_dims(pc):
         for v, t in zip(vals, pos):
             line((xe + s * 0.5, v), (knee, v))
             line((knee, v), (end, t))
-            label = "0" if abs(v - datum) < 1e-6 else fmt(abs(v - datum))
+            label = "0" if abs(v - datum) < 1e-6 else pc.num(abs(v - datum))
             text((end + s * 0.3 * h, t - h * 0.35), label, align="left" if at_right else "right")
 
     dx = x0 if pc.ref_x == "izq" else x1
@@ -419,6 +421,25 @@ def cuna():
     return out
 
 
+def chapa_ranurada():
+    """Una tira: el contorno de chapa_ranurada.py, con las ranuras abiertas arriba."""
+    pc = Piece("LI150-V3-03-02 Chapa ranurada de bandeja · %s · %d u · %d ranuras de %s × %s"
+               % (CR.MATERIAL[0].lower() + CR.MATERIAL[1:], CR.PER_TRAY * CR.TRAYS, CR.SLOTS, fmt(CR.SLOT_W),
+                  fmt(CR.SLOT_DEPTH)))
+    pc.num = CR.num  # paso de 48,75
+    segs = CR.contour()
+    CR.check_contour(segs)
+    for e in segs:
+        if e[0] == "line":
+            pc.line(e[1], e[2])
+        else:
+            _, c, r, a0, a1 = e
+            pc.arc(c, r, a0 % 360.0, a1 % 360.0 or 360.0)
+    pc.xs.update(round(c, 3) for c in CR.slot_centers())
+    pc.ys.add(round(CR.HEIGHT - CR.SLOT_DEPTH, 3))  # fondo de las ranuras
+    return pc
+
+
 def varilla():
     L, Wd = G.LINKAGE_LENGTH, G.LINKAGE_WIDTH
     z0 = (G.AXIS_ZS[0] + G.AXIS_ZS[-1] - L) / 2
@@ -598,6 +619,7 @@ FILES = [
     ("02-puerta", "LI150-V3-02-01_placa-puerta", lambda: [placa_puerta()]),
     ("02-puerta", "LI150-V3-02-02_perfil-u-de-la-puerta", perfiles_puerta),
     ("03-bandejas", "LI150-V3-03-01_cuna", cuna),
+    ("03-bandejas", "LI150-V3-03-02_chapa-ranurada-de-bandeja", lambda: [chapa_ranurada()]),
     ("03-bandejas", "LI150-V3-03-04_varilla-de-vinculo", lambda: [varilla()]),
     ("04-rotacion", "LI150-V3-04-01_carro", lambda: [carro()]),
     ("04-rotacion", "LI150-V3-04-03_perno-planchuela-y-tacos", piezas_rotacion),

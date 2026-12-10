@@ -4,9 +4,10 @@ Cada bandeja lleva 14 tiras iguales, 7 en cada sentido. Encastran por las
 ranuras: las de un sentido van con las ranuras hacia arriba y las del otro, al
 revés. Ranuras de 18 en una tira de 35: en cada cruce queda 1 de juego.
 
-Escribe en Rediseno/planos/03-bandejas/ el PDF del plano y el DXF de corte (una
-tira a 1:1, solo el contorno, capa CORTE) y copia ese DXF en
-Rediseno/chapa_ranurada_bandeja.dxf, que es el que usan el despiece y el manual.
+Escribe en Rediseno/planos/03-bandejas/ el PDF del plano y en
+Rediseno/chapa_ranurada_bandeja.dxf el desarrollo de una tira (1:1, solo el
+contorno, capa CORTE), que es el que usan el despiece y el manual. El DXF de
+corte acotado, en planos/corte/, lo escribe dxf_corte.py con contour().
 Usa la hoja y el rótulo de planos_v3.py. Uso: python3 -I planos/fuentes/chapa_ranurada.py
 """
 
@@ -224,9 +225,9 @@ def main():
     sh, segs = plano()
     base = os.path.join(PLANOS, sh.folder, sh.name)
     sh.save_pdf(base + ".pdf")
-    for path in (base + ".dxf", os.path.join(RED, "chapa_ranurada_bandeja.dxf")):
-        write_cut_dxf(segs, path)
-        print(os.path.relpath(path, RED))
+    path = os.path.join(RED, "chapa_ranurada_bandeja.dxf")
+    write_cut_dxf(segs, path)
+    print(os.path.relpath(path, RED))
     print(os.path.relpath(base + ".pdf", RED))
 
 

@@ -2,13 +2,13 @@
 
 Árbol de planos de la LibreIncu 150 v3. Código, rótulo y prioridades en `../PLANOS_V3.md`.
 
-Fuentes en `fuentes/`: `planos_v3.py` (hoja común, mueble, puerta y cajón), `planos_perfiles.py` (perfiles U), `planos_camara.py` (piezas de la cámara), `planos_conjuntos.py` (conjuntos y árbol) y `chapa_ranurada.py` (chapa ranurada). Leen las cotas de `LibreIncu_Rediseno_Despiece.py`, `fuente_calor.py` y `plantillas_perforacion.py`. Cada plano sale en PDF y DXF; el DXF lleva las vistas en tamaño real. Los detalles a otra escala van en otra hoja del mismo plano (H2, H3).
+Fuentes en `fuentes/`: `planos_v3.py` (hoja común, mueble, puerta y cajón), `planos_perfiles.py` (perfiles U), `planos_camara.py` (piezas de la cámara), `planos_conjuntos.py` (conjuntos y árbol) y `chapa_ranurada.py` (chapa ranurada). Leen las cotas de `LibreIncu_Rediseno_Despiece.py`, `fuente_calor.py` y `plantillas_perforacion.py`. Cada plano sale en PDF; las piezas que se cortan tienen además su DXF de corte en `corte/`. Los detalles a otra escala van en otra hoja del mismo plano (H2, H3).
 
 ```bash
 python3 -I planos/fuentes/todos.py
 ```
 
-`todos.py` escribe además `SHA256SUMS`, con el SHA-256 de cada PDF y DXF.
+`todos.py` escribe además `SHA256SUMS`, con el SHA-256 de cada PDF y DXF de corte.
 
 | Código | Título | Revisión | PDF |
 |---|---|:-:|---|
@@ -59,7 +59,7 @@ python3 -I planos/fuentes/todos.py
 
 ## DXF de corte
 
-`corte/` tiene un DXF por plano de pieza (`LI150-V3-CC-PP_nombre_corte.dxf`), para CNC, láser o plegadora: solo la pieza a 1:1, con el origen en la esquina de referencia del plano, sin rótulo ni notas. Los escribe `fuentes/dxf_corte.py` con las mismas cotas y marcas que los planos.
+`corte/` tiene un DXF por plano de pieza (`LI150-V3-CC-PP_nombre_corte.dxf`), para CNC, láser o plegadora: solo la pieza a 1:1, con el origen en la esquina de referencia del plano, sin rótulo ni notas. Los escribe `fuentes/dxf_corte.py` con las mismas cotas y marcas que los planos. Son los únicos DXF de los planos: los planos de conjunto y las hojas de detalle van solo en PDF.
 
 | Capa | Contenido |
 |---|---|
@@ -74,6 +74,6 @@ python3 -I planos/fuentes/todos.py
 | `COTAS` | Cotas: totales y coordenadas desde los cantos de referencia |
 | `TEXTO` | Nombre de la pieza y marcas de los agujeros |
 
-La chapa ranurada (03-02) usa su propio DXF de corte, `03-bandejas/LI150-V3-03-02_chapa-ranurada-de-bandeja.dxf`. En FreeCAD, los números de las cotas aparecen con *Importar textos y cotas* activado en las preferencias de DXF.
+La chapa ranurada (03-02) toma el contorno de `fuentes/chapa_ranurada.py`, que además escribe el desarrollo sin cotas `../chapa_ranurada_bandeja.dxf` para el despiece y el manual. En FreeCAD, los números de las cotas aparecen con *Importar textos y cotas* activado en las preferencias de DXF.
 
 Las plantillas de perforación (`LI150-V3-P-01` a `P-06`) están en `../plantillas/`.
