@@ -50,7 +50,7 @@ row("Carcasa", "Tornillo para madera 4 x 25 (patas)", 4, "u", "Comercial; por la
 row("Carcasa", "Burlete autoadhesivo doble tipo D 18 mm", 2.9, "m", "2 x 464 + 2 x 974 (marco de la cámara)", E_CARC, "MUEBLE", "", None, None, "")
 row("Carcasa", "Tarugo 8 x 40 mm", 16, "u", "Comercial; 6 laterales-tapa inferior, 6 laterales-techo, 2 laterales-frente del cajón, 2 frente-techo", E_CARC, "INTI 01-00 / planos v3", "", None, None, "Según los planos LI150-V3-01")
 row("Carcasa", "Tornillo para madera 4 x 40 (fondo)", 18, "u", "Comercial, cabeza fresada; 6 por lateral, 3 en la tapa inferior y 3 en el techo; avellanado Ø8,5 x 90° en el fondo y pre-agujero Ø3 x 25 en el canto", E_CARC, "planos v3", "", None, None, "Medida [S]")
-row("Carcasa", "Ventana vertical", 1, "u", "", E_CARC, "V1", "", None, None, "Sin definir: material y medida")
+row("Carcasa", "Tornillo para madera 3,5 x 16 cabeza fresada (bisagras y cierre)", 28, "u", "Bisagras ficha: 3 por hoja, 6 por bisagra, 4 bisagras (24); cierre de tracción (4)", E_CARC, "propuesta", "", None, None, "[S]: según los agujeros de la bisagra y del cierre")
 row("Carcasa", "Pintura", None, "", "", E_CARC, "V1", "", None, None, "Sin cantidad: ¿hace falta con MDF melamina?")
 row("Carcasa", "Sellador y pegamento", None, "", "Sin siliconas acéticas cerca de la fuente de calor", E_CARC, "V1", "", None, None, "Sin cantidad")
 
@@ -80,13 +80,11 @@ row("Rotación", "Perno del carro", 1, "u", "Acero Ø8 (ranura de 8 mm), 22,4 mm
 row("Rotación", "Planchuela del perno del carro", 1, "u", "Planchuela 10 x 3,2 [S], 49,5 mm con punta redondeada; soldada al brazo del husillo de la cuna superior, con el perno 40 mm sobre el eje", E_ROT, "CAD", "", None, None, "Nuevo")
 row("Rotación", "Varilla de vínculo", 1, "u", "Planchuela 20 x 3,2, 260 mm [S]; 3 agujeros Ø13 con los rulemanes 624 a presión", E_ROT, "CAD", "", None, None, "Medida interpretada de '20x26cm': confirmar")
 row("Rotación", "Rulemán 624 (4 x 13 x 5)", 3, "u", "Comercial; uno por bandeja, a presión en la varilla, sobre el tornillo M4 del brazo", E_ROT, "Pablo", "", None, None, "")
-row("Rotación", "Riel DIN 35 mm / chapa soporte motor", 1, "u", "Riel DIN 1 m", E_ROT, "V1", ML + "riel-din-1-metro-35mm-soporte-p-gabinete-pack-x10u-roker/p/MLA2130513234", 9978, 1, "El enlace es pack x10: elegir pack al comprar")
 
 sec("Aire")
 row("Aire", "Turbina / ventilador 6\" 220 V con rulemán", 1, "u", "Comercial", E_AIRE, "V1", ART + "MLA-603230889-turbina-cooler-extractor-fan-220v-ruleman-6-pulgadas-_JM", 43898, 1, "")
 row("Aire", "Chapa soporte del ventilador (plenum superior)", 1, "u", "Chapa 0,5 mm, 494 x 227: 464 de ancho más pestañas de 15 mm plegadas hacia arriba; inclinada 41°", E_AIRE, "CAD / MUEBLE", "", None, None, "Espesor provisorio; las pestañas se fijan a los laterales con 3 autoperforantes por lado")
 row("Aire", "Deflector inferior de bandejas", 1, "u", "Aluminio 0,5 mm; desarrollo 494 x 215 (paños 115 / 60 / 40, lengüetas de 15); pliegues 50° y 20°; DXF Deflector_Aire.dxf", E_AIRE, "CAD / MUEBLE", "", None, None, "Nuevo")
-row("Aire", "L para el ventilador", None, "", "", E_AIRE, "V1", "", None, None, "Sin definir: ¿lo reemplaza la chapa soporte?")
 
 sec("Calor y humedad")
 row("Calor", "Resistencia plana 200 W 220 V", 1, "u", "Comercial, 180 x 65", E_CAL, "V1", ART + "MLA-913198984-resistencia-para-incubadora-de-huevos-electrica-200w-220v-_JM", 24000, 1, "Espesor pendiente (4 mm [S])")
@@ -121,6 +119,7 @@ row("Eléctrico", "Disyuntor diferencial 2 x 25 A", 1, "u", "Comercial", E_ELEC,
 row("Eléctrico", "Térmica 5 A", 1, "u", "Comercial, riel DIN", E_ELEC, "V1", ML + "interruptor-automatico-miniatura-para-riel-din-sica-limit-782105/p/MLA11259424", 6105, 1, "")
 row("Eléctrico", "Térmica 1 A", 2, "u", "Comercial, riel DIN", E_ELEC, "V1", ART + "MLA-1364995926-termica-unipolar-termomagnetica-1a-1x1-sica-782101-_JM", 8160, 1, "")
 row("Eléctrico", "Bornera de neutros riel DIN", 1, "u", "Comercial", E_ELEC, "V1 / COMPRAS", ML + "bornera-distribuidor-baw-barra-riel-din-7-contactos-colores/p/MLA42928031", 7000, 1, "Compras tiene otro enlace (Tosunlux TTK80)")
+row("Eléctrico", "Riel DIN 35 mm (1 m)", 1, "u", "Para el disyuntor, las térmicas y la bornera de neutros, en la caja del tablero", E_ELEC, "V1 / COMPRAS 24 11", ML + "riel-din-1-metro-35mm-soporte-p-gabinete-pack-x10u-roker/p/MLA2130513234", 9978, 1, "El enlace es pack x10: elegir pack al comprar")
 row("Eléctrico", "PCB Olivia", 1, "u", "", E_ELEC, "V1", "", 40000, 1, "Represupuestar: 20 USD cada una + impuestos")
 row("Eléctrico", "Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10)", 1, "pack", "Bornes 220 V de la placa", E_ELEC, "COMPRAS", ML + "pack-x10-bornera-apilable-pcb-paso-762mm-2-bornes-20a-300v/up/MLAU213764024", None, None, "Nuevo en V1. ¿Cuántas por placa?")
 row("Eléctrico", "Fuente switching 12 V 10 A", 1, "u", "Comercial", E_ELEC, "V1", ML + "fuente-switching-metalica-12v-10a-tiras-de-led/up/MLAU140308058", 12900, 1, "")
@@ -197,6 +196,25 @@ for i, item in enumerate(R):
 assert not WEB, WEB
 
 
+# Hoja 'Tornillería v3': lista de compra de las fijaciones, con referencias al despiece.
+SCREW_GROUPS = [
+    ("Tornillos para madera", [
+        "Tornillo para madera 4 x 40 (fondo)", "Tornillo para madera 4 x 25 (patas)",
+        "Tornillo para madera 4 x 25 (bomba)", "Tornillo para madera 4 x 20 cabeza tanque",
+        "Tornillo para madera 4 x 16 cabeza tanque", "Tornillo para madera 3,5 x 16",
+        "Tornillo para madera 3,5 x 16 cabeza fresada (bisagras y cierre)", "Tornillo para madera 3 x 30",
+        "Tornillo para madera 3 x 20"]),
+    ("Autoperforantes y autorroscantes", [
+        "Autoperforante 4,2 x 13", "Autoperforante 4,2 x 19", "Tornillo autorroscante 3,5 x 13 cabeza tanque",
+        "Tornillo autorroscante 2,9 x 22"]),
+    ("Tornillos métricos, tuercas y arandelas", [
+        "Tornillo M3 x 12 con tuerca", "Tornillo Allen M4 x 25, tuerca M4 y tuerca autofrenante M4",
+        "Tornillo M4 x 16 con tuerca y arandela", "Arandela plana M8 y arandela de retención a presión Ø8"]),
+    ("Remaches, tarugos y otros", [
+        "Remache pop aluminio 3,2 x 8", "Tarugo 8 x 40 mm", "Separador plástico 5 mm", "Precinto plástico 3,6 x 150"]),
+]
+
+
 def build(SRC, DST):
     wb = openpyxl.load_workbook(SRC)
     if "Despiece v3" in wb.sheetnames:
@@ -214,12 +232,14 @@ def build(SRC, DST):
     ws.freeze_panes = "C2"
 
     first = 2
+    rowof = {}
     for item in R:
         r = ws.max_row + 1
         if isinstance(item, str):
             ws.cell(r, 1, item).font = Font(bold=True, size=12)
             continue
         mod, it, cant, uni, mat, etapa, origen, link, precio, pack, nota = item
+        rowof[it] = r
         vals = [mod, it, cant, uni, mat, etapa, origen, link, precio, pack]
         for col, v in enumerate(vals, 1):
             if v not in (None, ""):
@@ -258,10 +278,43 @@ def build(SRC, DST):
         ws.column_dimensions[col].width = w
     ws.auto_filter.ref = "A1:N{}".format(last)
 
+    # Tornillería
+    if "Tornillería v3" in wb.sheetnames:
+        del wb["Tornillería v3"]
+    tw = wb.create_sheet("Tornillería v3", 1)
+    tw["A1"] = "Incubadoras a armar"
+    tw["A1"].font = bold
+    tw["B1"] = 2
+    tw["B1"].font = Font(bold=True, color="0000FF")
+    tw["C1"] = "Valor a cambiar: calcula la columna Total"
+    for col, h in enumerate(["Ítem", "Cant. x incu", "Unidad", "Uso", "Etapa", "Total", "Notas"], 1):
+        c = tw.cell(3, col, h)
+        c.font = bold
+        c.fill = PatternFill("solid", fgColor="DDDDDD")
+    r = 4
+    for group, names in SCREW_GROUPS:
+        tw.cell(r, 1, group).font = Font(bold=True, size=12)
+        r += 1
+        for name in names:
+            s = rowof[name]
+            tw.cell(r, 1, "=T('Despiece v3'!B%d)" % s)
+            tw.cell(r, 2, "='Despiece v3'!C%d" % s)
+            tw.cell(r, 3, "=T('Despiece v3'!D%d)" % s)
+            tw.cell(r, 4, "=T('Despiece v3'!E%d)" % s)
+            tw.cell(r, 5, "=T('Despiece v3'!F%d)" % s)
+            tw.cell(r, 6, "=B%d*$B$1" % r)
+            tw.cell(r, 7, "=T('Despiece v3'!N%d)" % s)
+            for col in range(1, 8):
+                tw.cell(r, col).alignment = Alignment(wrap_text=col in (1, 4, 7), vertical="top")
+            r += 1
+    for col, w in zip("ABCDEFG", (40, 10, 7, 60, 20, 9, 40)):
+        tw.column_dimensions[col].width = w
+    tw.freeze_panes = "A4"
+
     # Notas
     if "Notas v3" in wb.sheetnames:
         del wb["Notas v3"]
-    n = wb.create_sheet("Notas v3", 1)
+    n = wb.create_sheet("Notas v3", 2)
     notes = [
         ("Referencias", ""),
         ("V1", "Hoja 'Despiece V1' de este archivo: precios y enlaces."),
