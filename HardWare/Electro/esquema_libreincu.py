@@ -5,7 +5,8 @@ Uso: python3 esquema_libreincu.py  (solo biblioteca estándar; escribe EsquemaLi
 
 Izquierda, 220 V CA: enchufe, diferencial, tres térmicas y sus circuitos (luz y ventilador,
 resistencia por el TRIAC de Olivia, fuente de 12 V). Derecha, 12 V CC: placa Olivia con sus
-conectores y los módulos que cuelgan de cada uno. Los símbolos oficiales están en elementos/;
+conectores y los módulos que cuelgan de cada uno. Un solo puente H L298N: el canal A mueve el
+motor de rotación y el canal B, en un solo sentido, la bomba y la electroválvula. Los símbolos oficiales están en elementos/;
 Olivia, los módulos, la fuente, la bomba, la lámpara, el ventilador y los conectores son bloques
 propios dibujados acá. Pines de Olivia según HardWare/Electro/Olivia_control/v0.2/v0.2.kicad_sch.
 """
@@ -54,7 +55,6 @@ def simbolos():
     s["res"] = oficial("resistance.elmt", "10_electric/10_allpole/395_electronics_semiconductors/01_resistors")
     s["olivia"] = olivia()
     s["l298n"] = l298n()
-    s["ibt2"] = ibt2()
     s["bme"] = bme280()
     s["fuente"] = fuente()
     s["bomba"] = bomba()
@@ -113,24 +113,23 @@ def modulo(ruta, nombre, w, h, titulo, izq, der, notas=()):
 
 
 def l298n():
-    b = modulo("libreincu/l298n.elmt", "Puente H L298N", 130, 160,
-               [("U2", 10, True), ("L298N", 8, False), ("rotación", 7, False)],
-               [("GND.L", 20, "GND"), ("IN1", 60, "IN1"), ("IN2", 100, "IN2"), ("ENA", 140, "ENA")],
-               [("+12V", 20, "+12 V"), ("GND", 40, "GND"), ("OUT1", 90, "OUT1"), ("OUT2", 150, "OUT2")])
-    b.texto(30, 156, "ENA sin jumper", 6)
-    return b.definicion()
-
-
-def ibt2():
-    b = modulo("libreincu/ibt2.elmt", "Puente H BTS7960 (módulo IBT-2)", 130, 195,
-               [("U3", 10, True), ("BTS7960", 8, False), ("IBT-2", 8, False), ("bomba", 7, False)],
-               [("VCC", 20, "VCC"), ("R_EN", 40, "R_EN"), ("L_EN", 60, "L_EN"), ("RPWM", 80, "RPWM"),
-                ("LPWM", 120, "LPWM"), ("GND.L", 140, "GND"), ("R_IS", 160, "R_IS"), ("L_IS", 180, "L_IS")],
-               [("M+", 20, "M+"), ("M-", 80, "M−"), ("B+", 140, "B+"), ("B-", 160, "B−")])
-    for y in (160, 180):  # R_IS y L_IS quedan sin conectar: cruz en la punta
-        b.linea(-PATA - 3, y - 3, -PATA + 3, y + 3)
-        b.linea(-PATA - 3, y + 3, -PATA + 3, y - 3)
-    b.texto(-PATA - 6, 173, "sin conectar", 7, alinear="der")
+    """Canal A (arriba): motor de rotación, ENA por GPIO 13. Canal B (abajo): bomba y electroválvula."""
+    w, h = 130, 350
+    b = modulo("libreincu/l298n.elmt", "Puente H L298N", w, h, [],
+               [("GND.L", 20, "GND"), ("IN1", 60, "IN1"), ("IN2", 100, "IN2"), ("ENA", 140, "ENA"),
+                ("IN3", 260, "IN3"), ("IN4", 300, "IN4"), ("GND.B", 320, "GND")],
+               [("+12V", 20, "+12 V"), ("GND", 40, "GND"), ("OUT1", 90, "OUT1"), ("OUT2", 150, "OUT2"),
+                ("OUT3", 200, "OUT3"), ("OUT4", 260, "OUT4")])
+    b.texto(w / 2, 64, "U2", 10, True, alinear="centro")
+    b.texto(w / 2, 78, "L298N", 8, alinear="centro")
+    b.texto(w / 2, 118, "canal A", 7, True, alinear="centro")
+    b.texto(w / 2, 129, "rotación", 7, alinear="centro")
+    b.texto(4, 160, "ENA sin jumper", 6)
+    b.linea(0, 175, w, 175, estilo="dashed")
+    b.texto(w / 2, 224, "canal B", 7, True, alinear="centro")
+    b.texto(w / 2, 235, "bomba y", 7, alinear="centro")
+    b.texto(w / 2, 246, "electroválvula", 7, alinear="centro")
+    b.texto(4, 340, "ENB con jumper", 6)
     return b.definicion()
 
 
@@ -315,18 +314,15 @@ def folio():
     f.rect(380, 612, 210, 188)
     f.texto(384, 612, "Budinera (extraíble)", 7, negrita=True)
 
-    # ---- 12 V: fuente → J17, L298N y IBT-2
+    # ---- 12 V: fuente → J17 y L298N
     f.conductor(G1, "+V", U1, "J17.V", ROJO, "+12 V")
     f.conductor(G1, "-V", U1, "J17.GND", NEGRO, "GND")
     U2 = el(s["l298n"], 1040, 150, "U2")
-    U3 = el(s["ibt2"], 1040, 330, "U3")
     X_V, X_G = 1350, 1370  # rieles: +12 V adentro, GND afuera
     f.conductor(G1, "-V.A", U2, "GND", NEGRO, "GND", via=[(560, 50), (X_G, 50), (X_G, 190)], ver_nombre=True,
                 texto_en=(940, 36))
     f.conductor(G1, "+V.A", U2, "+12V", ROJO, "+12 V", via=[(580, 70), (X_V, 70), (X_V, 170)], ver_nombre=True,
                 texto_en=(940, 72))
-    f.conductor(U2, "+12V", U3, "B+", ROJO, "+12 V", via=[(X_V, 170), (X_V, 470)])
-    f.conductor(U2, "GND", U3, "B-", NEGRO, "GND", via=[(X_G, 190), (X_G, 490)])
 
     # ---- J9 → L298N, con los finales de carrera en IN1 e IN2
     S1 = el(s["fin"], 900, 210, "S1", orient=3)
@@ -345,25 +341,23 @@ def folio():
     f.conductor(U2, "OUT1", M1, (0, -30), ROJO, "OUT1")
     f.conductor(U2, "OUT2", M1, (0, 30), NEGRO, "OUT2")
 
-    # ---- J6 → IBT-2, pull-down R1; M+ y M− a la bomba y la electroválvula en paralelo
+    # ---- J6 → canal B del L298N, pull-down R1 en IN3 e IN4 a GND; OUT3 y OUT4 a la bomba y la electroválvula
+    f.texto(866, 338, "sin conectar", 7)
     R1 = el(s["res"], 940, 440, "R1")
     R1.texto("R1", -42, -14, 8, True).texto("10 kΩ", -42, 0, 7)
     M2 = el(s["bomba"], 1240, 380, "M2")
     M2.texto("M2 · Bomba de agua 12 V", -40, -58, 7, True)
     Y1 = el(s["valv"], 1300, 380, "Y1")
     Y1.texto("Y1 · Electroválvula", -100, 34, 7, True).texto("12 V 1/2\"", -100, 45, 7)
-    f.conductor(U1, "J6.VCC", U3, "VCC", NARANJA, "3,3 V")
-    f.conductor(U3, "VCC", U3, "R_EN", NARANJA, "3,3 V", via=[(1005, 350), (1005, 370)])
-    f.conductor(U3, "R_EN", U3, "L_EN", NARANJA, "3,3 V", via=[(1005, 370), (1005, 390)])
-    f.conductor(U1, "J6.HUM", U3, "RPWM", SENAL, "GPIO 17")
-    f.conductor(R1, (0, -20), U3, "RPWM", SENAL, "GPIO 17", via=[(940, 410)])
-    f.conductor(U1, "J6.GND", U3, "GND.L", NEGRO, "GND")
-    f.conductor(R1, (0, 20), U3, "GND.L", NEGRO, "GND", via=[(940, 470)])
-    f.conductor(U3, "LPWM", U3, "GND.L", NEGRO, "GND", via=[(1005, 450), (1005, 470)])
-    f.conductor(U3, "M+", M2, "+", ROJO, "M+")
-    f.conductor(U3, "M-", M2, "-", NEGRO, "M−")
-    f.conductor(M2, "+", Y1, "A1", ROJO, "M+", via=[(1300, 350)])
-    f.conductor(Y1, "A2", M2, "-", NEGRO, "M−", via=[(1300, 410)])
+    f.conductor(U1, "J6.HUM", U2, "IN3", SENAL, "GPIO 17")
+    f.conductor(R1, (0, -20), U2, "IN3", SENAL, "GPIO 17", via=[(940, 410)])
+    f.conductor(U1, "J6.GND", U2, "GND.B", NEGRO, "GND")
+    f.conductor(R1, (0, 20), U2, "GND.B", NEGRO, "GND", via=[(940, 470)])
+    f.conductor(U2, "IN4", U2, "GND.B", NEGRO, "GND", via=[(1005, 450), (1005, 470)])
+    f.conductor(U2, "OUT3", M2, "+", ROJO, "OUT3")
+    f.conductor(U2, "OUT4", M2, "-", NEGRO, "OUT4")
+    f.conductor(M2, "+", Y1, "A1", ROJO, "OUT3", via=[(1300, 350)])
+    f.conductor(Y1, "A2", M2, "-", NEGRO, "OUT4", via=[(1300, 410)])
 
     # ---- J11 → BME280
     B3 = el(s["bme"], 1040, 545, "B3")
