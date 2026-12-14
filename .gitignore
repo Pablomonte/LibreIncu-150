@@ -11,3 +11,6 @@ Rediseno/*.brep
 # MkDocs build
 site/
 .cache/
+
+# Respaldos de la placa (tools/subir_placa.py)
+src/embedded/respaldos/

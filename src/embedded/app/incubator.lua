@@ -7,6 +7,9 @@
 
 -----------------------------------------------------------------------------
 credentials = require('credentials')
+-- fallback si el credentials.lua de la placa no define el nivel del humidificador
+HUMID_ON  = HUMID_ON or 1
+HUMID_OFF = HUMID_OFF or 0
 
 local M = {
 	name                            = ..., -- module name, upvalue from require('module-name')
@@ -23,7 +26,7 @@ local M = {
 	is_sensorok                     = false,
 	is_simulate_temp_local          = false,
 	rotation_switch_deactivate_time = 10000, -- max amount of time the sensor is down when the incubator is moving in ms
-	rotation_duration               = 50000, -- max amount of time the rotation should last in ms
+	rotation_duration               = 190000, -- ms; el valor efectivo viene de configurator.DEFAULTS / config.json
 	rotation_period                 = 3600000, -- time in ms
 	-- NodeMCU timer maximum limit: 6,844,835 ms (~1.9 hours)
 	-- Use safe maximum of 6,000,000 ms (~1.67 hours) to account for variations
@@ -37,6 +40,8 @@ local M = {
 	hum_turn_on_time                = 0,
 	hum_turn_off_time               = 0,
 	humidifier_timer                = nil,  -- tmr object for max-on-time enforcement
+	pump_on_time                    = 1000, -- ms, accionamiento manual de la bomba
+	pump_timer                      = nil,  -- tmr object para apagar la bomba
 	tray_one_date = 0,
 	tray_two_date = 0,
 	tray_three_date = 0,
@@ -76,7 +81,7 @@ function M.init_values()
 
 	gpio.write(GPIOVOLTEO_UP, 0)
 	gpio.write(GPIOVOLTEO_DOWN, 0)
-	gpio.write(GPIOHUMID, 1)
+	gpio.write(GPIOHUMID, HUMID_OFF)
 	gpio.write(GPIORESISTOR, 0)
 	gpio.write(GPIOVOLTEO_EN, 0)
 end -- end function
@@ -228,8 +233,7 @@ function M.humidifier_switch(status)
 	end
 
 	if status and M.humidifier_enabled then
-		-- logica negada
-		gpio.write(GPIOHUMID, 0)
+		gpio.write(GPIOHUMID, HUMID_ON)
 		log.trace("[H] humidifier pin turned on--------------------")
 		if not M.humidifier_timer then
 			M.humidifier_timer = tmr.create()
@@ -239,7 +243,7 @@ function M.humidifier_switch(status)
 			tmr.ALARM_SINGLE,
 			function()
 				log.warn("[H] humidifier max on time reached, turning off")
-				gpio.write(GPIOHUMID, 1) -- logica negada
+				gpio.write(GPIOHUMID, HUMID_OFF)
 				M.humidifier         = false
 				M.humidifier_enabled = false
 				M.hum_turn_off_time  = M.get_uptime_in_sec()
@@ -248,14 +252,33 @@ function M.humidifier_switch(status)
 		M.humidifier = true
 	else
 		M.humidifier = false
-		-- logica negada
 		if M.humidifier_timer then
 			M.humidifier_timer:stop()
 		end
-		gpio.write(GPIOHUMID, 1)
+		gpio.write(GPIOHUMID, HUMID_OFF)
 		log.trace("[H] humidifier pin turned off--------------------")
 	end -- if end
 end  -- function end
+
+-------------------------------------
+-- @function do_pump 	Enciende la bomba de agua durante pump_on_time ms y la apaga.
+-- Accionamiento manual, independiente de la logica de humidificacion.
+-------------------------------------
+function M.do_pump()
+	log.trace("[P] pump on for " .. M.pump_on_time .. " ms")
+	gpio.write(GPIOHUMID, HUMID_ON)
+	if not M.pump_timer then
+		M.pump_timer = tmr.create()
+	end
+	M.pump_timer:alarm(
+		M.pump_on_time,
+		tmr.ALARM_SINGLE,
+		function()
+			gpio.write(GPIOHUMID, HUMID_OFF)
+			log.trace("[P] pump off")
+		end
+	)
+end
 
 function M.do_rotate_up()
 	log.trace("rotating upppppp")
