@@ -1,12 +1,14 @@
 """Genera docs/inventario.md del manual desde la lista R de despiece_v3_xlsx.py.
 
-Uso: python3 inventario_md.py [salida.md]
+Uso: python3 inventario_md.py [salida.md]  (por defecto, docs/inventario.md de este repositorio)
 """
 import sys
 import unicodedata
+from pathlib import Path
+
 from despiece_v3_xlsx import R
 
-DST = sys.argv[1] if len(sys.argv) > 1 else "/home/pablo/repos/LibreIncu-150-manual/docs/inventario.md"
+DST = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parent.parent / "docs" / "inventario.md")
 
 
 def cant(c, uni):
