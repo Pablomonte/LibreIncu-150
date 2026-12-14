@@ -138,7 +138,7 @@ Antes de empezar el montaje, contar las piezas de cada tabla y marcar la columna
 |   | 1 pack | Bornera PCB paso 7,62 mm 2 vías 20 A (pack x10) | Bornes 220 V de la placa |
 |   | 1 u | Fuente switching 12 V 10 A |  |
 |   | 1 u | Puente H L298N | Canal A: motor de rotación; canal B: bomba y electroválvula del humidificador, en un solo sentido |
-|   | 1 u | Resistencia 10 kΩ 1/4 W | Pull-down de la entrada del canal B del L298N: la bomba queda apagada mientras arranca el ESP32 |
+|   | 1 u | Resistencia 10 kΩ 1/4 W | Pull-down del canal B del L298N, entre IN3 e IN4 (IN4 a GND): la bomba queda apagada mientras arranca el ESP32 |
 |   | 1 u | Sensor BME280 |  |
 |   | 1 u | Cablecanal ranurado 20 x 20 (2 m) |  |
 |   | **a definir** | Cable 0,5 mm² |  |

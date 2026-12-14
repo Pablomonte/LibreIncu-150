@@ -24,6 +24,13 @@ icon: material/power
 - [ ] Recorrido completo entre los dos sensores reed.
 - [ ] Cada final de carrera corta el motor al pisarlo con la mano.
 
+## Humidificación
+
+- [ ] Al encender el equipo, la bomba no arranca sola.
+- [ ] Con «Activar bomba de agua» en la app, la bomba funciona un segundo y la electroválvula abre.
+- [ ] La corriente de la bomba y la electroválvula juntas, en el canal B del L298N, queda por debajo de 2 A.
+- [ ] Al detenerse la bomba, la boquilla no gotea.
+
 ## Ensayo térmico
 
 - [ ] Ensayo de 7 puntos con la cámara vacía, a 37,5 °C.

@@ -8,10 +8,10 @@ El manual publicado está en `docs/`, una página por etapa (orden en `mkdocs.ym
 
 ## Esquemas
 
-`esquemas/modulo-ibt2.svg` y `esquemas/conexion-bomba.svg` son dibujos propios del módulo IBT-2 y del cableado de la bomba (Figuras 22 y 23), no a escala. Se pasan a `docs/img/manual/*.png` de 760 × 560 con Chromium sin ventana:
+`esquemas/conexion-bomba.svg` es un dibujo propio del cableado del canal B del puente H L298N, que acciona la bomba y la electroválvula (Figura 24), no a escala. Se pasa a `docs/img/manual/conexion-bomba.png` de 760 × 560 con Chromium sin ventana:
 
 ```bash
-chromium --headless --hide-scrollbars --window-size=760,560 --screenshot=docs/img/manual/modulo-ibt2.png "file://$PWD/fuentes/esquemas/modulo-ibt2.svg"
+chromium --headless --hide-scrollbars --window-size=760,560 --screenshot=docs/img/manual/conexion-bomba.png "file://$PWD/fuentes/esquemas/conexion-bomba.svg"
 ```
 
 ## Mueble
@@ -73,7 +73,7 @@ Antes de publicar cambios del exportador, ejecutar `python scripts/test_export_m
 
 `docs/planos/v3/` tiene los planos de fabricación de la v3 (LI150-V3) en PDF, copiados sin cambios de `Rediseno/planos/`. Los escriben los generadores de `Rediseno/planos/fuentes/` (`todos.py`) con las cotas de `LibreIncu_Rediseno_Despiece.py`, `fuente_calor.py` y `plantillas_perforacion.py`; la lista, el código y las decisiones están en `Rediseno/PLANOS_V3.md`. `docs/planos/v3/corte/` tiene los DXF de corte de cada pieza, que escribe `Rediseno/planos/fuentes/dxf_corte.py`, copiados sin cambios de `Rediseno/planos/corte/`. `docs/img/planos/v3/*.png` son las miniaturas de los planos: la primera página de cada PDF, pasada a PNG de 420 px de ancho con `pdftoppm -scale-to 420`, sin retoques. `LI150-V3-06-04_desarrollo.png` (Figura 7) es el desarrollo de ese plano, recortado de la página pasada a 200 ppp.
 
-`docs/planos/esquema-electrico-libreincu.pdf` es el esquema eléctrico de la v3. Lo escribe `HardWare/Electro/esquema_libreincu.py` del repositorio Proyecto-Incubadora (`EsquemaLibreIncu.qet`, QElectroTech). El PDF sale del SVG que exporta QElectroTech, pasado a A3 apaisado con `chromium --headless --print-to-pdf`, con `viewBox` agregado y la fuente «Sans Serif» cambiada por DejaVu Sans. `docs/img/planos/esquema-electrico-libreincu.png` es su miniatura, de 420 px de ancho con `pdftoppm -scale-to 420`.
+`docs/planos/esquema-electrico-libreincu.pdf` es el esquema eléctrico de la v3, copia sin cambios de `HardWare/Electro/esquema_electrico_libreincu.pdf`. Lo escribe `HardWare/Electro/esquema_libreincu.py` (`EsquemaLibreIncu.qet`, QElectroTech). El PDF sale del SVG que exporta QElectroTech, pasado a A3 apaisado con `chromium --headless --print-to-pdf`, con `viewBox` agregado y la fuente «Sans Serif» cambiada por DejaVu Sans. `docs/img/planos/esquema-electrico-libreincu.png` es su miniatura, de 420 px de ancho con `pdftoppm -scale-to 420`.
 
 ## Aclaraciones confirmadas por el usuario
 
@@ -85,11 +85,12 @@ Antes de publicar cambios del exportador, ejecutar `python scripts/test_export_m
 - Utilizar vistas CAD para la disposición general y fotos reales para los detalles que el CAD no muestra.
 - Varilla de vínculo: un rulemán 624 a presión en cada agujero de la planchuela, sobre un tornillo M4 × 25 ajustado a la cuna con tuerca y retenido con una tuerca autofrenante.
 - Carro: la tuerca T8 va con tornillos M3 y tuerca; el perno del carro se retiene con una arandela plana M8 y una arandela de retención a presión.
-- Bomba y electroválvula: puente H BTS7960 (IBT-2) en un solo sentido, Hum/GPIO 17 a RPWM, activo en alto; la electroválvula va en paralelo con la bomba. El firmware correspondiente es la rama `humidifier-active-high` de Proyecto-Incubadora (`HUMID_ON = 1`).
+- Puente H: un solo L298N para la rotación (canal A) y la bomba y la electroválvula (canal B, en un solo sentido); sin BTS7960, relé ni step-down. La electroválvula va en paralelo con la bomba. Hum/GPIO 17 es activo en alto (`HUMID_ON = 1`, en `main` desde la rama `humidifier-active-high`).
 
 ## Criterios de corrección
 
 - Las conexiones J11, J6 y J9 se transcriben de los rótulos de las fotografías de la fuente.
+- Canal B del L298N: IN3 desde Hum/GPIO 17 con una resistencia de 10 kΩ a IN4, IN4 a GND y ENB con jumper. Conserva los criterios del cableado anterior con IBT-2: sentido fijo y bomba apagada mientras arranca el ESP32.
 - Se reemplazaron los títulos genéricos de las imágenes por descripciones y pies de figura. La fotografía del mecanismo se identifica como conjunto; los planos KP08 y KFL08/KL08 se identifican por separado.
 - Los ángulos del deflector se expresan como inclinación principal y pliegues, siguiendo la tabla original, sin atribuir todos los ángulos a planos absolutos respecto de la horizontal.
 - Se retiraron del sitio los renders, modelos y manifiestos de la mecánica anterior. Los recursos gráficos del manual son las fotografías de referencia, las capturas del FCStd congelado, los desarrollos acotados de los DXF, los planos de la v3 y el plano del mueble.

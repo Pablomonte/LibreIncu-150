@@ -20,9 +20,8 @@ El tablero eléctrico y de control va en el cajón superior del mueble, arriba d
 |---|---|
 | Protecciones | Disyuntor diferencial e interruptores termomagnéticos. |
 | Alimentación | Fuente de 220 V CA a 12 V CC. |
-| Placa Olivia Control | ESP32 con WiFi; salida TRIAC para la resistencia de 200 W a 220 V CA; comunicación I2C con el BME280; entradas para los sensores de posición de las bandejas y salidas para los dos puentes H. |
-| Puente H L298N | Control del motor de rotación. |
-| Puente H BTS7960 (módulo IBT-2) | Control de la bomba y la electroválvula del humidificador. |
+| Placa Olivia Control | ESP32 con WiFi; salida TRIAC para la resistencia de 200 W a 220 V CA; comunicación I2C con el BME280; entradas para los sensores de posición de las bandejas y salidas para el puente H. |
+| Puente H L298N | Canal A: motor de rotación. Canal B: bomba y electroválvula del humidificador, en un solo sentido. |
 
 ![Placa Olivia y conexiones de potencia rotuladas en la fuente original](img/manual/placa-olivia-potencia.png){ width=440 }
 
@@ -58,57 +57,65 @@ La salida TRIAC **OUT_B** de la placa (**GPIO 14**) alimenta la resistencia de 2
 | VCC | 3,3 V |
 | GND | GND |
 
-## Puente H de la bomba
+## Puente H L298N
 
-La bomba y la electroválvula del humidificador se accionan con el puente H BTS7960 (módulo IBT-2), usado en un solo sentido. **Hum/GPIO 17** se pone en alto mientras la bomba debe funcionar.
+Un solo módulo L298N acciona el motor de rotación por el canal A y la bomba y la electroválvula del humidificador por el canal B, este en un solo sentido. Va atornillado a la caja del tablero por sus 4 agujeros, sobre separadores de 5 mm para que las soldaduras no apoyen en la caja.
 
-**Conector J6.**
+![Módulo puente H L298N con la alimentación, las salidas del motor de rotación y las entradas ENA, IN1 e IN2 rotuladas](img/manual/modulo-puente-h.png){ width=380 }
 
-<div style="display:flex; justify-content:center; align-items:flex-start; gap:12px; flex-wrap:wrap;">
-  <img src="img/manual/j6-humidificador.png" alt="Conector J6 rotulado con VCC de 3,3 V, Hum/GPIO 17 y GND" style="width:30%; height:auto;">
-  <img src="img/manual/modulo-ibt2.png" alt="Esquema del módulo IBT-2 con los bornes B+, B−, M+ y M− y la tira de pines RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC y GND, con la conexión de cada pin a J6" style="width:34%; height:auto;">
-  <img src="img/manual/conexion-bomba.png" alt="Esquema de cableado: J6 de Olivia y una resistencia de 10 kΩ al IBT-2, la fuente de 12 V a B+ y B−, y la bomba y la electroválvula en paralelo en M+ y M−" style="width:34%; height:auto;">
-</div>
+*Figura 21. Módulo L298N. Seguir los rótulos impresos en el módulo: OUT1 y OUT2 son el canal A; OUT3 y OUT4, el canal B.*
 
-*Figuras 21–23. J6, módulo IBT-2 y cableado de la bomba. Seguir los rótulos impresos en el módulo.*
-
-| Señal de J6 | PinOut ESP32 | Conexión al IBT-2 |
-|---|---|---|
-| VCC | 3,3 V | VCC, R_EN y L_EN |
-| Hum | GPIO 17 | RPWM |
-| GND | GND | GND y LPWM |
-
-- **R_EN y L_EN** van los dos a 3,3 V: si uno queda suelto, la bomba no arranca.
-- **LPWM** a GND fija el sentido: con GPIO 17 en alto, M+ queda a 12 V y M− a GND.
-- Una **resistencia de 10 kΩ entre RPWM y GND** mantiene la bomba apagada mientras arranca el ESP32 o si se desconecta el cable de señal.
-- **R_IS y L_IS** quedan sin conectar.
-
-| Borne del IBT-2 | Conexión |
+| Borne del L298N | Conexión |
 |---|---|
-| B+ | +12 V de la fuente |
-| B− | GND de la fuente |
-| M+ | Bomba (+) y un terminal de la electroválvula |
-| M− | Bomba (−) y el otro terminal de la electroválvula |
+| 12V | +12 V de la fuente |
+| GND | GND de la fuente; también el GND de J9 y de J6 |
+| 5V | Sin conectar. El jumper del regulador de 5 V queda puesto: el módulo toma su alimentación lógica de los 12 V. |
+| OUT1 y OUT2 | Motor de rotación |
+| OUT3 | Bomba (+) y un terminal de la electroválvula |
+| OUT4 | Bomba (−) y el otro terminal de la electroválvula |
 
-La electroválvula va en paralelo con la bomba: abre solo mientras la bomba funciona y evita el goteo de la boquilla. Usar cable de 0,75 mm² o más en los bornes de potencia.
+Usar cable de 0,75 mm² o más en los bornes de potencia.
 
-## Puente H de rotación
+### Canal A: motor de rotación
 
-**Conector J9 — Motor A.** Retirar el jumper que normalmente puentea **ENA** en el módulo L298N.
+**Conector J9 — Motor A.** Retirar el jumper que normalmente puentea **ENA**: el motor se habilita con GPIO 13.
 
-<div style="display:flex; justify-content:center; align-items:flex-start; gap:12px; flex-wrap:wrap;">
-  <img src="img/manual/j9-puente-h.png" alt="Conector J9 rotulado con GND y GPIO 2, 15 y 13" style="width:25%; height:auto;">
-  <img src="img/manual/modulo-puente-h.png" alt="Módulo puente H con alimentación, entradas IN1 e IN2 y ENA rotuladas" style="width:50%; height:auto;">
-</div>
+![Conector J9 rotulado con GND y GPIO 2, 15 y 13](img/manual/j9-puente-h.png){ width=160 }
 
-*Figuras 24 y 25. Señales de J9 y conexiones rotuladas del puente H; los asteriscos indican la interrupción mediante finales de carrera.*
+*Figura 22. Señales de J9; los asteriscos indican la interrupción mediante finales de carrera.*
 
-| Señal de J9 | Conexión al puente H |
+| Señal de J9 | Conexión al L298N |
 |---|---|
 | GND | GND |
 | GPIO 2 | IN1 (giro a la derecha), pasando por el final de carrera A |
 | GPIO 15 | IN2 (giro a la izquierda), pasando por el final de carrera B |
 | GPIO 13 | ENA |
+
+### Canal B: bomba y electroválvula
+
+**Conector J6.** **Hum/GPIO 17** se pone en alto mientras la bomba debe funcionar (`HUMID_ON = 1` en `src/embedded/libs/credentials.lua`).
+
+<div style="display:flex; justify-content:center; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+  <img src="img/manual/j6-humidificador.png" alt="Conector J6 rotulado con VCC de 3,3 V, Hum/GPIO 17 y GND" style="width:30%; height:auto;">
+  <img src="img/manual/conexion-bomba.png" alt="Esquema de cableado: Hum/GPIO 17 de J6 a IN3 del L298N, resistencia de 10 kΩ entre IN3 e IN4, IN4 y GND de J6 al GND del módulo, ENB con jumper, la fuente de 12 V a 12V y GND, y la bomba y la electroválvula en paralelo en OUT3 y OUT4" style="width:50%; height:auto;">
+</div>
+
+*Figuras 23 y 24. J6 y cableado del canal B.*
+
+| Señal de J6 | PinOut ESP32 | Conexión al L298N |
+|---|---|---|
+| VCC | 3,3 V | Sin conectar |
+| Hum | GPIO 17 | IN3 |
+| GND | GND | GND |
+
+- **IN4** va a GND y fija el sentido: con GPIO 17 en alto, OUT3 queda a 12 V y OUT4 a GND.
+- El jumper de **ENB** queda puesto: el canal B está siempre habilitado y lo comanda solo IN3.
+- Una **resistencia de 10 kΩ entre IN3 e IN4** (es decir, entre IN3 y GND) mantiene la bomba apagada mientras arranca el ESP32 o si se desconecta el cable de señal. IN3 e IN4 son pines vecinos de la tira del módulo.
+
+La electroválvula va en paralelo con la bomba: abre solo mientras la bomba funciona y evita el goteo de la boquilla.
+
+!!! warning "Corriente del canal B"
+    El L298N entrega hasta 2 A por canal y en el puente caen entre 2 y 3 V, así que la bomba y la electroválvula reciben entre 9 y 10 V. Antes del primer uso, medir la corriente de la bomba y la electroválvula juntas: tiene que quedar por debajo de 2 A, y la electroválvula tiene que abrir con la bomba en marcha.
 
 ## Sensores reed
 
@@ -119,11 +126,11 @@ La electroválvula va en paralelo con la bomba: abre solo mientras la bomba func
 
 ![Sensores reed A y B del mecanismo real](img/manual/sensores-reed.png){ width=280 }
 
-*Figura 26. Sensores magnéticos de posición superior e inferior.*
+*Figura 25. Sensores magnéticos de posición superior e inferior.*
 
 ## Finales de carrera
 
-Los finales de carrera V-156-1C25 interrumpen las señales de mando del puente H:
+Los finales de carrera V-156-1C25 interrumpen las señales de mando del canal A del L298N:
 
-- **Final de carrera A, superior:** interrumpe el cable entre Motor A de Olivia, **GPIO 2**, y **IN1** del puente H. Corta el giro a la derecha.
-- **Final de carrera B, inferior:** interrumpe el cable entre Motor A de Olivia, **GPIO 15**, y **IN2** del puente H. Corta el giro a la izquierda.
+- **Final de carrera A, superior:** interrumpe el cable entre Motor A de Olivia, **GPIO 2**, y **IN1** del L298N. Corta el giro a la derecha.
+- **Final de carrera B, inferior:** interrumpe el cable entre Motor A de Olivia, **GPIO 15**, y **IN2** del L298N. Corta el giro a la izquierda.

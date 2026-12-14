@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="DejaVu Sans, sans-serif">
-  <!-- Cableado completo de la bomba: J6 de Olivia y la resistencia de 10 kΩ al IBT-2,
-       fuente de 12 V a B+/B−, bomba y electroválvula en paralelo en M+/M−. Esquema propio. -->
+  <!-- Cableado de la bomba por el canal B del puente H L298N: J6 de Olivia a IN3, resistencia de
+       10 kΩ entre IN3 e IN4, IN4 a GND, ENB con jumper, fuente de 12 V a 12V y GND, bomba y
+       electroválvula en paralelo en OUT3 y OUT4. Esquema propio. -->
   <rect width="760" height="560" fill="#ffffff"/>
 
   <!-- Olivia J6 -->
@@ -11,71 +12,75 @@
     <text x="36" y="144">Hum / GPIO 17</text>
     <text x="36" y="184">GND</text>
   </g>
+  <text x="222" y="104" font-size="14" fill="#777777">sin conectar</text>
 
   <!-- Fuente 12 V -->
-  <rect x="20" y="330" width="190" height="150" rx="10" fill="#eef2f7" stroke="#44515e" stroke-width="3"/>
-  <text x="115" y="366" text-anchor="middle" font-size="21" font-weight="bold" fill="#26302a">Fuente 12 V</text>
+  <rect x="20" y="340" width="190" height="160" rx="10" fill="#eef2f7" stroke="#44515e" stroke-width="3"/>
+  <text x="115" y="374" text-anchor="middle" font-size="21" font-weight="bold" fill="#26302a">Fuente 12 V</text>
   <g font-size="19" fill="#26302a">
     <text x="36" y="412">+</text>
     <text x="36" y="458">−</text>
   </g>
 
-  <!-- IBT-2 -->
-  <rect x="300" y="150" width="190" height="300" rx="10" fill="#e8efe5" stroke="#3d4a3b" stroke-width="3"/>
-  <text x="395" y="186" text-anchor="middle" font-size="21" font-weight="bold" fill="#26302a">IBT-2</text>
-  <text x="395" y="210" text-anchor="middle" font-size="15" fill="#3d4a3b">BTS7960</text>
+  <!-- L298N -->
+  <rect x="340" y="110" width="180" height="390" rx="10" fill="#e8efe5" stroke="#3d4a3b" stroke-width="3"/>
+  <text x="430" y="148" text-anchor="middle" font-size="21" font-weight="bold" fill="#26302a">L298N</text>
+  <text x="430" y="172" text-anchor="middle" font-size="15" fill="#3d4a3b">canal B</text>
   <g font-size="17" fill="#26302a">
-    <text x="312" y="250">VCC · R_EN · L_EN</text>
-    <text x="312" y="290">RPWM</text>
-    <text x="312" y="330">GND · LPWM</text>
-    <text x="312" y="407">B+</text>
-    <text x="312" y="447">B−</text>
-    <text x="478" y="407" text-anchor="end">M+</text>
-    <text x="478" y="447" text-anchor="end">M−</text>
+    <text x="352" y="214">IN3</text>
+    <text x="352" y="284">IN4</text>
+    <text x="352" y="412">12V</text>
+    <text x="352" y="458">GND</text>
+    <text x="508" y="304" text-anchor="end">OUT3</text>
+    <text x="508" y="364" text-anchor="end">OUT4</text>
+  </g>
+  <g font-size="14" fill="#5b6b58">
+    <text x="352" y="334">ENB: jumper puesto</text>
+    <text x="352" y="488">5V: sin conectar</text>
   </g>
 
-  <!-- señal: J6 → IBT-2 -->
+  <!-- señal: Hum → IN3; 10 kΩ entre IN3 e IN4; IN4 y GND de J6 al GND del módulo -->
   <g stroke-width="4" fill="none">
-    <path d="M210 98 H250 V244 H300" stroke="#e65100"/>
-    <path d="M210 138 H270 V284 H300" stroke="#1565c0"/>
-    <path d="M210 178 H230 V324 H300" stroke="#222222"/>
+    <path d="M210 138 H300 V208 H340" stroke="#1565c0"/>
+    <path d="M210 178 H235 V451" stroke="#222222"/>
+    <path d="M340 278 H235" stroke="#222222"/>
   </g>
-  <!-- pull-down 10 kΩ entre RPWM y GND -->
   <g stroke="#555555" stroke-width="3" fill="none">
-    <line x1="270" y1="284" x2="270" y2="296"/>
-    <rect x="262" y="296" width="16" height="22" fill="#ffffff"/>
-    <line x1="270" y1="318" x2="270" y2="324"/>
-    <line x1="270" y1="324" x2="230" y2="324"/>
+    <line x1="300" y1="208" x2="300" y2="230"/>
+    <rect x="292" y="230" width="16" height="26" fill="#ffffff"/>
+    <line x1="300" y1="256" x2="300" y2="278"/>
   </g>
-  <circle cx="270" cy="284" r="5" fill="#1565c0"/>
-  <circle cx="270" cy="324" r="5" fill="#222222"/>
-  <text x="250" y="352" text-anchor="middle" font-size="15" fill="#444444">10 kΩ</text>
+  <circle cx="300" cy="208" r="5" fill="#1565c0"/>
+  <circle cx="300" cy="278" r="5" fill="#222222"/>
+  <circle cx="235" cy="278" r="5" fill="#222222"/>
+  <circle cx="235" cy="451" r="7" fill="#222222"/>
+  <text x="286" y="249" text-anchor="end" font-size="15" fill="#444444">10 kΩ</text>
 
-  <!-- potencia: fuente → B+/B− -->
+  <!-- potencia: fuente → 12V y GND -->
   <g stroke-width="6" fill="none">
-    <path d="M210 405 H300" stroke="#c62828"/>
-    <path d="M210 451 H300" stroke="#222222"/>
+    <path d="M210 405 H340" stroke="#c62828"/>
+    <path d="M210 451 H340" stroke="#222222"/>
   </g>
-  <text x="255" y="500" text-anchor="middle" font-size="15" fill="#555555">cable ≥ 0,75 mm²</text>
+  <text x="275" y="530" text-anchor="middle" font-size="15" fill="#555555">cable ≥ 0,75 mm²</text>
 
-  <!-- carga: M+/M− → bomba y electroválvula en paralelo -->
+  <!-- carga: OUT3/OUT4 → bomba y electroválvula en paralelo -->
   <g stroke-width="6" fill="none">
-    <path d="M490 401 H540 V120 H590" stroke="#c62828"/>
-    <path d="M490 441 H570 V160 H590" stroke="#222222"/>
-    <path d="M540 340 H590" stroke="#c62828"/>
-    <path d="M570 380 H590" stroke="#222222"/>
+    <path d="M520 298 H560" stroke="#c62828"/>
+    <path d="M610 120 H560 V340 H610" stroke="#c62828"/>
+    <path d="M520 358 H585" stroke="#222222"/>
+    <path d="M610 160 H585 V380 H610" stroke="#222222"/>
   </g>
-  <circle cx="540" cy="340" r="7" fill="#c62828"/>
-  <circle cx="570" cy="380" r="7" fill="#222222"/>
+  <circle cx="560" cy="298" r="7" fill="#c62828"/>
+  <circle cx="585" cy="358" r="7" fill="#222222"/>
 
-  <rect x="590" y="90" width="150" height="100" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
-  <text x="665" y="132" text-anchor="middle" font-size="20" font-weight="bold" fill="#26302a">Bomba</text>
-  <text x="665" y="158" text-anchor="middle" font-size="16" fill="#5b4a33">12 V</text>
-  <text x="600" y="114" font-size="16" fill="#c62828">+</text>
-  <text x="600" y="176" font-size="16" fill="#222222">−</text>
+  <rect x="610" y="90" width="130" height="100" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
+  <text x="675" y="132" text-anchor="middle" font-size="20" font-weight="bold" fill="#26302a">Bomba</text>
+  <text x="675" y="158" text-anchor="middle" font-size="16" fill="#5b4a33">12 V</text>
+  <text x="620" y="114" font-size="16" fill="#c62828">+</text>
+  <text x="620" y="176" font-size="16" fill="#222222">−</text>
 
-  <rect x="590" y="310" width="150" height="100" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
-  <text x="665" y="352" text-anchor="middle" font-size="19" font-weight="bold" fill="#26302a">Electro-</text>
-  <text x="665" y="376" text-anchor="middle" font-size="19" font-weight="bold" fill="#26302a">válvula</text>
-  <text x="665" y="398" text-anchor="middle" font-size="15" fill="#5b4a33">12 V</text>
+  <rect x="610" y="310" width="130" height="100" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
+  <text x="675" y="352" text-anchor="middle" font-size="19" font-weight="bold" fill="#26302a">Electro-</text>
+  <text x="675" y="376" text-anchor="middle" font-size="19" font-weight="bold" fill="#26302a">válvula</text>
+  <text x="675" y="398" text-anchor="middle" font-size="15" fill="#5b4a33">12 V</text>
 </svg>
