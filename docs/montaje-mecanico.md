@@ -14,9 +14,12 @@ Armar el cuerpo con las piezas de la [lista de corte](compra-y-corte.md#mueble) 
 2. **Techo.** Antes de colocarlo, perforar con la plantilla del techo el agujero de Ø28 mm del motor, a 15 mm del canto del lateral del husillo y 40 mm del canto trasero, y los pases al cajón: Ø25 mm para los cables y Ø14 mm para la manguera del aspersor. Colocarlo entre los laterales, con su cara superior a 112 mm del borde superior de los laterales: la cámara queda de 974 mm de alto. Las cotas «desde el techo» de esta página y las plantillas superiores se toman desde la cara inferior de esta pieza.
 3. **Frente del cajón.** Colocarlo entre los laterales, sobre el techo y al ras del frente.
 4. **Fondo.** Perforar sus pases, sobre el techo: Ø20 mm del desagote y Ø14 mm del cable de alimentación y de la entrada de agua. Atornillarlo por detrás, sobre los cantos de los laterales, de la tapa inferior y del techo, con tornillos para madera de 4 × 40 mm de cabeza fresada. Su borde superior queda al ras de los laterales.
-5. **Tapa superior.** Apoyarla sobre los laterales, el fondo y el frente del cajón, al ras del frente y de la cara trasera del fondo, y unirla al fondo con dos bisagras ficha de 63 mm, a 80 mm de cada costado. No se encola ni lleva tarugos: se levanta hacia atrás para abrir el cajón.
-6. **Puerta.** Calzar los perfiles U en sus cuatro cantos y montarla delante de la cámara con dos bisagras ficha de 63 mm y el cierre de tracción. Cubre desde abajo hasta el canto del techo; el frente del cajón, donde va el tablero eléctrico y de control, queda a la vista.
-7. **Terminación.** Calzar los perfiles U en los cantos delanteros de los laterales y de la tapa inferior, colocar el burlete tipo D en el marco de la puerta y atornillar las cuatro patas de goma.
+!!! note "Nota Importante 📖 "
+    🪛 Coloque el fondo luego de montar el husillo, el carro y cablear los finales de carrera.
+   
+6. **Tapa superior.** Apoyarla sobre los laterales, el fondo y el frente del cajón, al ras del frente y de la cara trasera del fondo, y unirla al fondo con dos bisagras ficha de 63 mm, a 80 mm de cada costado. No se encola ni lleva tarugos: se levanta hacia atrás para abrir el cajón.
+7. **Puerta.** Calzar los perfiles U en sus cuatro cantos y montarla delante de la cámara con dos bisagras ficha de 63 mm y el cierre de tracción. Cubre desde abajo hasta el canto del techo; el frente del cajón, donde va el tablero eléctrico y de control, queda a la vista.
+8. **Terminación.** Calzar los perfiles U en los cantos delanteros de los laterales y de la tapa inferior, colocar el burlete tipo D en el marco de la puerta y atornillar las cuatro patas de goma.
 
 ## Bandejas
 
@@ -45,7 +48,7 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 ### Husillo y motor
 
 1. **Montar el carro en el husillo.**
-    - Colocar las dos mitades de la tuerca antijuego, una en cada oreja del carro, y fijar cada brida con cuatro tornillos M3 × 12 mm con tuerca.
+    - Colocar las dos mitades de la tuerca antijuego, una en cada oreja del carro, y fijar cada brida con tornillos M3 × 12 mm con tuerca. Se utiliza una arandela de 8,5mm de diámetro interno con perforaciones para sostener la tuerca sin agujeros
     - Enhebrar el carro sobre el husillo.
     - Ajustar la altura inicial, de la mitad del husillo hacia abajo.
 2. **Montar los soportes KP08 y el motor.**
