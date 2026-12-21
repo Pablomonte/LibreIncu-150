@@ -6,7 +6,7 @@
         <conductors type="multi" num="" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" />
         <report label="%f-%l%c" />
     </newdiagrams>
-    <diagram title="Esquema eléctrico LibreIncu 150 v3" author="Pablo - AlterMundi" date="20261214" folio="%id/%total" filename="" plant="" locmach="" indexrev="" version="0.90" order="1" cols="23" colsize="60" rows="10" rowsize="80" height="820" displaycols="true" displayrows="true" displayAt="bottom" auto_page_num="" freezeNewConductor="false" freezeNewElement="false">
+    <diagram title="Esquema eléctrico LibreIncu 150 v3" author="Pablo - AlterMundi" date="20261221" folio="%id/%total" filename="" plant="" locmach="" indexrev="" version="0.90" order="1" cols="23" colsize="60" rows="10" rowsize="80" height="820" displaycols="true" displayrows="true" displayAt="bottom" auto_page_num="" freezeNewConductor="false" freezeNewElement="false">
         <defaultconductor type="multi" num="" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" />
         <elements>
             <element type="embed://import/libreincu/enchufe.elmt" x="110" y="110" z="10" orientation="0" uuid="{fda1780a-08ae-5dd4-90af-a22966f10757}" prefix="" freezeLabel="false">
@@ -98,7 +98,7 @@
                         <text>F2</text>
                     </dynamic_elmt_text>
                     <dynamic_elmt_text x="8" y="-10" rotation="0" uuid="{f819a937-ac6f-575d-aea5-95a717dedc9a}" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
-                        <text>5 A</text>
+                        <text>4 A</text>
                     </dynamic_elmt_text>
                 </dynamic_texts>
                 <texts_groups />
@@ -117,7 +117,7 @@
                         <text>F3</text>
                     </dynamic_elmt_text>
                     <dynamic_elmt_text x="8" y="-10" rotation="0" uuid="{2762d159-f787-5dcd-8888-21e27a0828f7}" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
-                        <text>1 A</text>
+                        <text>4 A</text>
                     </dynamic_elmt_text>
                 </dynamic_texts>
                 <texts_groups />
@@ -448,7 +448,7 @@
                 </dynamic_texts>
                 <texts_groups />
             </element>
-            <element type="embed://import/10_electric/10_allpole/395_electronics_semiconductors/01_resistors/resistance.elmt" x="940" y="440" z="10" orientation="0" uuid="{0531a853-ef44-5f51-9b03-470750cd9da4}" prefix="" freezeLabel="false">
+            <element type="embed://import/10_electric/10_allpole/395_electronics_semiconductors/01_resistors/resistance.elmt" x="920" y="410" z="10" orientation="1" uuid="{0531a853-ef44-5f51-9b03-470750cd9da4}" prefix="" freezeLabel="false">
                 <terminals>
                     <terminal id="84" x="0" y="-16" orientation="0" />
                     <terminal id="85" x="0" y="16" orientation="2" />
@@ -458,19 +458,35 @@
                     <elementInformation name="label" show="1">R1</elementInformation>
                 </elementInformations>
                 <dynamic_texts>
-                    <dynamic_elmt_text x="-42" y="-14" rotation="0" uuid="{c7ca1089-bcec-5737-b3e2-0dc222bb7f7d}" font="Sans Serif,8,-1,5,75,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
-                        <text>R1</text>
+                    <dynamic_elmt_text x="14" y="22" rotation="270" uuid="{c7ca1089-bcec-5737-b3e2-0dc222bb7f7d}" font="Sans Serif,7,-1,5,75,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
+                        <text>R1 · 1 kΩ</text>
                     </dynamic_elmt_text>
-                    <dynamic_elmt_text x="-42" y="0" rotation="0" uuid="{9cb8cd35-b32d-52f8-807d-3c11cdc8e5f4}" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
-                        <text>10 kΩ</text>
+                </dynamic_texts>
+                <texts_groups />
+            </element>
+            <element type="embed://import/10_electric/10_allpole/380_signaling_operating/20_push_buttons/poussoir.elmt" x="980" y="380" z="10" orientation="0" uuid="{f30c0d89-79a8-5680-9cbe-8ce38a7de501}" prefix="" freezeLabel="false">
+                <terminals>
+                    <terminal id="86" x="0" y="-17" orientation="0" />
+                    <terminal id="87" x="0" y="17" orientation="2" />
+                </terminals>
+                <inputs />
+                <elementInformations>
+                    <elementInformation name="label" show="1">S4</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text x="-70" y="-14" rotation="0" uuid="{6710600e-707e-50bb-8015-0a2aa058ae6a}" font="Sans Serif,7,-1,5,75,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
+                        <text>S4 · Purga</text>
+                    </dynamic_elmt_text>
+                    <dynamic_elmt_text x="-70" y="-3" rotation="0" uuid="{14521995-1406-574a-a3fd-c2cf361ffac7}" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_from="UserText" frame="false" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" keep_visual_rotation="false">
+                        <text>pulsador NA</text>
                     </dynamic_elmt_text>
                 </dynamic_texts>
                 <texts_groups />
             </element>
             <element type="embed://import/libreincu/bomba_12v.elmt" x="1240" y="380" z="10" orientation="0" uuid="{23e650c1-c0dc-571a-b364-0f1db0821eef}" prefix="" freezeLabel="false">
                 <terminals>
-                    <terminal id="86" x="0" y="-26" orientation="0" />
-                    <terminal id="87" x="0" y="26" orientation="2" />
+                    <terminal id="88" x="0" y="-26" orientation="0" />
+                    <terminal id="89" x="0" y="26" orientation="2" />
                 </terminals>
                 <inputs />
                 <elementInformations>
@@ -485,8 +501,8 @@
             </element>
             <element type="embed://import/10_electric/10_allpole/391_consumers_actuators/20_valves/electrovanne.elmt" x="1300" y="380" z="10" orientation="0" uuid="{58d33a92-9eea-5f7c-b9be-17d902d6de7b}" prefix="" freezeLabel="false">
                 <terminals>
-                    <terminal id="88" x="0" y="-16" orientation="0" />
-                    <terminal id="89" x="0" y="16" orientation="2" />
+                    <terminal id="90" x="0" y="-16" orientation="0" />
+                    <terminal id="91" x="0" y="16" orientation="2" />
                 </terminals>
                 <inputs />
                 <elementInformations>
@@ -504,10 +520,10 @@
             </element>
             <element type="embed://import/libreincu/bme280.elmt" x="1040" y="545" z="10" orientation="0" uuid="{a9faa3ec-1f06-50d6-9450-6b85a010f450}" prefix="" freezeLabel="false">
                 <terminals>
-                    <terminal id="90" x="-16" y="15" orientation="3" />
-                    <terminal id="91" x="-16" y="35" orientation="3" />
-                    <terminal id="92" x="-16" y="55" orientation="3" />
-                    <terminal id="93" x="-16" y="75" orientation="3" />
+                    <terminal id="92" x="-16" y="15" orientation="3" />
+                    <terminal id="93" x="-16" y="35" orientation="3" />
+                    <terminal id="94" x="-16" y="55" orientation="3" />
+                    <terminal id="95" x="-16" y="75" orientation="3" />
                 </terminals>
                 <inputs />
                 <elementInformations>
@@ -518,8 +534,8 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_07/en_60617_07_20/en_60617_07_20_02.elmt" x="960" y="680" z="10" orientation="1" uuid="{730ebe82-ec70-5b09-a020-cdba79a26a13}" prefix="" freezeLabel="false">
                 <terminals>
-                    <terminal id="94" x="0" y="26" orientation="2" />
-                    <terminal id="95" x="0" y="-26" orientation="0" />
+                    <terminal id="96" x="0" y="26" orientation="2" />
+                    <terminal id="97" x="0" y="-26" orientation="0" />
                 </terminals>
                 <inputs />
                 <elementInformations>
@@ -537,8 +553,8 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_07/en_60617_07_20/en_60617_07_20_02.elmt" x="960" y="760" z="10" orientation="1" uuid="{e0012547-7a7c-56f8-bac3-458237059a8c}" prefix="" freezeLabel="false">
                 <terminals>
-                    <terminal id="96" x="0" y="26" orientation="2" />
-                    <terminal id="97" x="0" y="-26" orientation="0" />
+                    <terminal id="98" x="0" y="26" orientation="2" />
+                    <terminal id="99" x="0" y="-26" orientation="0" />
                 </terminals>
                 <inputs />
                 <elementInformations>
@@ -753,23 +769,28 @@
                 <segment orientation="horizontal" length="30" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GPIO 17" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="36" terminal2="69" freezeLabel="false">
-                <segment orientation="horizontal" length="80" />
-                <segment orientation="horizontal" length="80" />
+            <conductor type="multi" num="GPIO 17" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="36" terminal2="85" freezeLabel="false">
+                <segment orientation="horizontal" length="20" />
+                <segment orientation="horizontal" length="20" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GPIO 17" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="84" terminal2="69" freezeLabel="false">
-                <segment orientation="vertical" length="-10" />
-                <segment orientation="horizontal" length="80" />
+            <conductor type="multi" num="IN3" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="84" terminal2="69" freezeLabel="false">
+                <segment orientation="horizontal" length="40" />
+                <segment orientation="horizontal" length="40" />
+                <sequentialNumbers />
+            </conductor>
+            <conductor type="multi" num="3,3 V" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#f08c00" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="35" terminal2="86" freezeLabel="false">
+                <segment orientation="horizontal" length="120" />
+                <segment orientation="vertical" length="9" />
+                <sequentialNumbers />
+            </conductor>
+            <conductor type="multi" num="IN3" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="87" terminal2="69" freezeLabel="false">
+                <segment orientation="vertical" length="9" />
+                <segment orientation="horizontal" length="40" />
                 <sequentialNumbers />
             </conductor>
             <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="37" terminal2="71" freezeLabel="false">
                 <segment orientation="horizontal" length="80" />
-                <segment orientation="horizontal" length="80" />
-                <sequentialNumbers />
-            </conductor>
-            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="85" terminal2="71" freezeLabel="false">
-                <segment orientation="vertical" length="10" />
                 <segment orientation="horizontal" length="80" />
                 <sequentialNumbers />
             </conductor>
@@ -779,62 +800,62 @@
                 <segment orientation="horizontal" length="15" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="OUT3" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#d62020" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="76" terminal2="86" freezeLabel="false">
+            <conductor type="multi" num="OUT3" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#d62020" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="76" terminal2="88" freezeLabel="false">
                 <segment orientation="horizontal" length="25" />
                 <segment orientation="horizontal" length="25" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="OUT4" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="77" terminal2="87" freezeLabel="false">
+            <conductor type="multi" num="OUT4" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="77" terminal2="89" freezeLabel="false">
                 <segment orientation="horizontal" length="25" />
                 <segment orientation="horizontal" length="25" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="OUT3" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#d62020" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="86" terminal2="88" freezeLabel="false">
+            <conductor type="multi" num="OUT3" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#d62020" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="88" terminal2="90" freezeLabel="false">
                 <segment orientation="horizontal" length="60" />
                 <segment orientation="vertical" length="10" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="OUT4" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="89" terminal2="87" freezeLabel="false">
+            <conductor type="multi" num="OUT4" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="91" terminal2="89" freezeLabel="false">
                 <segment orientation="vertical" length="10" />
                 <segment orientation="horizontal" length="-60" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="SDA · GPIO 32" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="38" terminal2="90" freezeLabel="false">
+            <conductor type="multi" num="SDA · GPIO 32" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="38" terminal2="92" freezeLabel="false">
                 <segment orientation="horizontal" length="80" />
                 <segment orientation="horizontal" length="80" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="SCL · GPIO 33" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="39" terminal2="91" freezeLabel="false">
+            <conductor type="multi" num="SCL · GPIO 33" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="39" terminal2="93" freezeLabel="false">
                 <segment orientation="horizontal" length="80" />
                 <segment orientation="horizontal" length="80" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="3,3 V" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#f08c00" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="40" terminal2="92" freezeLabel="false">
+            <conductor type="multi" num="3,3 V" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#f08c00" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="40" terminal2="94" freezeLabel="false">
                 <segment orientation="horizontal" length="80" />
                 <segment orientation="horizontal" length="80" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="41" terminal2="93" freezeLabel="false">
+            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="41" terminal2="95" freezeLabel="false">
                 <segment orientation="horizontal" length="80" />
                 <segment orientation="horizontal" length="80" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GPIO 35" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="42" terminal2="94" freezeLabel="false">
+            <conductor type="multi" num="GPIO 35" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="42" terminal2="96" freezeLabel="false">
                 <segment orientation="horizontal" length="35" />
                 <segment orientation="horizontal" length="35" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="43" terminal2="95" freezeLabel="false">
+            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="43" terminal2="97" freezeLabel="false">
                 <segment orientation="horizontal" length="130" />
                 <segment orientation="vertical" length="-20" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GPIO 34" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="44" terminal2="96" freezeLabel="false">
+            <conductor type="multi" num="GPIO 34" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#1a2a8c" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="44" terminal2="98" freezeLabel="false">
                 <segment orientation="horizontal" length="35" />
                 <segment orientation="horizontal" length="35" />
                 <sequentialNumbers />
             </conductor>
-            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="45" terminal2="97" freezeLabel="false">
+            <conductor type="multi" num="GND" formula="" cable="" bus="" function="" tension_protocol="" conductor_color="" conductor_section="" color="#000000" bicolor="false" color2="#000000" dash-size="4" numsize="7" condsize="1" displaytext="0" onetextperfolio="0" vertirotatetext="270" horizrotatetext="0" text_color="#000000" horizontal-alignment="AlignBottom" vertical-alignment="AlignRight" x="0" y="0" terminal1="45" terminal2="99" freezeLabel="false">
                 <segment orientation="horizontal" length="130" />
                 <segment orientation="vertical" length="-20" />
                 <sequentialNumbers />
@@ -845,7 +866,6 @@
             <input x="350" y="236" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:8pt; font-weight:700; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Resistencia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,8,-1,5,75,0,0,0,0,0" />
             <input x="450" y="236" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:8pt; font-weight:700; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Electrónica&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,8,-1,5,75,0,0,0,0,0" />
             <input x="384" y="612" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:7pt; font-weight:700; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Budinera (extraíble)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,7,-1,5,75,0,0,0,0,0" />
-            <input x="866" y="338" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;sin conectar&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,7,-1,5,50,0,0,0,0,0" />
             <input x="1166" y="553" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:8pt; font-weight:700; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Colores de los cables&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,8,-1,5,75,0,0,0,0,0" />
             <input x="1218" y="571" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;L, fase 220 V&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,7,-1,5,50,0,0,0,0,0" />
             <input x="1218" y="591" rotation="0" text="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;&#10;&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;&#10;p, li { white-space: pre-wrap; }&#10;&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans Serif'; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;&#10;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;N, neutro&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" font="Sans Serif,7,-1,5,50,0,0,0,0,0" />
@@ -980,6 +1000,44 @@
                         <names>
                             <name lang="es">380_signaling_operating</name>
                         </names>
+                        <category name="20_push_buttons">
+                            <names>
+                                <name lang="es">20_push_buttons</name>
+                            </names>
+                            <element name="poussoir.elmt">
+                                <definition link_type="master" height="60" hotspot_y="29" version="0.5" type="element" hotspot_x="14" width="20">
+                                    <uuid uuid="{B7E19699-CDD6-471B-B99D-8F31818E7C9A}" />
+                                    <names>
+                                        <name lang="ar">زرّ ضاغط</name>
+                                        <name lang="pt">Botão de pressão (NA)</name>
+                                        <name lang="fr">Bouton poussoir</name>
+                                        <name lang="de">Drucktaster Schliesser</name>
+                                        <name lang="en">Push-button</name>
+                                        <name lang="it">Pulsante (NA)</name>
+                                        <name lang="ru">Кнопка (НР)</name>
+                                        <name lang="nl">Drukknop (NO)</name>
+                                        <name lang="pl">Łącznik przyciskowy z powrotem samoczynnym</name>
+                                        <name lang="es">Pulsador</name>
+                                        <name lang="cs">Tlačítko</name>
+                                        <name lang="el">Μπουτόν, ανοικτή επαφή</name>
+                                    </names>
+                                    <kindInformations>
+                                        <kindInformation show="1" name="type">commutator</kindInformation>
+                                    </kindInformations>
+                                    <informations>Author: The QElectroTech team
+License: see http://qelectrotech.org/wiki/doc/elements_license</informations>
+                                    <description>
+                                        <polygon x2="0" closed="false" x1="-5" x3="0" style="line-style:normal;line-weight:normal;filling:none;color:black" y2="10" y3="20" y1="-10" antialias="true" />
+                                        <line x2="0" x1="0" end2="none" length1="1.5" end1="none" style="line-style:normal;line-weight:normal;filling:none;color:black" length2="1.5" y2="-10" y1="-20" antialias="false" />
+                                        <input x="2.75" tagg="label" y="3" text="_" size="9" />
+                                        <line x2="-3" x1="-10" end2="none" length1="1.5" end1="none" style="line-style:dashed;line-weight:thin;filling:none;color:black" length2="1.5" y2="0" y1="0" antialias="false" />
+                                        <polygon x2="-10" y4="5" closed="false" x1="-7" x3="-10" style="line-style:normal;line-weight:thin;filling:none;color:black" y2="-5" y3="5" x4="-7" y1="-5" antialias="false" />
+                                        <terminal x="0" y="-21" orientation="n" />
+                                        <terminal x="0" y="21" orientation="s" />
+                                    </description>
+                                </definition>
+                            </element>
+                        </category>
                         <category name="21_selector_switches">
                             <names>
                                 <name lang="es">21_selector_switches</name>

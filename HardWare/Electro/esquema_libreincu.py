@@ -6,7 +6,8 @@ Uso: python3 esquema_libreincu.py  (solo biblioteca estándar; escribe EsquemaLi
 Izquierda, 220 V CA: enchufe, diferencial, tres térmicas y sus circuitos (luz y ventilador,
 resistencia por el TRIAC de Olivia, fuente de 12 V). Derecha, 12 V CC: placa Olivia con sus
 conectores y los módulos que cuelgan de cada uno. Un solo puente H L298N: el canal A mueve el
-motor de rotación y el canal B, en un solo sentido, la bomba y la electroválvula. Los símbolos oficiales están en elementos/;
+motor de rotación y el canal B, en un solo sentido, la bomba y la electroválvula; el pulsador de purga
+hace andar la bomba sin el ESP32. Los símbolos oficiales están en elementos/;
 Olivia, los módulos, la fuente, la bomba, la lámpara, el ventilador y los conectores son bloques
 propios dibujados acá. Pines de Olivia según HardWare/Electro/Olivia_control/v0.2/v0.2.kicad_sch.
 """
@@ -53,6 +54,7 @@ def simbolos():
     s["calef"] = oficial("resistance_chauffante.elmt", "10_electric/10_allpole/391_consumers_actuators/50_heatings")
     s["termo"] = oficial("thermostat_nc.elmt", "10_electric/10_allpole/390_sensors_instruments/15_sensors_temperature")
     s["res"] = oficial("resistance.elmt", "10_electric/10_allpole/395_electronics_semiconductors/01_resistors")
+    s["pulsador"] = oficial("poussoir.elmt", "10_electric/10_allpole/380_signaling_operating/20_push_buttons")
     s["olivia"] = olivia()
     s["l298n"] = l298n()
     s["bme"] = bme280()
@@ -252,7 +254,7 @@ def folio():
 
     # ---- térmicas: F1 luz y ventilador, F2 resistencia, F3 electrónica
     XF = {"F1": 250, "F2": 400, "F3": 500}
-    TIT = {"F1": ("Luz y ventilador", "1 A"), "F2": ("Resistencia", "5 A"), "F3": ("Electrónica", "1 A")}
+    TIT = {"F1": ("Luz y ventilador", "1 A"), "F2": ("Resistencia", "4 A"), "F3": ("Electrónica", "4 A")}
     F = {}
     for r, x in XF.items():
         F[r] = el(s["term"], x, 320, r)
@@ -341,18 +343,21 @@ def folio():
     f.conductor(U2, "OUT1", M1, (0, -30), ROJO, "OUT1")
     f.conductor(U2, "OUT2", M1, (0, 30), NEGRO, "OUT2")
 
-    # ---- J6 → canal B del L298N, pull-down R1 en IN3 e IN4 a GND; OUT3 y OUT4 a la bomba y la electroválvula
-    f.texto(866, 338, "sin conectar", 7)
-    R1 = el(s["res"], 940, 440, "R1")
-    R1.texto("R1", -42, -14, 8, True).texto("10 kΩ", -42, 0, 7)
+    # ---- J6 → canal B del L298N: GPIO 17 a IN3 por R1 en serie, pulsador de purga S4 de VCC a IN3,
+    #      IN4 a GND; OUT3 y OUT4 a la bomba y la electroválvula
+    R1 = el(s["res"], 920, 410, "R1", orient=1)
+    R1.texto("R1 · 1 kΩ", -22, 14, 7, True)
+    S4 = el(s["pulsador"], 980, 380, "S4")
+    S4.texto("S4 · Purga", -70, -14, 7, True).texto("pulsador NA", -70, -3, 7)
     M2 = el(s["bomba"], 1240, 380, "M2")
     M2.texto("M2 · Bomba de agua 12 V", -40, -58, 7, True)
     Y1 = el(s["valv"], 1300, 380, "Y1")
     Y1.texto("Y1 · Electroválvula", -100, 34, 7, True).texto("12 V 1/2\"", -100, 45, 7)
-    f.conductor(U1, "J6.HUM", U2, "IN3", SENAL, "GPIO 17")
-    f.conductor(R1, (0, -20), U2, "IN3", SENAL, "GPIO 17", via=[(940, 410)])
+    f.conductor(U1, "J6.HUM", R1, (0, 20), SENAL, "GPIO 17")
+    f.conductor(R1, (0, -20), U2, "IN3", SENAL, "IN3")
+    f.conductor(U1, "J6.VCC", S4, (0, -21), NARANJA, "3,3 V", via=[(980, 350)])
+    f.conductor(S4, (0, 21), U2, "IN3", SENAL, "IN3", via=[(980, 410)])
     f.conductor(U1, "J6.GND", U2, "GND.B", NEGRO, "GND")
-    f.conductor(R1, (0, 20), U2, "GND.B", NEGRO, "GND", via=[(940, 470)])
     f.conductor(U2, "IN4", U2, "GND.B", NEGRO, "GND", via=[(1005, 450), (1005, 470)])
     f.conductor(U2, "OUT3", M2, "+", ROJO, "OUT3")
     f.conductor(U2, "OUT4", M2, "-", NEGRO, "OUT4")
