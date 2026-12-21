@@ -1083,7 +1083,7 @@ def fondo():
         "Pre-agujero Ø%s × %s en el canto de la otra placa (LI150-V3-01-01, 01-02, 01-04 y 01-05)."
         % (fmt(PILOT_D), fmt(PILOT_EDGE)),
         "Se atornilla por detrás de los laterales, la tapa inferior y el techo, al ras de los laterales arriba.",
-        "Pases PA y PE: cable de alimentación y manguera de entrada de agua; DG: desagote. Detalle de unión: "
+        "PA: cable de alimentación; PE: pasamuro de 1/2\" de la entrada de agua; DG: desagote. Detalle de unión: "
         "LI150-V3-01-00 H2.",
     )):
         sh.text((190, ytop - 5 - 4.5 * i), t_, 5.5)
@@ -1732,7 +1732,7 @@ def cajon_tablero():
              "techo: eje del motor y acople; lo tapa la brida")]
     rows += [(tag, fmt(CW - x), fmt(y), "Ø%s" % fmt(d), what) for tag, ((x, y), d), what in passes]
     what = {"DG": "fondo: desagote de la caja de bomba, afuera", "PA": "fondo: cable de alimentación al tablero",
-            "PE": "fondo: manguera de entrada de agua a la bomba"}
+            "PE": "fondo: pasamuro de 1/2\" de la entrada de agua a la bomba"}
     for name, ((x, z), d) in G.BACK_PASSES.items():
         tag = BACK_PASS_TAGS[name]
         rows.append((tag, fmt(CW - x), "%s sobre el techo" % fmt(z - G.ROOF_TOP_Z), "Ø%s" % fmt(d), what[tag]))
@@ -1746,8 +1746,8 @@ def cajon_tablero():
         "Caja de bomba y electroválvula en la esquina del lateral opuesto y el fondo.",
         "Prensacables %s en la cara trasera de la caja del tablero, entre la caja de bomba y el motor" % GLAND,
         "(rectángulo punteado), uno por cable: alimentación (PA), cámara (PC), motor, bomba y electroválvula.",
-        "Mangueras: entrada de agua por PE a la pared trasera de la caja de bomba; salida al aspersor por PM,",
-        "en el piso de la caja; desagote por DG, desde el punto más bajo de la caja.",
+        "Mangueras: entrada de agua por el pasamuro PE a la pared trasera de la caja de bomba; salida por PM,",
+        "en el piso de la caja, al aspersor; desagote por DG, desde el punto más bajo de la caja.",
         "Cajas atornilladas al techo por los agujeros de su fondo: tornillo para madera 4 × 16.",
         "Sin ventilación: las dos cajas son IP65. Frente del cajón sin agujeros.",
         "Cotas de la planta desde las caras de adentro del cajón.",
