@@ -76,6 +76,11 @@ def fmt(x):
     return ("%.1f" % x).rstrip("0").rstrip(".").replace(".", ",")
 
 
+def dxf_num(x):
+    """Número para el DXF: punto decimal, sin ceros de más."""
+    return ("%.3f" % x).rstrip("0").rstrip(".")
+
+
 class Sheet:
     """Dibujo en mm (x a la derecha, y hacia arriba) que se escribe a PDF y DXF."""
 
@@ -193,7 +198,7 @@ class Sheet:
     def write_dxf(self, path):
         layers = ("CORTE", "AGUJEROS", "REFERENCIA", "TEXTO")
         out = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "9", "$INSUNITS", "70", "4",
-               "9", "$EXTMIN", "10", "0", "20", "0", "9", "$EXTMAX", "10", fmt(self.w), "20", fmt(self.h),
+               "9", "$EXTMIN", "10", "0", "20", "0", "9", "$EXTMAX", "10", dxf_num(self.w), "20", dxf_num(self.h),
                "0", "ENDSEC", "0", "SECTION", "2", "TABLES", "0", "TABLE", "2", "LAYER", "70", str(len(layers))]
         for i, name in enumerate(layers):
             out += ["0", "LAYER", "2", name, "70", "0", "62", str(i + 1), "6", "CONTINUOUS"]
