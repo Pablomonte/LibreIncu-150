@@ -23,7 +23,7 @@ from planos_v3 import FC, G, PL, PLANOS, RED, Sheet, View, fmt, table  # noqa: E
 CARRO_DXF = os.path.join(RED, "carro_portatuercas_corredera-Body.dxf")
 
 # Fijaciones de piezas de chapa que no están en el CAD [S]
-SHEET_HOLE = 4.5  # agujero de paso de los autoperforantes 4,2 en pestañas y perfiles
+SHEET_HOLE = PL.SHEET_HOLE  # agujero de paso de los autoperforantes 4,2 en pestañas y perfiles
 CUNA_CORNER = "inglete a 45°, soldadas"  # [S] esquinas de la cuna
 L_BUDINERA_T = FC.L_T  # [S] espesor del perfil L de la budinera
 SPLASH_R = 10.0  # [P] radio de las dos esquinas de las alas (ALT-INC001-12-02)
@@ -362,11 +362,7 @@ def piezas_rotacion():
 
 
 # 05-01 Chapa soporte del ventilador ------------------------------------------------
-def fan_tab_cut():
-    """Punto del largo de la chapa desde el que la pestaña se corta contra el techo, y el ángulo."""
-    a = math.radians(G.FAN_SUPPORT_ANGLE)
-    s = (G.FAN_LOWER_FROM_ROOF - G.FAN_TAB * math.cos(a)) / math.sin(a)
-    return s, a
+fan_tab_cut = PL.fan_tab_cut  # la misma geometría que la plantilla 1:1 de la chapa
 
 
 def chapa_ventilador():
