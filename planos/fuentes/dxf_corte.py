@@ -443,7 +443,7 @@ def chapa_ranurada():
 def varilla():
     L, Wd = G.LINKAGE_LENGTH, G.LINKAGE_WIDTH
     z0 = (G.AXIS_ZS[0] + G.AXIS_ZS[-1] - L) / 2
-    pc = Piece("LI150-V3-03-04 Varilla de vínculo · planchuela 20 × 3,2 · 1 u · agujeros a presión del rulemán 624")
+    pc = Piece("LI150-V3-03-04 Varilla de vínculo · planchuela 20 × 3,2 · 1 u · agujeros a presión del rulemán R3ZZ")
     pc.rect(0, 0, L, Wd)
     for z in G.AXIS_ZS:
         pc.hole((z - z0, Wd / 2), G.LINK_BEARING[1])

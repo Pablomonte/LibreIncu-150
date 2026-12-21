@@ -137,7 +137,7 @@ def conjunto_rotacion():
         (7, "Perno del carro y planchuela", "LI150-V3-04-03", 1),
         (8, "Final de carrera V-156-1C25", "comercial", 2),
         (9, "Reed con imán, sobre su taco", "comercial / 04-03", 2),
-        (10, "Varilla de vínculo con 3 rulemanes 624", "LI150-V3-03-04", 1),
+        (10, "Varilla de vínculo con 3 rulemanes R3ZZ", "LI150-V3-03-04", 1),
         (11, "Cuna", "LI150-V3-03-01", 3),
         (12, "Soporte KFL08 (tornillo para madera %s)" % V.KFL08_SCREW, "comercial", 6),
     ]

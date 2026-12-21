@@ -14,10 +14,10 @@ b2e677ea4e1b511b63989d3756df52d9f90b8ffe61fb8ea4dd40b6678d1917c0  01-mueble/LI15
 33b88553ca7a3a954a76d9b14d48581aec6e9e95b4b687328520e8bfe3881f4f  02-puerta/LI150-V3-02-01_placa-puerta.pdf
 c70dd757c167545fe676192d263992b7d7b7d45b5fc8ce9356ef7b6f01960565  02-puerta/LI150-V3-02-02_perfil-u-de-la-puerta.pdf
 fad6174928b76040f61770d46643d66ce7757a18cd2ef53c9431615815140984  03-bandejas/LI150-V3-03-01-H2_cuna-brazos.pdf
-d668af156c6403a8ffb9c22aba95b965793e29e2114ba63c36ab98dc44e9858d  03-bandejas/LI150-V3-03-01_cuna.pdf
+f3e55b0c65c5642a902ad645d5e21ac727dc10af0cef09957116b8970e7eca24  03-bandejas/LI150-V3-03-01_cuna.pdf
 e34bd12bfe1eb58802fe5581470d87825542ec28365be76079f0aa2703e09fb0  03-bandejas/LI150-V3-03-02_chapa-ranurada-de-bandeja.pdf
-f1c0af8eeb9d6cae0b482be841be48cb58237524cdb4f19e9c38f15115334acb  03-bandejas/LI150-V3-03-04_varilla-de-vinculo.pdf
-5a1f5518194a45fce2295f9aeb8384721c53d906b7ef6fedf21a0e66a46e5fb3  04-rotacion/LI150-V3-04-00_conjunto-rotacion.pdf
+cfd31cf99c6530c94663bf773045dd37572ef1cfc5edc41ad702df5caad44d08  03-bandejas/LI150-V3-03-04_varilla-de-vinculo.pdf
+e150a21a73054674b3be3b0fde374b9b8246dde6b2d0bb886a78bd56fd23f9dc  04-rotacion/LI150-V3-04-00_conjunto-rotacion.pdf
 8a6b15f138d0f724e59b61db88bb411f093ab28e3ea3785a1328d0b390da3e4c  04-rotacion/LI150-V3-04-01_carro.pdf
 e60bff2cca7af00598877101a7d77688dbc9d2afc7acdbe01955bfb3e09d96ed  04-rotacion/LI150-V3-04-03_perno-planchuela-y-tacos.pdf
 2be72f50d097ff33dfc3822ad882cd94c9724b096f8dbd85cc888babc702897c  05-aire/LI150-V3-05-00_conjunto-aire.pdf
@@ -43,7 +43,7 @@ f37e4bc6f1caffca0609b240da067511f97c0e7be0d116187550f62fe7b8e60e  corte/LI150-V3
 485061571e11c2a512431ce4696d1b95fd40679a323b859a268c090f29e3749b  corte/LI150-V3-02-02_perfil-u-de-la-puerta_corte.dxf
 8e94dbdec8b965d3f24147b4e500b998d8debe29ad27a35d5a0ca078b81872f3  corte/LI150-V3-03-01_cuna_corte.dxf
 b133caa9c1f8ff76127ed3094625b38f1fe596983ef361a2f1873317cb031b18  corte/LI150-V3-03-02_chapa-ranurada-de-bandeja_corte.dxf
-c728f1f11fad1298037dd50dc7e51bbb03a3dc3037c1a568a2cca9216fd8c7a9  corte/LI150-V3-03-04_varilla-de-vinculo_corte.dxf
+ee0f6276ad5c6961eb4f5d0b4911f843a5b46ce945edabd4f4eeef327f8590da  corte/LI150-V3-03-04_varilla-de-vinculo_corte.dxf
 391a89cda1a981a7bdce71ead353892b5aa130ef3ad958be3cf54f83d13d75ae  corte/LI150-V3-04-01_carro_corte.dxf
 d872afba67d9a8566132326894c1dc175e4365baad980ecb3974cf73f04247a8  corte/LI150-V3-04-03_perno-planchuela-y-tacos_corte.dxf
 e7375482df4d3c0012b96e2c2d639943550000c7f15ea21d7be6517c4f7e2553  corte/LI150-V3-05-01_chapa-soporte-del-ventilador_corte.dxf

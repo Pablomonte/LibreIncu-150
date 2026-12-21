@@ -68,7 +68,7 @@ Prioridad: **1** para cortar y armar el mueble y el cajón; **2** piezas de la c
 | LI150-V3-03-01 | Cuna | Perfil L 10 × 10 × 3,2; agujeros Ø8 a 4,5 del borde para los muñones y Ø4,5 a 6,8 para el tornillo de la varilla; muñones de 22 y 38, a 1,2 del lateral; tornillo M4 × 25 de la varilla con tuerca y autofrenante. Variante superior con planchuela del perno del carro e imán. H2: brazos a 1:2 | 2 |
 | LI150-V3-03-02 | Chapa ranurada de bandeja | Tira de 390 × 35, 7 ranuras de 0,5 × 18 cada 48,75; 14 por bandeja, encastradas. DXF de corte `chapa_ranurada_bandeja.dxf` | 2 |
 | LI150-V3-03-03 | Malla y cortes de maple | Bandejas de 50 y 58 huevos | 3 |
-| LI150-V3-03-04 | Varilla de vínculo | Planchuela 20 × 3,2 × 260, 3 agujeros Ø13 con rulemanes 624 a presión | 2 |
+| LI150-V3-03-04 | Varilla de vínculo | Planchuela 20 × 3,2 × 260, 3 agujeros Ø12,7 con rulemanes R3ZZ a presión | 2 |
 | LI150-V3-03-05 | Fleje une cunas | Desde `fleje-une-cunas.stl` | 3 |
 | LI150-V3-03-06 | Bandeja nacedora (piso) | Chapa lateral 0,9 y fondo 0,3; apoyo en la cámara de 464 | 2 |
 | **04 Rotación** | | | |
@@ -111,7 +111,7 @@ Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_per
 - **Desagote de la caja de bomba.** Afuera, por un pase de Ø20 en el fondo.
 - **Lugar en el cajón.** Entran la caja del tablero contra el frente, el motor en la esquina del husillo y el fondo, y la caja de bomba en la esquina del lateral opuesto y el fondo (LI150-V3-07-00). Los prensacables PG13,5 van en la cara trasera de la caja del tablero, entre la caja de bomba y el motor.
 - **Tornillos de los KFL08 y KP08.** Para madera, cabeza tanque: 4 × 20 en los KFL08 y 4 × 16 en los KP08, con pre-agujero Ø3 × 12 en el lateral.
-- **Varilla de vínculo.** Un rulemán 624 a presión en cada agujero de la planchuela, sobre un tornillo Allen M4 × 25 ajustado al brazo de la cuna con tuerca M4; una autofrenante M4 lo retiene. El agujero del tornillo va a 6,8 del borde de abajo del ala para que la cabeza apoye sobre el ala horizontal.
+- **Varilla de vínculo.** Un rulemán R3ZZ (4,76 × 12,7 × 4,98) a presión en cada agujero de la planchuela, sobre un tornillo Allen M4 × 25 ajustado al brazo de la cuna con tuerca M4; una autofrenante M4 lo retiene. El agujero del tornillo va a 6,8 del borde de abajo del ala para que la cabeza apoye sobre el ala horizontal.
 - **Carro.** Tuerca T8 con tornillos M3 × 12 y tuerca, agujeros de Ø3,4 en las orejas. El perno del carro lleva del otro lado una arandela plana M8 y una arandela de retención a presión Ø8.
 - **Puerta.** Sin ventana.
 

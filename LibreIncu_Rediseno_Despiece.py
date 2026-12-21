@@ -120,7 +120,7 @@ STUB_DIAMETER = 8.0
 STUB_LENGTHS = {"izquierda": 22.0, "derecha": 38.0}  # [U] largo total, con los 3,2 del ala; derecha = lado del husillo
 CUNA_RISE = CUNA_LEG - CUNA_HOLE_FROM_BOTTOM  # cuna y bandeja más altas que en la plantilla base
 # Varilla de vínculo: en el brazo del husillo de cada cuna, un tornillo M4 x 25
-# ajustado al ala con una tuerca; el rulemán 624 va a presión en la planchuela,
+# ajustado al ala con una tuerca; el rulemán R3ZZ va a presión en la planchuela,
 # sobre el tornillo, y una tuerca autofrenante lo retiene. La cabeza queda
 # adentro de la cuna, apoyada sobre el ala horizontal, así que el agujero va más
 # alto que el del eje.
@@ -130,7 +130,7 @@ LINK_SCREW = (4.0, 25.0)  # M4 x 25: diámetro y largo bajo la cabeza
 LINK_SCREW_HEAD = (7.0, 4.0)  # cabeza cilíndrica Allen M4: diámetro y alto
 LINK_NUT = (7.0, 3.2)  # tuerca M4: entre caras y alto
 LINK_LOCKNUT = (7.0, 5.0)  # tuerca autofrenante M4: entre caras y alto [S]
-LINK_BEARING = (4.0, 13.0, 5.0)  # rulemán 624: interior, exterior y ancho
+LINK_BEARING = (4.762, 12.7, 4.978)  # rulemán R3ZZ (3/16 x 1/2 x 0,196"): interior, exterior y ancho
 LINK_Z_OFFSET = LINK_HOLE_FROM_BOTTOM - CUNA_HOLE_FROM_BOTTOM  # el tornillo queda sobre el eje de la bandeja
 LINKAGE_ARM = 100.0
 LINKAGE_Y = PIVOT_Y - LINKAGE_ARM
@@ -295,7 +295,7 @@ COMPONENTS = [
         COUPLING_KP08_GAP, ROOF_HOLE_DIAMETER, MOTOR_SHAFT_DIAMETER, MOTOR_SHAFT_END_Z - SCREW_TOP_Z)),
     ("carro_plegado_corredera_perno", "Carro plegado / corredera / perno", "Husillo", "Chapa 3,2 mm de carro_portatuercas_corredera.FCStd con el alma en el plano del husillo; cuellos torcidos 90° y orejas plegadas hacia el fondo; tuerca T8 antijuego en dos mitades; perno soldado a la planchuela de la cuna de la bandeja 3, 40 mm sobre el eje, en la ranura"),
     ("dos_finales_de_carrera", "Dos finales de carrera", "Husillo", "V-156-1C25 de plano contra el lateral, detrás del husillo; las orejas del carro pisan los rodillos"),
-    ("varilla_de_vinculo", "Varilla de vínculo y rulemanes", "Vínculo", "Planchuela interpretada %gx%gx%g con tres rulemanes 624 a presión, en los tornillos M4 x 25 de las cunas; a %g mm del lateral del husillo" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS, CHAMBER_WIDTH - LINKAGE_X)),
+    ("varilla_de_vinculo", "Varilla de vínculo y rulemanes", "Vínculo", "Planchuela interpretada %gx%gx%g con tres rulemanes R3ZZ a presión, en los tornillos M4 x 25 de las cunas; a %g mm del lateral del husillo" % (LINKAGE_WIDTH, LINKAGE_LENGTH, STEEL_THICKNESS, CHAMBER_WIDTH - LINKAGE_X)),
     ("plenum_superior_ventilador", "Plenum superior y ventilador", "Aire superior", "Conjunto superior independiente del deflector inferior"),
     ("deflector_inferior_bandejas_0p5mm", "Deflector inferior de bandejas", "Aire inferior", "Aluminio 0,5 mm; %g mm total / %g mm libres + lengüetas de %g mm plegadas hacia arriba; paño de %g mm a %g° hacia abajo, pliegues de %g° y %g°; paño superior vertical a %g mm del fondo; punto más bajo a %g mm del piso" % (
         CHAMBER_WIDTH + 2 * DEFLECTOR_TAB, CHAMBER_WIDTH, DEFLECTOR_TAB, DEFLECTOR_SEGMENTS[0],
@@ -765,9 +765,9 @@ def link_hardware(axis_z):
 
 
 def make_flat_linkage():
-    """Planchuela 20 x 260 x 3,2 con tres rulemanes 624 a presión, centrados en su espesor.
+    """Planchuela 20 x 260 x 3,2 con tres rulemanes R3ZZ a presión, centrados en su espesor.
 
-    Los agujeros Ø13 quedan a la altura de los tornillos de las cunas, a TRAY_AXIS_SPACING.
+    Los agujeros Ø12,7 quedan a la altura de los tornillos de las cunas, a TRAY_AXIS_SPACING.
     """
     z0 = (AXIS_ZS[0] + AXIS_ZS[-1] - LINKAGE_LENGTH) / 2.0 + LINK_Z_OFFSET
     strip = Part.makeBox(STEEL_THICKNESS, LINKAGE_WIDTH, LINKAGE_LENGTH,
@@ -781,7 +781,7 @@ def make_flat_linkage():
                                             App.Vector(LINKAGE_X - 1, LINKAGE_Y, z), ax))
         ring = Part.makeCylinder(outer / 2.0, width, App.Vector(LINK_BEARING_X, LINKAGE_Y, z), ax)
         ring = ring.cut(Part.makeCylinder(bore / 2.0, width + 2, App.Vector(LINK_BEARING_X - 1, LINKAGE_Y, z), ax))
-        bearings.append(("Rulemán 624 de la varilla", ring))
+        bearings.append(("Rulemán R3ZZ de la varilla", ring))
     return [("Varilla de vínculo", strip.removeSplitter())] + bearings
 
 
