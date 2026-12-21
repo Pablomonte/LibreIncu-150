@@ -367,7 +367,7 @@ def fondo():
 
 
 def placa_puerta():
-    pc = Piece("LI150-V3-02-01 Placa puerta · MDF 18 · 1 u · cara de afuera; B y G: marcar con la pieza")
+    pc = Piece("LI150-V3-02-01 Placa puerta · MDF 18 · 1 u · cara de afuera; B: marcar con la pieza")
     pc.rect(0, 0, V.OUT_W, V.DOOR_H)
     for i, v in enumerate((V.DOOR_HINGE_FROM_END, V.DOOR_H - V.DOOR_HINGE_FROM_END), start=1):
         pc.mark((0.0, v), "B%d" % i)
@@ -423,7 +423,7 @@ def cuna():
 
 def chapa_ranurada():
     """Una tira: el contorno de chapa_ranurada.py, con las ranuras abiertas arriba."""
-    pc = Piece("LI150-V3-03-02 Chapa ranurada de bandeja · %s · %d u · %d ranuras de %s × %s"
+    pc = Piece("LI150-V3-03-02 Tira ranurada de bandeja · %s · %d u · %d ranuras de %s × %s"
                % (CR.MATERIAL[0].lower() + CR.MATERIAL[1:], CR.PER_TRAY * CR.TRAYS, CR.SLOTS, fmt(CR.SLOT_W),
                   fmt(CR.SLOT_DEPTH)))
     pc.num = CR.num  # paso de 48,75
@@ -619,7 +619,7 @@ FILES = [
     ("02-puerta", "LI150-V3-02-01_placa-puerta", lambda: [placa_puerta()]),
     ("02-puerta", "LI150-V3-02-02_perfil-u-de-la-puerta", perfiles_puerta),
     ("03-bandejas", "LI150-V3-03-01_cuna", cuna),
-    ("03-bandejas", "LI150-V3-03-02_chapa-ranurada-de-bandeja", lambda: [chapa_ranurada()]),
+    ("03-bandejas", "LI150-V3-03-02_tira-ranurada-de-bandeja", lambda: [chapa_ranurada()]),
     ("03-bandejas", "LI150-V3-03-04_varilla-de-vinculo", lambda: [varilla()]),
     ("04-rotacion", "LI150-V3-04-01_carro", lambda: [carro()]),
     ("04-rotacion", "LI150-V3-04-03_perno-planchuela-y-tacos", piezas_rotacion),

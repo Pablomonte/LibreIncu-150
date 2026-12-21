@@ -15,7 +15,7 @@ d33706a1792f1e68914e615f7356493948e305e4f8c84c9feaaad9299044f781  02-puerta/LI15
 36e25d453d0e62449030129781e6fe1e129263da2bff42630ac90857c64d2240  02-puerta/LI150-V3-02-02_perfil-u-de-la-puerta.pdf
 fad6174928b76040f61770d46643d66ce7757a18cd2ef53c9431615815140984  03-bandejas/LI150-V3-03-01-H2_cuna-brazos.pdf
 f3e55b0c65c5642a902ad645d5e21ac727dc10af0cef09957116b8970e7eca24  03-bandejas/LI150-V3-03-01_cuna.pdf
-e34bd12bfe1eb58802fe5581470d87825542ec28365be76079f0aa2703e09fb0  03-bandejas/LI150-V3-03-02_chapa-ranurada-de-bandeja.pdf
+ea76d57fa9c7115fbff18df7ac5834a8565f6c3903bbd0362af31753ab3734d9  03-bandejas/LI150-V3-03-02_tira-ranurada-de-bandeja.pdf
 cfd31cf99c6530c94663bf773045dd37572ef1cfc5edc41ad702df5caad44d08  03-bandejas/LI150-V3-03-04_varilla-de-vinculo.pdf
 e150a21a73054674b3be3b0fde374b9b8246dde6b2d0bb886a78bd56fd23f9dc  04-rotacion/LI150-V3-04-00_conjunto-rotacion.pdf
 8a6b15f138d0f724e59b61db88bb411f093ab28e3ea3785a1328d0b390da3e4c  04-rotacion/LI150-V3-04-01_carro.pdf
@@ -30,7 +30,7 @@ d9004a4de2f05e35820bcd3f3a30d0354a442924f7463f61bfda158bc65b75fd  05-aire/LI150-
 243e6e9855628a12f093594b2734c2f3d4d8b970befa6f9133c9f15effafb08f  06-calor-humedad/LI150-V3-06-04_chapa-de-impacto-del-agua.pdf
 669640a0987857d79e146c30391c68c0df2ad44ba1c2af96c1581a8ec5a403fe  07-tablero/LI150-V3-07-00_cajon-y-tablero.pdf
 459ceac9e2da98f58e9bc8bc9ad921cdfff7908a361c26041541920e279cd70f  LI150-V3-00_conjunto-general.pdf
-b9721b5679f41c95fb9afe102c1b28c62bcf87a2db34415f312172f25130f181  LI150-V3-AP_arbol.pdf
+1d0b5a0a32128b93481f52d1ca88e79f9cc57128dfae11cd7461a48e79d99521  LI150-V3-AP_arbol.pdf
 3f983d27658e2f0eaa938b24db3feb9f7268b11347c575a5cace2f46cca5ab1e  corte/LI150-V3-01-01_lateral-del-husillo_corte.dxf
 18749742daed7173d42bc480a502ca9905f7be50e5fc8cb0bcdac748b8dc83ef  corte/LI150-V3-01-02_lateral-opuesto_corte.dxf
 d4c6ef4b24bb4b8c4d300a3a1086754be551be08977a59f245c1d8eb3df60de6  corte/LI150-V3-01-03_tapa-superior_corte.dxf
@@ -42,7 +42,7 @@ ef84f212588ae12f9efc18c8c303b6ba7fbaab5b70d9d5fee1d7d1aa597bd6a4  corte/LI150-V3
 546efb55415d0130ac9c5b3293078c648b206abd128568e9a2e5dda8ba35be08  corte/LI150-V3-02-01_placa-puerta_corte.dxf
 485061571e11c2a512431ce4696d1b95fd40679a323b859a268c090f29e3749b  corte/LI150-V3-02-02_perfil-u-de-la-puerta_corte.dxf
 8e94dbdec8b965d3f24147b4e500b998d8debe29ad27a35d5a0ca078b81872f3  corte/LI150-V3-03-01_cuna_corte.dxf
-b133caa9c1f8ff76127ed3094625b38f1fe596983ef361a2f1873317cb031b18  corte/LI150-V3-03-02_chapa-ranurada-de-bandeja_corte.dxf
+c31c395fcbadec03ec1bc7c972ae80fd195d3b358286012f5fb7631991c81396  corte/LI150-V3-03-02_tira-ranurada-de-bandeja_corte.dxf
 ee0f6276ad5c6961eb4f5d0b4911f843a5b46ce945edabd4f4eeef327f8590da  corte/LI150-V3-03-04_varilla-de-vinculo_corte.dxf
 391a89cda1a981a7bdce71ead353892b5aa130ef3ad958be3cf54f83d13d75ae  corte/LI150-V3-04-01_carro_corte.dxf
 d872afba67d9a8566132326894c1dc175e4365baad980ecb3974cf73f04247a8  corte/LI150-V3-04-03_perno-planchuela-y-tacos_corte.dxf

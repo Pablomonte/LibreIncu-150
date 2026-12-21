@@ -1,11 +1,11 @@
-"""Plano LI150-V3-03-02: chapa ranurada de bandeja (tira de la grilla de huevos).
+"""Plano LI150-V3-03-02: tira ranurada de bandeja (tira de plástico de la grilla de huevos).
 
 Cada bandeja lleva 14 tiras iguales, 7 en cada sentido. Encastran por las
 ranuras: las de un sentido van con las ranuras hacia arriba y las del otro, al
 revés. Ranuras de 18 en una tira de 35: en cada cruce queda 1 de juego.
 
 Escribe en Rediseno/planos/03-bandejas/ el PDF del plano y en
-Rediseno/chapa_ranurada_bandeja.dxf el desarrollo de una tira (1:1, solo el
+Rediseno/tira_ranurada_bandeja.dxf el desarrollo de una tira (1:1, solo el
 contorno, capa CORTE), que es el que usan el despiece y el manual. El DXF de
 corte acotado, en planos/corte/, lo escribe dxf_corte.py con contour().
 Usa la hoja y el rótulo de planos_v3.py. Uso: python3 -I planos/fuentes/chapa_ranurada.py
@@ -24,12 +24,13 @@ from planos_v3 import GREY, PLANOS, RED, Sheet, View, fmt  # noqa: E402
 LENGTH, HEIGHT = 390.0, 35.0
 SLOTS = 7
 PITCH = LENGTH / (SLOTS + 1)  # 48,75: ranuras centradas, 8 celdas
-SLOT_W, SLOT_DEPTH = 0.5, 18.0
+THICKNESS = 0.3  # [S] espesor del plástico
+SLOT_W, SLOT_DEPTH = THICKNESS + 0.2, 18.0  # ranura: espesor más 0,2 de juego
 R_MOUTH, R_CORNER = 3.5, 5.0  # boca de la ranura (guía el encastre) y esquinas
 R_BOTTOM = SLOT_W / 2  # fondo de la ranura en media caña
 PER_TRAY, TRAYS = 14, 3
-SHEET_STOCK = (2000.0, 1000.0)  # chapa comercial, para el aprovechamiento
-MATERIAL = "Chapa galv. 0,3"
+SHEET_STOCK = (2000.0, 1000.0)  # [S] plancha comercial, para el aprovechamiento
+MATERIAL = "Plástico 0,3 [S]"
 
 
 def num(x):
@@ -128,7 +129,7 @@ def leader(sh, at, to, text, size=6.5):
 def plano():
     segs = contour()
     check_contour(segs)
-    sh = Sheet("LI150-V3-03-02", "03-bandejas", "Chapa ranurada de bandeja", MATERIAL, "%d u" % (PER_TRAY * TRAYS), 2,
+    sh = Sheet("LI150-V3-03-02", "03-bandejas", "Tira ranurada de bandeja", MATERIAL, "%d u" % (PER_TRAY * TRAYS), 2,
                size="A4")
     L, H = LENGTH, HEIGHT
     centers = slot_centers()
@@ -191,7 +192,9 @@ def plano():
     k.dim((0, used), (per_strip * L, used), "h", 4, text="%d × %s" % (per_strip, fmt(L)))
     k.text((SL / 2, (used + SW) / 2), "resto %s × %s" % (fmt(SW - used), fmt(SL)), 6.5, ha="center", va="center")
     top = k.P(0, SW)[1]
-    sh.text((k.P(SL / 2, 0)[0], top + 9), "Corte de una chapa de %s × %s (1:20)" % (fmt(SW), fmt(SL)), 8,
+    sh.text((165.0, 128.0), "Tiras cortadas de plancha de plástico de %s [S]." % num(THICKNESS), 6.5)
+    sh.text((165.0, 123.5), "Ranura = espesor de la plancha + 0,2; con otro espesor, cambiar el ancho.", 6.5)
+    sh.text((k.P(SL / 2, 0)[0], top + 9), "Corte de una plancha de %s × %s (1:20)" % (fmt(SW), fmt(SL)), 8,
             ha="center", bold=True)
     sh.text((k.P(SL / 2, 0)[0], top + 4.5), "%d tiras de %s × %s: %d por bandeja y %d de repuesto"
             % (rows * per_strip, fmt(L), fmt(H), PER_TRAY, rows * per_strip - PER_TRAY * TRAYS), 6.5, ha="center")
@@ -225,7 +228,7 @@ def main():
     sh, segs = plano()
     base = os.path.join(PLANOS, sh.folder, sh.name)
     sh.save_pdf(base + ".pdf")
-    path = os.path.join(RED, "chapa_ranurada_bandeja.dxf")
+    path = os.path.join(RED, "tira_ranurada_bandeja.dxf")
     write_cut_dxf(segs, path)
     print(os.path.relpath(path, RED))
     print(os.path.relpath(base + ".pdf", RED))

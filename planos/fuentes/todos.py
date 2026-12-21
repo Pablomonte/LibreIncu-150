@@ -1,6 +1,6 @@
 """Genera todos los planos de la v3: python3 -I planos/fuentes/todos.py
 
-Corre los generadores en orden: los planos en PDF, la chapa ranurada (PDF y desarrollo para el despiece) y los
+Corre los generadores en orden: los planos en PDF, la tira ranurada (PDF y desarrollo para el despiece) y los
 DXF de corte de las piezas (dxf_corte.py, en planos/corte/).
 """
 

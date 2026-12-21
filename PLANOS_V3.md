@@ -64,10 +64,10 @@ Prioridad: **1** para cortar y armar el mueble y el cajón; **2** piezas de la c
 | LI150-V3-02-01 | Placa puerta | 500 × 1010; bisagras y perilla; sin ventana | 1 |
 | LI150-V3-02-02 | Perfil U de la puerta | 1010 y 500, alas a 45°; corte y desarrollo | 3 |
 | **03 Bandejas** | | | |
-| LI150-V3-03-00 | Conjunto bandeja | Cuna, chapa ranurada, malla, maple y fleje; bandejas de 50 y 58 huevos | 2 |
+| LI150-V3-03-00 | Conjunto bandeja | Cuna, tiras ranuradas, malla y fleje; grilla de 8 × 8 | 2 |
 | LI150-V3-03-01 | Cuna | Perfil L 10 × 10 × 3,2; agujeros Ø8 a 4,5 del borde para los muñones y Ø4,5 a 6,8 para el tornillo de la varilla; muñones de 22 y 38, a 1,2 del lateral; tornillo M4 × 25 de la varilla con tuerca y autofrenante. Variante superior con planchuela del perno del carro e imán. H2: brazos a 1:2 | 2 |
-| LI150-V3-03-02 | Chapa ranurada de bandeja | Tira de 390 × 35, 7 ranuras de 0,5 × 18 cada 48,75; 14 por bandeja, encastradas. DXF de corte `chapa_ranurada_bandeja.dxf` | 2 |
-| LI150-V3-03-03 | Malla y cortes de maple | Bandejas de 50 y 58 huevos | 3 |
+| LI150-V3-03-02 | Tira ranurada de bandeja | Tira de plástico de 390 × 35, 7 ranuras de 18 cada 48,75, de ancho igual al espesor más 0,2; 14 por bandeja, encastradas. DXF de corte `tira_ranurada_bandeja.dxf` | 2 |
+| LI150-V3-03-03 | Malla de bandeja | Malla electrosoldada a medida de la bandeja | 3 |
 | LI150-V3-03-04 | Varilla de vínculo | Planchuela 20 × 3,2 × 260, 3 agujeros Ø12,7 con rulemanes R3ZZ a presión | 2 |
 | LI150-V3-03-05 | Fleje une cunas | Desde `fleje-une-cunas.stl` | 3 |
 | LI150-V3-03-06 | Bandeja nacedora (piso) | Chapa lateral 0,9 y fondo 0,3; apoyo en la cámara de 464 | 2 |
@@ -121,7 +121,7 @@ Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_per
 2. **Caja de bomba y electroválvula.** Elegir la caja (en el CAD, 300 × 180 × 110) y medir el tercer lado de la bomba y la electroválvula. Con eso se dibuja el 06-06.
 3. **Bisagras de libro de 101.** Cada hoja mide unos 38 [S] y los cantos de la tapa superior y de la puerta, 18: definir con la pieza cómo se montan. Con eso se dibujan el corte de la junta trasera (01-03), el detalle de la bisagra montada (02-00) y los agujeros (01-03, 02-01).
 4. **Burlete, perilla y cadena.** La puerta no lleva cierre: apoya en el burlete Diler 20 × 10. Medir el burlete comprimido (luz entre la puerta y el mueble, 02-00), la perilla (tornillo y agujero, 02-01) y dónde se fija la cadena que limita la apertura.
-5. **Bandeja.** Qué lleva cada bandeja además de la cuna y la chapa ranurada (malla, maple, fleje) y con qué medidas: 03-00, 03-03 y 03-05 (desde `fleje-une-cunas.stl`). La bandeja no puede apoyar sobre el borde de arriba del brazo del husillo junto al tornillo de la varilla: la cabeza Allen M4 (Ø7, centro a 6,8 del borde de abajo) sobresale 0,3 de ese borde. En el CAD, el marco provisorio de la bandeja la toca (1,8 mm³ por bandeja en `interferencias.py`).
+5. **Bandeja.** Qué lleva cada bandeja además de la cuna y las tiras ranuradas (malla, fleje) y con qué medidas; espesor del plástico de las tiras: 03-00, 03-03 y 03-05 (desde `fleje-une-cunas.stl`). La bandeja no puede apoyar sobre el borde de arriba del brazo del husillo junto al tornillo de la varilla: la cabeza Allen M4 (Ø7, centro a 6,8 del borde de abajo) sobresale 0,3 de ese borde. En el CAD, el marco provisorio de la bandeja la toca (1,8 mm³ por bandeja en `interferencias.py`).
 6. **Bandeja nacedora.** Apoya en los soportes de la nacedora, igual que los perfiles L de la budinera: definir si convive con la budinera o la reemplaza, y su ancho para la cámara de 464 (03-06).
 7. **Ménsula del aspersor.** No está en el CAD: posición, forma y fijación (06-05).
 8. **Gabinete de la placa Olivia.** Se dibuja desde `gabinete placa.FCStd` (07-01), con FreeCAD.
