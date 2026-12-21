@@ -1,8 +1,9 @@
-"""Plantillas de perforación de LibreIncu v3: laterales, techo y cunas.
+"""Plantillas de perforación de LibreIncu v3: laterales, techo, cunas y chapa del ventilador.
 
 Laterales: KFL08, KP08, finales de carrera, reed, chapa del ventilador (parte
 superior, contra techo y fondo) y soportes de la nacedora y deflector (parte
 inferior, contra piso y fondo). Cunas: muñones, tornillos de la varilla e imán de los reed.
+Chapa del ventilador: el desarrollo entero, para cortar, perforar y plegar.
 
 Toma las cotas de LibreIncu_Rediseno_Despiece.py (sin FreeCAD) y escribe en
 plantillas/ un PDF a escala 1:1, el mismo dibujo en mosaico A4 y un DXF por
@@ -12,7 +13,8 @@ Las plantillas de los laterales se apoyan en el mueble armado, en una esquina
 interior (techo o piso, con el fondo). La del techo se apoya sobre su cara de
 arriba, en la esquina del canto del lateral del husillo y el canto trasero:
 sirve con el divisor suelto o armado. Las de las cunas se apoyan en el borde
-superior del brazo y en la cara exterior del travesaño del fondo.
+superior del brazo y en la cara exterior del travesaño del fondo. La de la chapa del
+ventilador se pega sobre la chapa y se corta con ella.
 """
 
 from __future__ import annotations
@@ -70,10 +72,30 @@ SCREW_D = 4.2
 NURSERY_SCREWS_FROM_END = 30.0  # 3 por soporte: a 30 mm de cada punta y al centro
 FAN_TAB = G.FAN_TAB  # pestaña plegada hacia arriba en cada costado: no se ve desde la puerta
 FAN_SCREW_FRACTIONS = (1 / 6, 1 / 2, 5 / 6)
+SHEET_HOLE = 4.5  # agujero de paso de los autoperforantes 4,2 en pestañas y perfiles
+
+
+def fan_tab_cut():
+    """Punto del largo de la chapa desde el que la pestaña se corta contra el techo, y el ángulo."""
+    a = math.radians(G.FAN_SUPPORT_ANGLE)
+    s = (G.FAN_LOWER_FROM_ROOF - G.FAN_TAB * math.cos(a)) / math.sin(a)
+    return s, a
 
 
 def fmt(x):
     return ("%.1f" % x).rstrip("0").rstrip(".").replace(".", ",")
+
+
+def dxf_num(x):
+    """Número para el DXF: punto decimal, sin ceros de más."""
+    return ("%.3f" % x).rstrip("0").rstrip(".")
+
+
+def line_style(dash):
+    """True: trazos; "-.": trazo y punto (pliegues y ejes)."""
+    if dash == "-.":
+        return (0, (8, 2, 1.5, 2))
+    return (0, (4, 2)) if dash else "-"
 
 
 class Sheet:
@@ -109,18 +131,19 @@ class Sheet:
             dx = k + 1.5 if side == "right" else -k - 1.5
             self.text((c[0] + dx, c[1]), label, 6, ha="left" if side == "right" else "right", va="center")
 
-    def scale_check(self, x, y):
-        """Barra de 100 mm y cuadrado de 50 mm para verificar la impresión."""
+    def scale_check(self, x, y, square=(110, 0)):
+        """Barra de 100 mm y cuadrado de 50 mm (corrido `square` desde la barra) para verificar la impresión."""
         self.line((x, y), (x + 100, y), lw=0.5)
         for i in range(11):
             t = 3 if i % 5 == 0 else 1.5
             self.line((x + 10 * i, y), (x + 10 * i, y + t), lw=0.3)
         self.text((x + 50, y + 4), "Verificar: 100 mm", 6, ha="center")
-        self.rect(x + 110, y, x + 160, y + 50, lw=0.3)
-        self.text((x + 135, y + 25), "50 × 50 mm", 6, ha="center", va="center")
+        sx, sy = x + square[0], y + square[1]
+        self.rect(sx, sy, sx + 50, sy + 50, lw=0.3)
+        self.text((sx + 25, sy + 25), "50 × 50 mm", 6, ha="center", va="center")
 
-    def title_block(self, x, y, lines):
-        self.text((x, y), "LibreIncu v3 · Plantilla de perforación", 8, bold=True)
+    def title_block(self, x, y, lines, kind="perforación"):
+        self.text((x, y), "LibreIncu v3 · Plantilla de %s" % kind, 8, bold=True)
         self.text((x, y - 6), self.title, 10, bold=True)
         for i, s in enumerate(lines):
             self.text((x, y - 13 - 4.5 * i), s, 6)
@@ -135,7 +158,7 @@ class Sheet:
             if kind == "line":
                 _, p, q, lw, dash, _ = it
                 ax.plot([p[0], q[0]], [p[1], q[1]], color="k", lw=lw * 72 * MM,
-                        ls=(0, (4, 2)) if dash else "-", solid_capstyle="butt")
+                        ls=line_style(dash), solid_capstyle="butt")
             elif kind == "circle":
                 _, c, r, lw, dash, _ = it
                 ax.add_patch(Circle(c, r, fill=False, lw=lw * 72 * MM, ls=(0, (4, 2)) if dash else "-"))
@@ -191,9 +214,11 @@ class Sheet:
         return rows * cols
 
     def write_dxf(self, path):
-        layers = ("CORTE", "AGUJEROS", "REFERENCIA", "TEXTO")
+        layers = ["CORTE", "AGUJEROS", "REFERENCIA", "TEXTO"]
+        if any(it[0] == "line" and it[-1] == "PLEGADO" for it in self.items):
+            layers.append("PLEGADO")
         out = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "9", "$INSUNITS", "70", "4",
-               "9", "$EXTMIN", "10", "0", "20", "0", "9", "$EXTMAX", "10", fmt(self.w), "20", fmt(self.h),
+               "9", "$EXTMIN", "10", "0", "20", "0", "9", "$EXTMAX", "10", dxf_num(self.w), "20", dxf_num(self.h),
                "0", "ENDSEC", "0", "SECTION", "2", "TABLES", "0", "TABLE", "2", "LAYER", "70", str(len(layers))]
         for i, name in enumerate(layers):
             out += ["0", "LAYER", "2", name, "70", "0", "62", str(i + 1), "6", "CONTINUOUS"]
@@ -633,13 +658,93 @@ def cunas():
     return sh
 
 
+def chapa_ventilador():
+    """Desarrollo de la chapa soporte del ventilador (LI150-V3-05-01) visto desde arriba, borde bajo abajo.
+
+    La pieza es simétrica a lo ancho: plegando las pestañas hacia el lado opuesto queda la misma chapa
+    dada vuelta, así que la plantilla se pega en cualquier cara.
+    """
+    Wt, L, tab = G.FAN_SUPPORT_WIDTH, G.FAN_SUPPORT_LENGTH, FAN_TAB
+    s_cut, _ = fan_tab_cut()
+    sh = Sheet("plantilla_chapa_ventilador", "Chapa soporte del ventilador (LI150-V3-05-01)", Wt, L)
+    poly(sh, [(0, 0), (Wt, 0), (Wt, s_cut), (Wt - tab, L), (tab, L), (0, s_cut)], lw=0.8, layer="CORTE")
+    for u, sgn in ((tab, 1), (Wt - tab, -1)):
+        sh.line((u, 0), (u, L), lw=0.4, dash="-.", layer="PLEGADO")
+        sh.text((u + sgn * 3.5, (L / 2 + 5 * L / 6) / 2), "PLEGAR 90° — línea de trazo y punto", 6,
+                ha="center", va="center", rot=90, bold=True)
+        sh.text((u - sgn * tab / 2, (L / 2 + 5 * L / 6) / 2), "pestaña de %s" % fmt(tab), 5,
+                ha="center", va="center", rot=90)
+        sh.line((u - sgn * tab, s_cut), (u - sgn * (tab + 6), s_cut), lw=0.3, layer="REFERENCIA")
+
+    # Abertura del ventilador, corrida hacia el borde bajo para librar el techo
+    fc = (Wt / 2, L / 2 - G.FAN_SHIFT_DOWN)
+    r = G.FAN_DIAMETER / 2
+    sh.circle(fc, G.FAN_DIAMETER, lw=0.8, layer="CORTE")
+    cross(sh, fc, 8)  # centro para el compás o el punzón
+    for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):  # cuadrantes de la circunferencia
+        sh.line((fc[0] + dx * (r - 4), fc[1] + dy * (r - 4)), (fc[0] + dx * (r + 6), fc[1] + dy * (r + 6)),
+                lw=0.15)
+    sh.text((fc[0], fc[1] + 42), "ABERTURA DEL VENTILADOR", 8, ha="center", va="center", bold=True)
+    sh.text((fc[0], fc[1] + 34), "Ø%s — cortar sobre la línea gruesa" % fmt(G.FAN_DIAMETER), 7,
+            ha="center", va="center")
+    sh.text((fc[0], fc[1] - 30), "Centro al medio del ancho,\na %s del borde bajo.\n\nAgujeros del ventilador: "
+            "apoyarlo\ncentrado en la abertura y\nmarcarlos con él." % fmt(fc[1]), 6, ha="center", va="center")
+
+    # Tornillos de las pestañas al lateral (marcas V de las plantillas de los laterales)
+    for i, f in enumerate(FAN_SCREW_FRACTIONS, start=1):
+        for u, sgn in ((tab / 2, 1), (Wt - tab / 2, -1)):
+            sh.hole((u, f * L), SHEET_HOLE)
+            sh.text((u + sgn * (tab / 2 + 2), f * L), "V%d" % i, 6, ha="left" if sgn > 0 else "right",
+                    va="center", bold=True)
+
+    sh.text((Wt / 2, 3), "BORDE BAJO (hacia el fondo) — cortar sobre la línea gruesa", 7, ha="center",
+            va="bottom", bold=True)
+    sh.text((Wt / 2, L - 3), "BORDE ALTO (contra el techo, hacia la puerta)", 7, ha="center", va="top",
+            bold=True)
+
+    sh.title_block(26.0, L - 18, [
+        "Chapa de 0,5 mm, 1 u. Pegar la plantilla sobre la chapa, en cualquier cara (cinta o adhesivo en aerosol).",
+        "1. Cortar el contorno por la línea gruesa: las pestañas terminan en diagonal desde la marca a %s"
+        % fmt(s_cut),
+        "    del borde bajo hasta el pliegue, en el borde alto.",
+        "2. Abertura Ø%s: agujero de arranque adentro y cortar con tijera de chapa o caladora."
+        % fmt(G.FAN_DIAMETER),
+        "3. V1 a V3: punzonar en cada cruz y perforar Ø%s (autoperforante 4,2 × 13 al lateral)." % fmt(SHEET_HOLE),
+        "4. Sacar el papel y plegar las dos pestañas 90° hacia el mismo lado, sobre las líneas de trazo",
+        "    y punto. Montada, las pestañas suben contra los laterales.",
+    ], kind="corte y perforación")
+
+    a = G.FAN_SUPPORT_ANGLE
+    notes = [
+        ("Medidas para verificar el corte", True),
+        ("Ancho %s = cámara %s y dos pestañas de %s." % (fmt(Wt), fmt(G.CHAMBER_WIDTH), fmt(tab)), False),
+        ("Alto %s en el centro; las pestañas, de %s a %s en diagonal." % (fmt(L), fmt(s_cut), fmt(L)), False),
+        ("V1, V2 y V3 a %s, %s y %s del borde bajo, a %s del borde de la pestaña."
+         % tuple([fmt(f * L) for f in FAN_SCREW_FRACTIONS] + [fmt(tab / 2)]), False),
+        ("Abertura corrida %s hacia el borde bajo desde el centro de la chapa." % fmt(G.FAN_SHIFT_DOWN), False),
+        ("", False),
+        ("Montada", True),
+        ("Borde alto contra el techo, a %s de la puerta; borde bajo a %s de la"
+         % (fmt(G.FAN_UPPER_FROM_DOOR), fmt(G.FAN_LOWER_FROM_DOOR)), False),
+        ("puerta y %s del techo (%s°). Agujeros de los laterales: plantillas" % (fmt(G.FAN_LOWER_FROM_ROOF), fmt(a)),
+         False),
+        ("de los laterales, parte superior, marcas V. Plano LI150-V3-05-01.", False),
+    ]
+    x, y = Wt - tab - 113.0, L - 26  # notas y verificación enteras en la hoja C del mosaico A4
+    for s, bold in notes:
+        sh.text((x, y), s, 6.5 if bold else 5.5, bold=bold)
+        y -= 4.5
+    sh.scale_check(x, 12.0, square=(0, 10))
+    return sh
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     for old in os.listdir(OUT_DIR):
         if old.startswith("plantilla_"):
             os.remove(os.path.join(OUT_DIR, old))
     sheets = [lateral_superior(True), lateral_inferior(True), lateral_superior(False), lateral_inferior(False),
-              techo(), cunas()]
+              techo(), cunas(), chapa_ventilador()]
     for sh in sheets:
         base = os.path.join(OUT_DIR, sh.name)
         sh.write_pdf_full(base + "_1a1.pdf")
