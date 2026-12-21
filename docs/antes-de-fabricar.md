@@ -27,7 +27,7 @@ icon: material/clipboard-check-outline
 |---|---|
 | 1. Compra y corte | Materiales, corte de MDF, chapas y perfiles. |
 | 2. Plegado | Deflector, contraplaca, chapa de impacto y carro. |
-| 3. Mueble | Carcasa y puerta. |
+| 3. Mueble | Carcasa, puerta y ventilador. |
 | 4. Mecánica de rotación | Soportes, ejes, bandejas, husillo, carro y sensores. |
 | 5. Fuente de calor | Soportes de la nacedora, perfiles L, budinera, resistencia, contraplaca y fusible. |
 | 6. Humidificación | Chapa de impacto, aspersor, bomba y electroválvula. |

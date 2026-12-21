@@ -21,6 +21,15 @@ Armar el cuerpo con las piezas de la [lista de corte](compra-y-corte.md#mueble) 
 7. **Puerta.** Calzar los perfiles U en sus cuatro cantos y montarla delante de la cámara con dos bisagras ficha de 63 mm y el cierre de tracción. Cubre desde abajo hasta el canto del techo; el frente del cajón, donde va el tablero eléctrico y de control, queda a la vista.
 8. **Terminación.** Calzar los perfiles U en los cantos delanteros de los laterales y de la tapa inferior, colocar el burlete tipo D en el marco de la puerta y atornillar las cuatro patas de goma.
 
+## Ventilador
+
+El ventilador va arriba, del lado de la puerta, sobre una chapa inclinada que cruza la cámara a lo ancho (Figura 14). Se monta antes que las bandejas, con la cámara libre. La chapa se corta, se perfora y se pliega con su plantilla ([LI150-V3-05-01](planos/v3/LI150-V3-05-01_chapa-soporte-del-ventilador.pdf)).
+
+1. **Ventilador a la chapa.** Apoyar el ventilador sobre la cara de arriba de la chapa, centrado en la abertura de Ø160 mm, que está corrida 11 mm hacia el borde bajo. Marcar sus agujeros con el propio ventilador y fijarlo con cuatro tornillos M4 × 16 mm con tuerca y arandela.
+2. **Chapa a los laterales.** Presentar la chapa entre los laterales, con las pestañas de 15 mm hacia arriba contra los laterales. El borde alto apoya contra el techo a **80 mm de la puerta**; el borde bajo queda a **250 mm de la puerta** y a **150 mm del techo**, con la chapa inclinada 41°.
+3. Fijar cada pestaña con tres autoperforantes de 4,2 × 13 mm, en las marcas V1 a V3 de las plantillas superiores de los laterales.
+4. Pasar el cable del ventilador al cajón por el pase de Ø25 mm del techo.
+
 ## Bandejas
 
 Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada brazo, casi en el borde inferior del ala. Cada muñón termina dentro de su KFL08, sin sobresalir hacia el lateral. Como los muñones no se pueden pasar con los soportes ya fijos, los KFL08 se colocan en la cuna antes de atornillarlos.

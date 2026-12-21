@@ -48,7 +48,7 @@ Las páginas siguen el orden de fabricación.
 
 -   **[Montaje mecánico](montaje-mecanico.md)**
 
-    Mueble, bandejas, rotación, deflector, fuente de calor y humidificación.
+    Mueble, ventilador, bandejas, rotación, deflector, fuente de calor y humidificación.
 
 -   **[Instalación eléctrica](instalacion-electrica.md)**
 

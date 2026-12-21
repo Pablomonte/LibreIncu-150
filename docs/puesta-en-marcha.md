@@ -21,6 +21,7 @@ icon: material/power
 
 ## Rotación
 
+- [ ] Con giro a la derecha (GPIO 2, IN1) el carro va hacia el final de carrera A, el de arriba. Si va hacia el B, invertir OUT1 y OUT2 en el L298N.
 - [ ] Recorrido completo entre los dos sensores reed.
 - [ ] Cada final de carrera corta el motor al pisarlo con la mano.
 
