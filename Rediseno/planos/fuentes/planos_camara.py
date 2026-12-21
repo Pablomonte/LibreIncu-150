@@ -99,7 +99,7 @@ def cuna():
     vp, vl = D - pivot, D - link
     for u0, u1, vv in ((-out_h, 0, vp), (W, W + out_o, vp)):
         p.rect(u0, vv - G.STUB_DIAMETER / 2, u1, vv + G.STUB_DIAMETER / 2, lw="contorno")
-    # Tornillo de la varilla: cabeza adentro, tuerca, rulemán 624 (de la varilla) y autofrenante afuera
+    # Tornillo de la varilla: cabeza adentro, tuerca, rulemán R3ZZ (de la varilla) y autofrenante afuera
     sd, sl = G.LINK_SCREW
     hd, hh = G.LINK_SCREW_HEAD
     nut, bw, lock = G.LINK_NUT[1], G.LINK_BEARING[2], G.LINK_LOCKNUT[1]
@@ -146,7 +146,7 @@ def cuna():
         % (fmt(G.STUB_DIAMETER), fmt(G.CUNA_HOLE_FROM_BOTTOM)),
         "abajo; Ø%s del tornillo de la varilla, centro a %s del borde de abajo." % (
             fmt(G.LINK_HOLE_DIAMETER), fmt(G.LINK_HOLE_FROM_BOTTOM)),
-        "Tornillo de la varilla: cabeza adentro de la cuna, sobre el ala horizontal; el rulemán 624 va a",
+        "Tornillo de la varilla: cabeza adentro de la cuna, sobre el ala horizontal; el rulemán R3ZZ va a",
         "presión en la varilla (LI150-V3-03-04) y la autofrenante lo retiene.",
         "Muñones: terminan dentro del KFL08, a %s del lateral." % fmt(G.stub_end_gap("derecha")),
         "Imán: canto contra el borde de arriba del brazo, a %s del eje hacia el fondo." % fmt(-G.MAGNET_FROM_AXIS),
@@ -250,8 +250,8 @@ def varilla():
     c.dim((0, 0), (G.STEEL_THICKNESS, 0), "h", -6)
     notes(sh, 20, 95, [
         "Agujeros a %s entre centros: los ejes de las tres bandejas." % fmt(G.TRAY_AXIS_SPACING),
-        "En cada agujero, un rulemán 624 (%s × %s × %s) a presión, centrado en el espesor." % tuple(
-            fmt(x) for x in G.LINK_BEARING),
+        "En cada agujero, un rulemán R3ZZ (%s × %s × %s) a presión, centrado en el espesor." % tuple(
+            ("%.2f" % x).rstrip("0").rstrip(".").replace(".", ",") for x in G.LINK_BEARING),
         "Los rulemanes van en los tornillos M4 de las tres cunas, del lado del husillo; la cara de la",
         "planchuela queda a %s del lateral. Tornillos a %s del eje de cada bandeja, hacia el fondo, y %s" % (
             fmt(G.CHAMBER_WIDTH - G.LINKAGE_X - G.STEEL_THICKNESS), fmt(G.LINKAGE_ARM), fmt(G.LINK_Z_OFFSET)),
