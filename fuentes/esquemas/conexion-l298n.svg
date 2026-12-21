@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="870" height="640" viewBox="0 0 870 640" font-family="DejaVu Sans, sans-serif">
-  <!-- Cableado del puente H L298N: canal A (J9, finales de carrera y motor) y canal B (J6, 10 kΩ entre IN3 e IN4,
-       bomba y electroválvula en paralelo), alimentado por la fuente de 12 V. Esquema propio, no a escala.
+  <!-- Cableado del puente H L298N: canal A (J9, finales de carrera y motor) y canal B (J6 con 1 kΩ en serie a IN3,
+       pulsador de purga de VCC a IN3, IN4 a GND, bomba y electroválvula en paralelo), alimentado por la fuente de 12 V. Esquema propio, no a escala.
        Sale de HardWare/Electro/esquema_libreincu.py (Proyecto-Incubadora). -->
   <defs>
     <g id="tierra" stroke="#222222" stroke-width="3">
@@ -26,7 +26,7 @@
   <rect x="20" y="245" width="180" height="155" rx="10" fill="#eef2f7" stroke="#44515e" stroke-width="3"/>
   <text x="110" y="275" text-anchor="middle" font-size="20" font-weight="bold" fill="#26302a">Olivia · J6</text>
   <g font-size="17" fill="#26302a">
-    <text x="34" y="311" fill="#8a8a8a">VCC · libre</text>
+    <text x="34" y="311">VCC 3,3 V</text>
     <text x="34" y="351">Hum / GPIO 17</text>
     <text x="34" y="386">GND</text>
   </g>
@@ -77,17 +77,19 @@
   <path d="M200 195 H230 V205" stroke="#222222" stroke-width="4" fill="none"/>
   <use href="#tierra" x="230" y="205"/>
 
-  <!-- Canal B: J6 → IN3; 10 kΩ entre IN3 e IN4 (pines vecinos); IN4 a GND -->
-  <path d="M200 345 H380" stroke="#1565c0" stroke-width="4" fill="none"/>
-  <circle cx="345" cy="345" r="5" fill="#1565c0"/>
+  <!-- Canal B: J6 Hum → 1 kΩ en serie → IN3; pulsador de purga de VCC a IN3; IN4 a GND -->
+  <path d="M200 345 H255 M291 345 H380" stroke="#1565c0" stroke-width="4" fill="none"/>
+  <rect x="255" y="337" width="36" height="16" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+  <text x="273" y="372" text-anchor="middle" font-size="14" fill="#444444">1 kΩ</text>
+  <path d="M200 305 H340 V313 M340 337 V345" stroke="#ef8a00" stroke-width="4" fill="none"/>
   <g stroke="#555555" stroke-width="3" fill="none">
-    <line x1="345" y1="345" x2="345" y2="352"/>
-    <rect x="337" y="352" width="16" height="26" fill="#ffffff"/>
-    <line x1="345" y1="378" x2="345" y2="385"/>
+    <line x1="340" y1="337" x2="330" y2="315"/>
+    <line x1="334" y1="326" x2="318" y2="326" stroke-dasharray="4 3"/>
+    <line x1="318" y1="319" x2="318" y2="333"/>
   </g>
-  <text x="331" y="371" text-anchor="end" font-size="14" fill="#444444">10 kΩ</text>
+  <text x="290" y="296" text-anchor="middle" font-size="13" fill="#444444">pulsador de purga</text>
+  <circle cx="340" cy="345" r="5" fill="#1565c0"/>
   <path d="M380 385 H300 V395" stroke="#222222" stroke-width="4" fill="none"/>
-  <circle cx="345" cy="385" r="5" fill="#222222"/>
   <use href="#tierra" x="300" y="395"/>
   <path d="M200 380 H225 V388" stroke="#222222" stroke-width="4" fill="none"/>
   <use href="#tierra" x="225" y="388"/>

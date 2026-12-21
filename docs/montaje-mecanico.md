@@ -13,13 +13,13 @@ Armar el cuerpo con las piezas de la [lista de corte](compra-y-corte.md#mueble) 
 1. **Laterales.** Unir los dos laterales sobre la tapa inferior, al ras de sus cantos.
 2. **Techo.** Antes de colocarlo, perforar con la plantilla del techo el agujero de Ø28 mm del motor, a 15 mm del canto del lateral del husillo y 40 mm del canto trasero, y los pases al cajón: Ø25 mm para los cables y Ø14 mm para la manguera del aspersor. Colocarlo entre los laterales, con su cara superior a 112 mm del borde superior de los laterales: la cámara queda de 974 mm de alto. Las cotas «desde el techo» de esta página y las plantillas superiores se toman desde la cara inferior de esta pieza.
 3. **Frente del cajón.** Colocarlo entre los laterales, sobre el techo y al ras del frente.
-4. **Fondo.** Perforar sus pases, sobre el techo: Ø20 mm del desagote y Ø14 mm del cable de alimentación y de la entrada de agua. Atornillarlo por detrás, sobre los cantos de los laterales, de la tapa inferior y del techo, con tornillos para madera de 4 × 40 mm de cabeza fresada. Su borde superior queda al ras de los laterales.
+4. **Fondo.** Perforar sus pases, sobre el techo: Ø20 mm del desagote, Ø14 mm del cable de alimentación y Ø22 mm del pasamuro de 1/2" de la entrada de agua. Atornillarlo por detrás, sobre los cantos de los laterales, de la tapa inferior y del techo, con tornillos para madera de 4 × 40 mm de cabeza fresada. Su borde superior queda al ras de los laterales.
 !!! note "Nota Importante 📖 "
     🪛 Coloque el fondo luego de montar el husillo, el carro y cablear los finales de carrera.
    
-6. **Tapa superior.** Apoyarla sobre los laterales, el fondo y el frente del cajón, al ras del frente y de la cara trasera del fondo, y unirla al fondo con dos bisagras ficha de 63 mm, a 80 mm de cada costado. No se encola ni lleva tarugos: se levanta hacia atrás para abrir el cajón.
-7. **Puerta.** Calzar los perfiles U en sus cuatro cantos y montarla delante de la cámara con dos bisagras ficha de 63 mm y el cierre de tracción. Cubre desde abajo hasta el canto del techo; el frente del cajón, donde va el tablero eléctrico y de control, queda a la vista.
-8. **Terminación.** Calzar los perfiles U en los cantos delanteros de los laterales y de la tapa inferior, colocar el burlete tipo D en el marco de la puerta y atornillar las cuatro patas de goma.
+6. **Tapa superior.** Apoyarla sobre los laterales, el fondo y el frente del cajón, al ras del frente y de la cara trasera del fondo, y unirla al fondo con dos bisagras de libro de 101 mm, a 80 mm de cada costado. No se encola ni lleva tarugos: se levanta hacia atrás para abrir el cajón.
+7. **Puerta.** Calzar los perfiles U en sus cuatro cantos y montarla delante de la cámara con dos bisagras de libro de 101 mm. Cubre desde abajo hasta el canto del techo; el frente del cajón, donde va el tablero eléctrico y de control, queda a la vista. No lleva cierre: cerrada, apoya en el burlete. Atornillar la perilla en la cara de afuera, a media altura y a 40 mm del canto opuesto a las bisagras, y la cadena entre la puerta y el lateral opuesto, para limitar la apertura.
+8. **Terminación.** Calzar los perfiles U en los cantos delanteros de los laterales y de la tapa inferior, colocar el burlete Diler de 20 × 10 mm en el marco de la puerta y atornillar las cuatro patas de goma.
 
 ## Ventilador
 
@@ -36,7 +36,7 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 
 1. Colocar un KFL08 en cada muñón de la cuna.
 2. Presentar la cuna y atornillar los dos soportes a los laterales con tornillos para madera de 4 × 20 mm, con el centro del eje a **260 mm del fondo** y a **255, 375 y 495 mm del techo**.
-3. **Varilla de vínculo.** Clavar a presión un rulemán 624 en cada agujero de Ø13 mm de la varilla, centrado en su espesor. En el brazo del lado del husillo de cada cuna, a 100 mm del eje hacia el fondo, pasar un tornillo Allen M4 × 25 mm desde adentro, con la cabeza sobre el ala horizontal, y ajustarlo al ala con una tuerca M4. Calzar los rulemanes de la varilla en los tres tornillos y retener cada uno con una tuerca autofrenante M4. La varilla tiene que girar libre en los rulemanes.
+3. **Varilla de vínculo.** Clavar a presión un rulemán R3ZZ en cada agujero de Ø12,7 mm de la varilla, centrado en su espesor. En el brazo del lado del husillo de cada cuna, a 100 mm del eje hacia el fondo, pasar un tornillo Allen M4 × 25 mm desde adentro, con la cabeza sobre el ala horizontal, y ajustarlo al ala con una tuerca M4. Calzar los rulemanes de la varilla en los tres tornillos y retener cada uno con una tuerca autofrenante M4. La varilla tiene que girar libre en los rulemanes.
 
 !!! note "Plantilla"
     Los agujeros de los laterales se marcan con las plantillas de perforación, para que los seis soportes queden alineados. Cada lateral tiene una plantilla superior, que se apoya contra el techo y el fondo, y una inferior, que se apoya contra el piso y el fondo.
@@ -57,7 +57,7 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 ### Husillo y motor
 
 1. **Montar el carro en el husillo.**
-    - Colocar las dos mitades de la tuerca antijuego, una en cada oreja del carro, y fijar cada brida con tornillos M3 × 12 mm con tuerca. Se utiliza una arandela de 8,5mm de diámetro interno con perforaciones para sostener la tuerca sin agujeros
+    - Colocar una tuerca en cada oreja del carro: la que trae el husillo y la segunda, de bronce. Fijar cada una con cuatro tornillos M3 × 12 mm con arandela y tuerca. Si la segunda tuerca no tiene agujeros, sostenerla con una arandela M8 (8,5 mm de diámetro interior) perforada para los tornillos.
     - Enhebrar el carro sobre el husillo.
     - Ajustar la altura inicial, de la mitad del husillo hacia abajo.
 2. **Montar los soportes KP08 y el motor.**
@@ -88,7 +88,7 @@ El alma del carro queda paralela al lateral, en el plano del husillo, con la ran
 | Final de carrera A (superior) V-156-1C25 | Seguridad: corta el giro a la derecha si falla el reed A. | Rodillo a 40 mm del fondo y 110 mm del techo. |
 | Final de carrera B (inferior) V-156-1C25 | Seguridad: corta el giro a la izquierda si falla el reed B. | Rodillo a 40 mm del fondo y 350 mm del techo. |
 
-Los reed van contra el lateral del husillo, sobre tacos de 10 mm, del lado del fondo del eje de la bandeja superior. Su imán va pegado a la cara exterior del brazo del lado del husillo de la cuna superior, a 55 mm del eje hacia el fondo y con el canto en el borde superior del brazo.
+Los reed van contra el lateral del husillo, sobre tacos de 10 mm, del lado del fondo del eje de la bandeja superior. Su imán va pegado con silicona vinílica a la cara exterior del brazo del lado del husillo de la cuna superior, a 55 mm del eje hacia el fondo y con el canto en el borde superior del brazo.
 
 Los finales de carrera van de plano contra el lateral, detrás del husillo, y los pisan las orejas del carro. En el modelo, el final A conmuta con la bandeja inclinada unos 24° y el B unos 32°. La plantilla marca el contorno de cada final de carrera, de cada reed y el centro del rodillo; sus agujeros se marcan con la pieza apoyada.
 
@@ -134,10 +134,10 @@ La resistencia va debajo de la budinera, apretada contra su fondo por la contrap
 4. **Contraplaca.** Colocarla debajo de la resistencia, con las pestañas contra las paredes largas de la budinera. Apretar y remachar las pestañas.
 5. **Perfiles L.** Remachar el ala vertical de cada perfil a una pared larga de la budinera, debajo del labio, con el labio apoyado en el borde del ala.
 6. **Colocación.** Apoyar las alas horizontales de los perfiles sobre los soportes de la nacedora, con el centro de la budinera a unos 115 mm del fondo.
-7. **Conexión.** Conectar la resistencia, con el fusible en serie, al conector interlock macho. Enchufarlo a la toma de chasis de la carcasa.
+7. **Conexión.** Conectar la resistencia, con el fusible en serie, al conector interlock macho. Llevar la tierra del conector a la budinera y a la contraplaca con cable verde y amarillo de 1 mm² y un terminal de ojal en cada una, con tornillo M4 × 10 mm, tuerca y arandela dentada. Enchufarlo a la toma de chasis de la carcasa.
 
 ## Humidificación
 
 1. **Chapa de impacto.** Colocarla en la punta de la budinera del lado del husillo, con el respaldo hacia esa punta y las alas hacia el centro. Su borde superior queda a 298 mm del piso, debajo del deflector. Fijarla a la budinera con tornillos autoperforantes de 4,2 × 13 mm o con remaches pop.
 2. **Aspersor.** Fijar la ménsula a la carcasa y montar la boquilla de 6 mm, apuntando a la chapa de impacto.
-3. **Bomba y electroválvula.** Conectarlas entre sí y montarlas dentro de una caja estanca en el cajón superior, con un desagote en el punto más bajo para las pérdidas ocasionales, que sale por el pase de Ø20 mm del fondo. La manguera de entrada de agua entra por el pase de Ø14 mm del fondo hasta la caja. Unirlas a la boquilla con manguera de 10 mm, que baja a la cámara por el pase de Ø14 mm del techo, y el acople rápido de 10 a 6 mm.
+3. **Bomba y electroválvula.** Conectarlas entre sí y montarlas dentro de una caja estanca en el cajón superior, con un desagote en el punto más bajo para las pérdidas ocasionales, que sale por el pase de Ø20 mm del fondo. La entrada de agua atraviesa el fondo con un pasamuro de 1/2" en el pase de Ø22 mm, ajustado contra la madera con su tuerca y contratuerca, y sigue con manguera hasta la caja. La salida de la bomba lleva una reducción de 3/4" a 1/2". Unirlas a la boquilla con manguera de 10 mm, que baja a la cámara por el pase de Ø14 mm del techo, y el acople rápido de 10 a 6 mm.

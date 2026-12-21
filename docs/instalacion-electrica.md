@@ -37,7 +37,7 @@ La salida TRIAC **OUT_B** de la placa (**GPIO 14**) alimenta la resistencia de 2
 
 - El fusible térmico KSD301 va **en serie** con la resistencia, en la misma budinera. Corta a 175 °C sin depender del firmware.
 - La resistencia se conecta con un conector interlock macho a una toma de chasis en la carcasa, para poder sacar la budinera.
-- Conectar a tierra la budinera y la contraplaca.
+- Conectar a tierra la budinera y la contraplaca: cable verde y amarillo de 1 mm² desde el PE del conector interlock macho, con un terminal de ojal en cada una.
 
 ## Sensor BME280
 
@@ -97,25 +97,23 @@ Usar cable de 0,75 mm² o más en los bornes de potencia.
 
 <div style="display:flex; justify-content:center; align-items:flex-start; gap:12px; flex-wrap:wrap;">
   <img src="img/manual/j6-humidificador.png" alt="Conector J6 rotulado con VCC de 3,3 V, Hum/GPIO 17 y GND" style="width:30%; height:auto;">
-  <img src="img/manual/conexion-bomba.png" alt="Esquema de cableado: Hum/GPIO 17 de J6 a IN3 del L298N, resistencia de 10 kΩ entre IN3 e IN4, IN4 y GND de J6 al GND del módulo, ENB con jumper, la fuente de 12 V a 12V y GND, y la bomba y la electroválvula en paralelo en OUT3 y OUT4" style="width:50%; height:auto;">
+  <img src="img/manual/conexion-bomba.png" alt="Esquema de cableado: Hum/GPIO 17 de J6 a IN3 del L298N por una resistencia de 1 kΩ en serie, pulsador de purga de VCC de J6 a IN3, IN4 y GND de J6 al GND del módulo, ENB con jumper, la fuente de 12 V a 12V y GND, y la bomba y la electroválvula en paralelo en OUT3 y OUT4" style="width:50%; height:auto;">
 </div>
 
 *Figuras 23 y 24. J6 y cableado del canal B.*
 
 | Señal de J6 | PinOut ESP32 | Conexión al L298N |
 |---|---|---|
-| VCC | 3,3 V | Sin conectar |
-| Hum | GPIO 17 | IN3 |
+| VCC | 3,3 V | IN3, por el pulsador de purga |
+| Hum | GPIO 17 | IN3, por una resistencia de 1 kΩ en serie |
 | GND | GND | GND |
 
 - **IN4** va a GND y fija el sentido: con GPIO 17 en alto, OUT3 queda a 12 V y OUT4 a GND.
 - El jumper de **ENB** queda puesto: el canal B está siempre habilitado y lo comanda solo IN3.
-- Una **resistencia de 10 kΩ entre IN3 e IN4** (es decir, entre IN3 y GND) mantiene la bomba apagada mientras arranca el ESP32 o si se desconecta el cable de señal. IN3 e IN4 son pines vecinos de la tira del módulo.
+- El **pulsador de purga**, en la caja del tablero, une VCC de J6 con IN3: mientras se aprieta, la bomba anda y purga la manguera del humidificador, sin depender del firmware.
+- La **resistencia de 1 kΩ**, en serie entre GPIO 17 e IN3, deja que el pulsador lleve IN3 a 3,3 V sin cortocircuitar la salida del ESP32 cuando está en bajo.
 
 La electroválvula va en paralelo con la bomba: abre solo mientras la bomba funciona y evita el goteo de la boquilla.
-
-!!! warning "Corriente del canal B"
-    El L298N entrega hasta 2 A por canal y en el puente caen entre 2 y 3 V, así que la bomba y la electroválvula reciben entre 9 y 10 V. Antes del primer uso, medir la corriente de la bomba y la electroválvula juntas: tiene que quedar por debajo de 2 A, y la electroválvula tiene que abrir con la bomba en marcha.
 
 ## Sensores reed
 

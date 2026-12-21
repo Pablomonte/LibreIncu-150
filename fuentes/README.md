@@ -46,7 +46,7 @@ Unidades en mm; X es ancho, Y profundidad desde el fondo, Z altura desde el piso
 
 Desde la v3, las cotas confirmadas del deflector, la fuente de calor, el carro y los finales de carrera se toman del FCStd. Las fotografías del equipo real se conservan para los detalles que el modelo no muestra (tablero, sensores reed).
 
-Los desarrollos de chapa (`docs/cad/*.dxf`) se copian sin cambios de `Rediseno/`: el deflector y la contraplaca los escriben los generadores del CAD, la chapa ranurada la escribe `planos/fuentes/chapa_ranurada.py` y el carro es un dibujo propio. `scripts/render_desarrollos.py` los dibuja acotados en `docs/img/cad/desarrollo-*.png` (requiere matplotlib, no FreeCAD).
+Los desarrollos de chapa (`docs/cad/*.dxf`) se copian sin cambios de `Rediseno/`: el deflector y la contraplaca los escriben los generadores del CAD, la tira ranurada de plástico la escribe `planos/fuentes/chapa_ranurada.py` y el carro es un dibujo propio. `scripts/render_desarrollos.py` los dibuja acotados en `docs/img/cad/desarrollo-*.png` (requiere matplotlib, no FreeCAD).
 
 Para regenerar las capturas con FreeCAD y su interfaz gráfica:
 
@@ -87,18 +87,19 @@ chromium --headless --hide-scrollbars --window-size=870,640 --screenshot=docs/im
 
 - Deflector: desarrollo de 215 mm, con paños de 115, 60 y 40 mm; ancho útil igual al de la cámara (464 mm); pestañas de 15 mm por lado; 494 mm de ancho total; pliegues de 50° y 20°; paño vertical a 60 mm del fondo y punto más bajo a 300 mm del piso.
 - Techo: agujero pasante de Ø28 para el eje del motor y el acople; el acople se aprieta al eje del motor antes de montarlo y la brida tapa el agujero.
-- Tapa superior: dos bisagras atrás. Perfiles de chapa en los cantos del mueble y de la puerta.
+- Tapa superior: dos bisagras de libro de 101 atrás. Perfiles de chapa en los cantos del mueble y de la puerta.
+- Puerta: bisagras de libro de 101, perilla y cadena que limita la apertura; sin cierre, apoya en el burlete Diler 20 × 10.
 - Ventilador: corrido 11 mm del centro de la chapa hacia su borde bajo, para que no toque el techo.
-- Caja de bomba y electroválvula: desagote afuera, por el fondo.
+- Caja de bomba y electroválvula: desagote afuera, por el fondo; entrada de agua por un pasamuro de 1/2" en un pase de Ø22 del fondo.
 - Utilizar vistas CAD para la disposición general y fotos reales para los detalles que el CAD no muestra.
-- Varilla de vínculo: un rulemán 624 a presión en cada agujero de la planchuela, sobre un tornillo M4 × 25 ajustado a la cuna con tuerca y retenido con una tuerca autofrenante.
-- Carro: la tuerca T8 va con tornillos M3 y tuerca; el perno del carro se retiene con una arandela plana M8 y una arandela de retención a presión.
+- Varilla de vínculo: un rulemán R3ZZ a presión en cada agujero de Ø12,7 de la planchuela, sobre un tornillo M4 × 25 ajustado a la cuna con tuerca y retenido con una tuerca autofrenante.
+- Carro: una tuerca del husillo en cada oreja, con tornillos M3, arandela y tuerca; si la segunda tuerca no tiene agujeros, la sostiene una arandela M8 perforada. El perno del carro se retiene con una arandela plana M8 y una arandela de retención a presión.
 - Puente H: un solo L298N para la rotación (canal A) y la bomba y la electroválvula (canal B, en un solo sentido); sin BTS7960, relé ni step-down. La electroválvula va en paralelo con la bomba. Hum/GPIO 17 es activo en alto (`HUMID_ON = 1`, en `main` desde la rama `humidifier-active-high`).
 
 ## Criterios de corrección
 
 - Las conexiones J11, J6 y J9 se transcriben de los rótulos de las fotografías de la fuente.
-- Canal B del L298N: IN3 desde Hum/GPIO 17 con una resistencia de 10 kΩ a IN4, IN4 a GND y ENB con jumper. Conserva los criterios del cableado anterior con IBT-2: sentido fijo y bomba apagada mientras arranca el ESP32.
+- Canal B del L298N: IN3 desde Hum/GPIO 17 por una resistencia de 1 kΩ en serie, pulsador de purga de VCC de J6 a IN3, IN4 a GND y ENB con jumper: sentido fijo.
 - Se reemplazaron los títulos genéricos de las imágenes por descripciones y pies de figura. La fotografía del mecanismo se identifica como conjunto; los planos KP08 y KFL08/KL08 se identifican por separado.
 - Los ángulos del deflector se expresan como inclinación principal y pliegues, siguiendo la tabla original, sin atribuir todos los ángulos a planos absolutos respecto de la horizontal.
 - Se retiraron del sitio los renders, modelos y manifiestos de la mecánica anterior. Los recursos gráficos del manual son las fotografías de referencia, las capturas del FCStd congelado, los desarrollos acotados de los DXF, los planos de la v3 y el plano del mueble.

@@ -29,7 +29,7 @@ icon: material/power
 
 - [ ] Al encender el equipo, la bomba no arranca sola.
 - [ ] Con «Activar bomba de agua» en la app, la bomba funciona un segundo y la electroválvula abre.
-- [ ] La corriente de la bomba y la electroválvula juntas, en el canal B del L298N, queda por debajo de 2 A.
+- [ ] Mientras se aprieta el pulsador de purga, la bomba funciona y la electroválvula abre; al soltarlo, se detienen.
 - [ ] Al detenerse la bomba, la boquilla no gotea.
 
 ## Ensayo térmico

@@ -45,7 +45,7 @@ Miniaturas de los planos; cada una abre el PDF.
 <div style="text-align:center; display:flex; justify-content:center; align-items:flex-end; gap:12px; flex-wrap:wrap;">
   <a href="planos/v3/LI150-V3-03-01_cuna.pdf" title="LI150-V3-03-01" style="text-align:center; font-size:0.7rem;"><img src="img/planos/v3/LI150-V3-03-01_cuna.png" alt="Miniatura del plano LI150-V3-03-01" style="width:150px; height:auto; display:block;">03-01</a>
   <a href="planos/v3/LI150-V3-03-01-H2_cuna-brazos.pdf" title="LI150-V3-03-01 H2" style="text-align:center; font-size:0.7rem;"><img src="img/planos/v3/LI150-V3-03-01-H2_cuna-brazos.png" alt="Miniatura del plano LI150-V3-03-01 H2" style="width:150px; height:auto; display:block;">03-01 H2</a>
-  <a href="planos/v3/LI150-V3-03-02_chapa-ranurada-de-bandeja.pdf" title="LI150-V3-03-02" style="text-align:center; font-size:0.7rem;"><img src="img/planos/v3/LI150-V3-03-02_chapa-ranurada-de-bandeja.png" alt="Miniatura del plano LI150-V3-03-02" style="width:150px; height:auto; display:block;">03-02</a>
+  <a href="planos/v3/LI150-V3-03-02_tira-ranurada-de-bandeja.pdf" title="LI150-V3-03-02" style="text-align:center; font-size:0.7rem;"><img src="img/planos/v3/LI150-V3-03-02_tira-ranurada-de-bandeja.png" alt="Miniatura del plano LI150-V3-03-02" style="width:150px; height:auto; display:block;">03-02</a>
   <a href="planos/v3/LI150-V3-03-04_varilla-de-vinculo.pdf" title="LI150-V3-03-04" style="text-align:center; font-size:0.7rem;"><img src="img/planos/v3/LI150-V3-03-04_varilla-de-vinculo.png" alt="Miniatura del plano LI150-V3-03-04" style="width:150px; height:auto; display:block;">03-04</a>
 </div>
 
@@ -85,7 +85,7 @@ Miniaturas de los planos; cada una abre el PDF.
 
 ## Esquema eléctrico
 
-Esquema eléctrico completo de la v3 en un folio: a la izquierda, 220 V CA (enchufe, diferencial, térmicas, luz, turbina, fuente y resistencia); a la derecha, 12 V CC, con los conectores y GPIO de la placa Olivia y los módulos que se conectan a cada uno. Los colores de los cables están en la leyenda del folio. La miniatura abre el PDF.
+Esquema eléctrico completo de la v3 en un folio: a la izquierda, 220 V CA (enchufe, diferencial, térmicas, luz, turbina, fuente y resistencia); a la derecha, 12 V CC, con los conectores y GPIO de la placa Olivia, los módulos que se conectan a cada uno y el pulsador de purga de la bomba. Los colores de los cables están en la leyenda del folio. La miniatura abre el PDF.
 
 <div style="text-align:center; display:flex; justify-content:center; align-items:flex-end; gap:12px; flex-wrap:wrap;">
   <a href="planos/esquema-electrico-libreincu.pdf" title="Esquema eléctrico" style="text-align:center; font-size:0.7rem;"><img src="img/planos/esquema-electrico-libreincu.png" alt="Miniatura del esquema eléctrico de la LibreIncu 150 v3" style="width:420px; height:auto; display:block;">Esquema eléctrico</a>
@@ -100,7 +100,7 @@ Esquema eléctrico completo de la v3 en un folio: a la izquierda, 220 V CA (ench
 | [Deflector_Aire.dxf](cad/Deflector_Aire.dxf) | Desarrollo del deflector |
 | [contraplaca_desarrollo.dxf](cad/contraplaca_desarrollo.dxf) | Desarrollo de la contraplaca |
 | [carro_portatuercas_corredera-Body.dxf](cad/carro_portatuercas_corredera-Body.dxf) | Desarrollo del carro |
-| [chapa_ranurada_bandeja.dxf](cad/chapa_ranurada_bandeja.dxf) | Chapa ranurada de la bandeja |
+| [tira_ranurada_bandeja.dxf](cad/tira_ranurada_bandeja.dxf) | Tira ranurada de plástico de la bandeja |
 | [DXF de corte](https://github.com/Pablomonte/LibreIncu-150/tree/LibreIncu-150/docs/planos/v3/corte) | Cada pieza de los planos v3 a 1:1, para CNC, láser o plegadora: una capa por operación (contorno, plegados, agujeros por diámetro y profundidad, cantos) y las cotas en su propia capa |
 | [LibreIncu_Rediseno_Despiece.FCStd](https://github.com/Pablomonte/LibreIncu-150/blob/LibreIncu-150/fuentes/LibreIncu_Rediseno_Despiece.FCStd) | Modelo 3D de referencia de la v3 (FreeCAD) |
 
