@@ -15,3 +15,8 @@
 - Mantener sincronizados los STEP, sus SHA-256 en
   `fuentes/cad-exportacion.json` y los enlaces de `docs/vista-3d.md`. Regenerar el
   PDF si cambian el texto o las imágenes que utiliza.
+- Las fichas de armado (`docs/fichas-de-armado.md`) resumen el montaje, la
+  instalación y la puesta en marcha: si cambia una cota o una conexión en esas
+  páginas, actualizar la ficha. Regenerar su PDF con
+  `uv run --no-project --with markdown --with pymdown-extensions python scripts/build_fichas.py`,
+  que falla si alguna ficha no entra en una carilla A4.

@@ -47,6 +47,8 @@ nav:
   - Montaje:
       - Montaje mecánico: montaje-mecanico.md
       - Instalación eléctrica: instalacion-electrica.md
+      - Fichas de armado: fichas-de-armado.md
+      - Descargar fichas (PDF): fichas_armado_libreincu_150.pdf
   - Operación:
       - Puesta en marcha: puesta-en-marcha.md
       - Solución de problemas: troubleshooting.md
@@ -58,6 +60,7 @@ nav:
 extra_css:
   - stylesheets/fuentes.css
   - stylesheets/extra.css
+  - stylesheets/fichas.css
 
 markdown_extensions:
   - admonition

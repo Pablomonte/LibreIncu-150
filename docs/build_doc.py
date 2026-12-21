@@ -60,7 +60,7 @@ DOCS_DIR = REPO / "docs"
 MKDOCS_YML = REPO / "mkdocs.yml"
 
 # Páginas que no tienen sentido en PDF (interactivas/web-only o demasiado extensas).
-EXCLUDED_PAGES = {"vista-3d.md", "inventario.md"}
+EXCLUDED_PAGES = {"vista-3d.md", "inventario.md", "fichas-de-armado.md"}  # las fichas tienen su propio PDF
 
 CSS = """
 <style>

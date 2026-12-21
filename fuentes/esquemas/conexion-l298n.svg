@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="640" viewBox="0 0 870 640" font-family="DejaVu Sans, sans-serif">
+  <!-- Cableado del puente H L298N: canal A (J9, finales de carrera y motor) y canal B (J6, 10 kΩ entre IN3 e IN4,
+       bomba y electroválvula en paralelo), alimentado por la fuente de 12 V. Esquema propio, no a escala.
+       Sale de HardWare/Electro/esquema_libreincu.py (Proyecto-Incubadora). -->
+  <defs>
+    <g id="tierra" stroke="#222222" stroke-width="3">
+      <line x1="0" y1="0" x2="0" y2="10"/>
+      <line x1="-11" y1="10" x2="11" y2="10"/>
+      <line x1="-7" y1="15" x2="7" y2="15"/>
+      <line x1="-3" y1="20" x2="3" y2="20"/>
+    </g>
+  </defs>
+  <rect width="870" height="640" fill="#ffffff"/>
+
+  <!-- Olivia J9 -->
+  <rect x="20" y="20" width="180" height="200" rx="10" fill="#eef2f7" stroke="#44515e" stroke-width="3"/>
+  <text x="110" y="52" text-anchor="middle" font-size="20" font-weight="bold" fill="#26302a">Olivia · J9</text>
+  <g font-size="17" fill="#26302a">
+    <text x="34" y="96">GPIO 2</text>
+    <text x="34" y="131">GPIO 15</text>
+    <text x="34" y="166">GPIO 13</text>
+    <text x="34" y="201">GND</text>
+  </g>
+
+  <!-- Olivia J6 -->
+  <rect x="20" y="245" width="180" height="155" rx="10" fill="#eef2f7" stroke="#44515e" stroke-width="3"/>
+  <text x="110" y="275" text-anchor="middle" font-size="20" font-weight="bold" fill="#26302a">Olivia · J6</text>
+  <g font-size="17" fill="#26302a">
+    <text x="34" y="311" fill="#8a8a8a">VCC · libre</text>
+    <text x="34" y="351">Hum / GPIO 17</text>
+    <text x="34" y="386">GND</text>
+  </g>
+
+  <!-- Fuente 12 V -->
+  <rect x="20" y="425" width="180" height="120" rx="10" fill="#eef2f7" stroke="#44515e" stroke-width="3"/>
+  <text x="110" y="455" text-anchor="middle" font-size="20" font-weight="bold" fill="#26302a">Fuente 12 V</text>
+  <g font-size="19" fill="#26302a">
+    <text x="34" y="486">+</text>
+    <text x="34" y="521">−</text>
+  </g>
+
+  <!-- L298N -->
+  <rect x="380" y="20" width="200" height="545" rx="10" fill="#e8efe5" stroke="#3d4a3b" stroke-width="3"/>
+  <text x="480" y="52" text-anchor="middle" font-size="21" font-weight="bold" fill="#26302a">L298N</text>
+  <text x="480" y="244" text-anchor="middle" font-size="14" fill="#3d4a3b">canal A arriba</text>
+  <text x="480" y="262" text-anchor="middle" font-size="14" fill="#3d4a3b">canal B abajo</text>
+  <g font-size="16" fill="#26302a">
+    <text x="392" y="96">IN1</text>
+    <text x="392" y="131">IN2</text>
+    <text x="392" y="166">ENA</text>
+    <text x="392" y="184" font-size="13" fill="#b23a1a">sin jumper</text>
+    <text x="392" y="351">IN3</text>
+    <text x="392" y="391">IN4</text>
+    <text x="392" y="436">ENB</text>
+    <text x="392" y="453" font-size="13" fill="#2e6b33">jumper puesto</text>
+    <text x="392" y="486">+12 V</text>
+    <text x="392" y="521">GND</text>
+    <text x="392" y="551" font-size="14" fill="#8a8a8a">+5 V · libre</text>
+    <text x="568" y="106" text-anchor="end">OUT1</text>
+    <text x="568" y="156" text-anchor="end">OUT2</text>
+    <text x="568" y="351" text-anchor="end">OUT3</text>
+    <text x="568" y="391" text-anchor="end">OUT4</text>
+  </g>
+
+  <!-- Canal A: J9 → finales de carrera → IN1 / IN2; GPIO 13 → ENA -->
+  <g stroke="#1565c0" stroke-width="4" fill="none">
+    <path d="M200 90 H245"/><path d="M335 90 H380"/>
+    <path d="M200 125 H245"/><path d="M335 125 H380"/>
+    <path d="M200 160 H380"/>
+  </g>
+  <g font-size="13" fill="#26302a" text-anchor="middle">
+    <rect x="245" y="78" width="90" height="24" rx="4" fill="#fff6d6" stroke="#8a6d1c" stroke-width="2"/>
+    <text x="290" y="95">Final A · NC</text>
+    <rect x="245" y="113" width="90" height="24" rx="4" fill="#fff6d6" stroke="#8a6d1c" stroke-width="2"/>
+    <text x="290" y="130">Final B · NC</text>
+  </g>
+  <path d="M200 195 H230 V205" stroke="#222222" stroke-width="4" fill="none"/>
+  <use href="#tierra" x="230" y="205"/>
+
+  <!-- Canal B: J6 → IN3; 10 kΩ entre IN3 e IN4 (pines vecinos); IN4 a GND -->
+  <path d="M200 345 H380" stroke="#1565c0" stroke-width="4" fill="none"/>
+  <circle cx="345" cy="345" r="5" fill="#1565c0"/>
+  <g stroke="#555555" stroke-width="3" fill="none">
+    <line x1="345" y1="345" x2="345" y2="352"/>
+    <rect x="337" y="352" width="16" height="26" fill="#ffffff"/>
+    <line x1="345" y1="378" x2="345" y2="385"/>
+  </g>
+  <text x="331" y="371" text-anchor="end" font-size="14" fill="#444444">10 kΩ</text>
+  <path d="M380 385 H300 V395" stroke="#222222" stroke-width="4" fill="none"/>
+  <circle cx="345" cy="385" r="5" fill="#222222"/>
+  <use href="#tierra" x="300" y="395"/>
+  <path d="M200 380 H225 V388" stroke="#222222" stroke-width="4" fill="none"/>
+  <use href="#tierra" x="225" y="388"/>
+
+  <!-- Alimentación: fuente → +12 V / GND -->
+  <g stroke-width="6" fill="none">
+    <path d="M200 480 H380" stroke="#c62828"/>
+    <path d="M200 515 H380" stroke="#222222"/>
+  </g>
+
+  <!-- Motor -->
+  <g stroke-width="6" fill="none">
+    <path d="M580 100 H650" stroke="#c62828"/>
+    <path d="M580 150 H650" stroke="#222222"/>
+  </g>
+  <rect x="650" y="70" width="150" height="110" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
+  <text x="725" y="115" text-anchor="middle" font-size="19" font-weight="bold" fill="#26302a">Motor</text>
+  <text x="725" y="140" text-anchor="middle" font-size="15" fill="#5b4a33">SP 8-18 12 V</text>
+
+  <!-- Bomba y electroválvula en paralelo: OUT3 por la izquierda, OUT4 por la derecha -->
+  <g stroke-width="6" fill="none">
+    <path d="M620 305 V425" stroke="#c62828"/>
+    <path d="M580 345 H620" stroke="#c62828"/>
+    <path d="M620 305 H650" stroke="#c62828"/>
+    <path d="M620 425 H650" stroke="#c62828"/>
+    <path d="M580 385 H600 V590 H840 V305 H810" stroke="#222222"/>
+    <path d="M840 425 H810" stroke="#222222"/>
+  </g>
+  <circle cx="620" cy="345" r="7" fill="#c62828"/>
+  <circle cx="840" cy="425" r="7" fill="#222222"/>
+  <rect x="650" y="275" width="160" height="60" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
+  <text x="730" y="304" text-anchor="middle" font-size="19" font-weight="bold" fill="#26302a">Bomba</text>
+  <text x="730" y="325" text-anchor="middle" font-size="14" fill="#5b4a33">12 V</text>
+  <text x="658" y="297" font-size="16" fill="#c62828">+</text>
+  <text x="794" y="297" font-size="16" fill="#222222">−</text>
+  <rect x="650" y="390" width="160" height="70" rx="10" fill="#fdf3e7" stroke="#8a5a1c" stroke-width="3"/>
+  <text x="730" y="420" text-anchor="middle" font-size="16" font-weight="bold" fill="#26302a">Electroválvula</text>
+  <text x="730" y="442" text-anchor="middle" font-size="14" fill="#5b4a33">12 V</text>
+
+  <!-- Leyenda -->
+  <use href="#tierra" x="40" y="600"/>
+  <text x="60" y="620" font-size="15" fill="#444444">al borne GND del L298N</text>
+  <text x="480" y="628" text-anchor="middle" font-size="15" fill="#555555">cable ≥ 0,75 mm² en +12 V, GND y salidas</text>
+</svg>

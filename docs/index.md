@@ -54,6 +54,10 @@ Las páginas siguen el orden de fabricación.
 
     Tablero, placa Olivia, sensores y actuadores.
 
+-   **[Fichas de armado](fichas-de-armado.md)**
+
+    Una carilla por paso, para imprimir y tener en el banco.
+
 -   **[Puesta en marcha](puesta-en-marcha.md)**
 
     Controles sin tensión, primer encendido y pruebas.

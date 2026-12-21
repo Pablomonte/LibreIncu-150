@@ -75,6 +75,14 @@ Antes de publicar cambios del exportador, ejecutar `python scripts/test_export_m
 
 `docs/planos/esquema-electrico-libreincu.pdf` es el esquema eléctrico de la v3, copia sin cambios de `HardWare/Electro/esquema_electrico_libreincu.pdf`. Lo escribe `HardWare/Electro/esquema_libreincu.py` (`EsquemaLibreIncu.qet`, QElectroTech). El PDF sale del SVG que exporta QElectroTech, pasado a A3 apaisado con `chromium --headless --print-to-pdf`, con `viewBox` agregado y la fuente «Sans Serif» cambiada por DejaVu Sans. `docs/img/planos/esquema-electrico-libreincu.png` es su miniatura, de 420 px de ancho con `pdftoppm -scale-to 420`.
 
+## Fichas de armado
+
+`docs/fichas-de-armado.md` es la fuente de la página *Fichas de armado* y de `docs/fichas_armado_libreincu_150.pdf`, que escribe `scripts/build_fichas.py` con Chromium (una carilla A4 por ficha). Las fichas reutilizan las imágenes del manual. `docs/img/fichas/*.png` son recortes, sin retoques, de los planos pasados a PNG a 200 ppp con `pdftoppm`: `mueble.png` (LI150-V3-01-00), `puerta.png` (02-00), `brazo-del-husillo.png` (03-01 H2), `rotacion.png` (04-00), `ventilador.png` (05-00) y `cajon.png` (07-00); `esquema-220v.png` es la parte de 220 V del esquema eléctrico. `esquemas/conexion-l298n.svg` es un dibujo propio de los dos canales del L298N, no a escala, transcripto de `HardWare/Electro/esquema_libreincu.py`; se pasa a `docs/img/fichas/conexion-l298n.png` de 870 × 640 con Chromium sin ventana:
+
+```bash
+chromium --headless --hide-scrollbars --window-size=870,640 --screenshot=docs/img/fichas/conexion-l298n.png "file://$PWD/fuentes/esquemas/conexion-l298n.svg"
+```
+
 ## Aclaraciones confirmadas por el usuario
 
 - Deflector: desarrollo de 215 mm, con paños de 115, 60 y 40 mm; ancho útil igual al de la cámara (464 mm); pestañas de 15 mm por lado; 494 mm de ancho total; pliegues de 50° y 20°; paño vertical a 60 mm del fondo y punto más bajo a 300 mm del piso.
