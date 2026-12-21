@@ -371,7 +371,7 @@ def placa_puerta():
     pc.rect(0, 0, V.OUT_W, V.DOOR_H)
     for i, v in enumerate((V.DOOR_HINGE_FROM_END, V.DOOR_H - V.DOOR_HINGE_FROM_END), start=1):
         pc.mark((0.0, v), "B%d" % i)
-    pc.mark((V.OUT_W, V.LATCH_FROM_BOTTOM), "G")
+    pc.hole((V.OUT_W - V.KNOB_FROM_EDGE, V.KNOB_FROM_BOTTOM), V.KNOB_HOLE, tag="PL")
     return pc
 
 

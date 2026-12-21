@@ -6,7 +6,7 @@ plano, con el nombre LI150-V3-CC-PP_nombre. Los DXF de corte de las piezas los
 escribe dxf_corte.py. Uso: python3 -I planos/fuentes/planos_v3.py
 
 Las fijaciones del mueble y de la puerta (tarugos, tornillos del fondo,
-bisagras, cierre y patas) se definen acá: no se dibujan en el CAD.
+bisagras, perilla y patas) se definen acá: no se dibujan en el CAD.
 Coordenadas del CAD: X ancho, Y profundidad desde el fondo, Z altura desde el
 piso de la cámara; el lateral del husillo está en X = CHAMBER_WIDTH, que visto
 desde la puerta es el de la izquierda.
@@ -77,13 +77,15 @@ BACK_PASS_TAGS = {"desagote de la caja de bomba": "DG", "cable de alimentación"
 # Perfiles U de chapa galvanizada 0,5 en los cantos (INTI ALT-INC001-01-05): 18 de luz y alas de 18 [U]
 U_T, U_IN, U_FLANGE, U_R = 0.5, 18.0, 18.0, 0.5
 U_K = 0.4  # [S] factor K del plegado
-# Bisagras ficha 63 x 50 (hojas de 63 x 25) [S]
-HINGE_L, HINGE_LEAF = 63.0, 25.0
+# Bisagras de libro de 101 (hojas de 101 x 38) [S]
+HINGE_L, HINGE_LEAF = 101.0, 38.0
 LID_HINGE_X = (OUT_W - T - G.LID_HINGE_FROM_SIDE, -T + G.LID_HINGE_FROM_SIDE)  # centros, en X
 DOOR_H = T + CH + T  # 1010
 DOOR_HINGE_FROM_END = 120.0  # [S] centro de cada bisagra desde el canto superior e inferior de la puerta
-LATCH_FROM_BOTTOM = DOOR_H / 2  # [S] cierre de tracción en el lateral opuesto, a media altura de la puerta
-SEAL = (2, CW, 2, CH)  # burlete tipo D de 18: 2 x 464 + 2 x 974
+KNOB_FROM_BOTTOM = DOOR_H / 2  # [S] perilla del lado opuesto a las bisagras, a media altura de la puerta
+KNOB_FROM_EDGE = 40.0  # [S] centro de la perilla desde el canto derecho, en la cara de afuera
+KNOB_HOLE = 4.5  # [S] agujero pasante del tornillo de la perilla
+SEAL = (2, CW, 2, CH)  # burlete Diler 20 x 10: 2 x 464 + 2 x 974
 
 SIZES = {"A3": (420.0, 297.0), "A4": (297.0, 210.0), "A3V": (297.0, 420.0), "A4V": (210.0, 297.0)}
 PT = 72 / 25.4  # puntos por mm
@@ -880,10 +882,10 @@ def tapa_superior():
     v.dim((u1 - HINGE_L / 2, D), (u1 + HINGE_L / 2, D), "h", 4)
     v.dim((0, 0), (OUT_W, 0), "h", -8)
     v.dim((OUT_W, 0), (OUT_W, D), "v", 8)
-    v.text((OUT_W / 2, D), "canto trasero: dos bisagras ficha 63 × 50", 5.5, dy=17, ha="center", va="bottom")
+    v.text((OUT_W / 2, D), "canto trasero: dos bisagras de libro de 101", 5.5, dy=17, ha="center", va="bottom")
     sh.text((160, 150), "Vista desde arriba, con el frente del cajón abajo.", 6)
     for i, s in enumerate((
-        "Bisagras en el canto trasero: una hoja en el canto de la tapa y la otra en la",
+        "Bisagras en el canto trasero: una hoja en la tapa y la otra en la",
         "cara trasera del fondo, con el eje en la junta. La tapa se levanta hacia atrás.",
         "Agujeros de las bisagras: marcar con la pieza.",
         "Sin tarugos ni cola: apoya en los laterales, el fondo y el frente del cajón",
@@ -1108,7 +1110,7 @@ def mueble_parts():
         (8, "Conjunto puerta", "LI150-V3-02-00", 1, "MDF 18, 500 × 1010"),
         (9, "Tarugo", "comercial", 16, "Ø8 × 40"),
         (10, "Tornillo para madera", "comercial", 18, "%s, cabeza fresada" % BACK_SCREW),
-        (11, "Bisagra ficha (tapa superior)", "comercial", 2, "63 × 50"),
+        (11, "Bisagra de libro (tapa superior)", "comercial", 2, "101"),
         (12, "Pata de goma", "comercial", 4, "Ø40 × 20, tornillo para madera %s" % FOOT_SCREW),
         (13, "Perfil U de los cantos", "LI150-V3-01-08", 3, "chapa galv. 0,5; 1104 (2) y 500 (1)"),
     ]
@@ -1506,13 +1508,13 @@ def conjunto_mueble_iso():
 
 # 02-00 y 02-01 Puerta ---------------------------------------------------------
 def door_marks(v, u0=0.0):
-    """Bisagras a la izquierda (lado del husillo) y cierre a la derecha, en una vista de frente."""
+    """Bisagras a la izquierda (lado del husillo) y perilla a la derecha, en una vista de frente."""
     for vv in (DOOR_HINGE_FROM_END, DOOR_H - DOOR_HINGE_FROM_END):
         v.rect(u0 - 4, vv - HINGE_L / 2, u0, vv + HINGE_L / 2, lw="contorno", layer="REFERENCIA")
         v.line((u0 - 12, vv), (u0 + 40, vv), "eje", "-.", layer="EJES")
-    v.rect(u0 + OUT_W, LATCH_FROM_BOTTOM - 20, u0 + OUT_W + 10, LATCH_FROM_BOTTOM + 20, lw="contorno",
-           layer="REFERENCIA")
-    v.line((u0 + OUT_W - 40, LATCH_FROM_BOTTOM), (u0 + OUT_W + 18, LATCH_FROM_BOTTOM), "eje", "-.", layer="EJES")
+    ku = u0 + OUT_W - KNOB_FROM_EDGE
+    v.circle((ku, KNOB_FROM_BOTTOM), 25.0, layer="REFERENCIA")
+    v.cross((ku, KNOB_FROM_BOTTOM), 4)
 
 
 def conjunto_puerta():
@@ -1529,11 +1531,11 @@ def conjunto_puerta():
     f.dim((OUT_W, 0), (OUT_W, DOOR_H), "v", 12)
     f.dim((0, 0), (0, DOOR_HINGE_FROM_END), "v", -8)
     f.dim((0, DOOR_H - DOOR_HINGE_FROM_END), (0, DOOR_H), "v", -8)
-    f.dim((OUT_W, 0), (OUT_W, LATCH_FROM_BOTTOM), "v", 19)
+    f.dim((OUT_W, 0), (OUT_W, KNOB_FROM_BOTTOM), "v", 19)
     sh.text((f.P(OUT_W / 2, 0)[0], f.P(0, TOT)[1] + 8), "Frente, puerta cerrada", 7.5, ha="center", bold=True)
     fl, fr = f.P(0, 0)[0] - 18, f.P(OUT_W, 0)[0] + 27  # columnas de globos del frente
     balloons = [(2, f.P(-2, DOOR_H - DOOR_HINGE_FROM_END), fl), (2, f.P(-2, DOOR_HINGE_FROM_END), fl),
-                (1, f.P(OUT_W * 0.5, 600), fr), (3, f.P(OUT_W + 5, LATCH_FROM_BOTTOM + 10), fr)]
+                (1, f.P(OUT_W * 0.5, 600), fr), (3, f.P(OUT_W - KNOB_FROM_EDGE + 9, KNOB_FROM_BOTTOM + 9), fr)]
     # Marco de la cámara sin puerta, con el burlete
     m = View(sh, 125, 40)
     m.rect(0, 0, OUT_W, TOT, lw="contorno")
@@ -1546,21 +1548,24 @@ def conjunto_puerta():
     sh.text((m.P(OUT_W / 2, 0)[0], m.P(0, TOT)[1] + 8), "Marco sin puerta: burlete (gris)", 7.5, ha="center",
             bold=True)
     balloons.append((4, m.P(OUT_W - T / 2, 600), m.P(OUT_W, 0)[0] + 16))
-    # Textos de las cotas de 1010 y del cierre, a la derecha de la puerta: los globos no los pisan
-    texts = [f.P(0, DOOR_H / 2)[1], f.P(0, LATCH_FROM_BOTTOM / 2)[1]]
+    # Textos de las cotas de 1010 y de la perilla, a la derecha de la puerta: los globos no los pisan
+    texts = [f.P(0, DOOR_H / 2)[1], f.P(0, KNOB_FROM_BOTTOM / 2)[1]]
     balloon_columns(sh, balloons, avoid={fr: texts}, knees={fr: f.P(OUT_W, 0)[0] + 2})
     parts = [
         (1, "Placa puerta", "LI150-V3-02-01", 1, "MDF 18, 500 × 1010"),
-        (2, "Bisagra ficha", "comercial", 2, "63 × 50, lado del husillo"),
-        (3, "Tirador rápido de tracción", "comercial", 1, "en el lateral opuesto"),
-        (4, "Burlete tipo D autoadhesivo", "comercial", "2,9 m", "18; 2 × 464 + 2 × 974"),
+        (2, "Bisagra de libro", "comercial", 2, "101, lado del husillo"),
+        (3, "Perilla de hoja", "comercial", 1, "lado opuesto"),
+        (4, "Burlete Diler autoadhesivo", "comercial", "2,9 m", "20 × 10"),
         (5, "Perfil U de la puerta", "LI150-V3-02-02", "2 + 2", "1010 y 500"),
+        (6, "Cadena galvanizada", "comercial", "1", "limita la apertura"),
     ]
     y = table(sh, 191, 190, [(7, "c"), (31, "l"), (22, "l"), (9, "c"), (26, "l")], parts,
               ("Pos.", "Pieza", "Plano", "Cant.", "Medida"), rh=4.4, size=5.0)
     sh.text((191, y - 6), "La puerta cubre la cámara y el canto del techo;", 5.5)
     sh.text((191, y - 10.5), "el frente del cajón queda a la vista.", 5.5)
-    sh.text((191, y - 15), "Burlete en los cantos delanteros del marco de la cámara.", 5.5)
+    sh.text((191, y - 15), "Burlete en el marco de la cámara: 2 × 464 + 2 × 974.", 5.5)
+    sh.text((191, y - 19.5), "Sin cierre: la puerta apoya en el burlete.", 5.5)
+    sh.text((191, y - 24), "Cadena entre la puerta y el lateral opuesto: marcar en obra.", 5.5)
     return sh
 
 
@@ -1573,20 +1578,22 @@ def placa_puerta():
     v.dim((OUT_W, 0), (OUT_W, DOOR_H), "v", 15)
     v.dim((0, 0), (0, DOOR_HINGE_FROM_END), "v", -8)
     v.dim((0, DOOR_H - DOOR_HINGE_FROM_END), (0, DOOR_H), "v", -8)
-    v.dim((OUT_W, 0), (OUT_W, LATCH_FROM_BOTTOM), "v", 22)
+    v.dim((OUT_W, 0), (OUT_W, KNOB_FROM_BOTTOM), "v", 22)
+    v.dim((OUT_W - KNOB_FROM_EDGE, DOOR_H), (OUT_W, DOOR_H), "h", 8)
     v.dim((0, DOOR_HINGE_FROM_END - HINGE_L / 2), (0, DOOR_HINGE_FROM_END + HINGE_L / 2), "v", -15)
     sh.text((v.P(OUT_W / 2, 0)[0], v.P(0, DOOR_H)[1] + 8), "Cara de afuera", 7.5, ha="center", bold=True)
-    rows = [("B1", "canto izquierdo", fmt(DOOR_HINGE_FROM_END), "bisagra ficha 63 × 50 (centro)"),
-            ("B2", "canto izquierdo", fmt(DOOR_H - DOOR_HINGE_FROM_END), "bisagra ficha 63 × 50 (centro)"),
-            ("G", "canto derecho", fmt(LATCH_FROM_BOTTOM), "gancho del tirador de tracción (centro)")]
+    rows = [("B1", "canto izquierdo", fmt(DOOR_HINGE_FROM_END), "bisagra de libro de 101 (centro)"),
+            ("B2", "canto izquierdo", fmt(DOOR_H - DOOR_HINGE_FROM_END), "bisagra de libro de 101 (centro)"),
+            ("PL", "a %s del canto derecho" % fmt(KNOB_FROM_EDGE), fmt(KNOB_FROM_BOTTOM),
+             "perilla: Ø%s pasante" % fmt(KNOB_HOLE))]
     v.text((0, DOOR_HINGE_FROM_END), "B1", 5.5, dx=-6, dy=4, ha="right")
     v.text((0, DOOR_H - DOOR_HINGE_FROM_END), "B2", 5.5, dx=-6, dy=4, ha="right")
-    v.text((OUT_W, LATCH_FROM_BOTTOM), "G", 5.5, dx=2.5, dy=3, ha="left")
+    v.text((OUT_W - KNOB_FROM_EDGE, KNOB_FROM_BOTTOM), "PL", 5.5, dx=6, dy=4, ha="left")
     y = table(sh, 140, 170, [(10, "c"), (28, "l"), (24, "c"), (60, "l")], rows,
               ("Marca", "Dónde", "Desde abajo", "Para"), rh=4.6, size=6.0)
     for i, s in enumerate((
         "Canto izquierdo: lado del lateral del husillo, mirando la puerta desde afuera.",
-        "Agujeros de las bisagras y del gancho: marcar con la pieza.",
+        "Agujeros de las bisagras: marcar con la pieza.",
         "Placa ciega; perfiles U en los cuatro cantos (LI150-V3-02-02).",
     )):
         sh.text((140, y - 7 - 4.8 * i), s, 6)

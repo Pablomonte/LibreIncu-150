@@ -169,7 +169,7 @@ def perfiles_puerta():
     for oy in (160, 62):
         v = View(sh, 40, oy)
         v.dim((0, 0), (f, 0), "h", -14)
-    rows = [("A", "Cantos de las bisagras y del cierre", fmt(V.DOOR_H), 2, "alas a 45° en las dos puntas"),
+    rows = [("A", "Cantos largos", fmt(V.DOOR_H), 2, "alas a 45° en las dos puntas"),
             ("B", "Cantos de arriba y de abajo", fmt(V.OUT_W), 2, "alas a 45° en las dos puntas")]
     y = table(sh, 245, 270, [(10, "c"), (58, "l"), (14, "c"), (10, "c"), (70, "l")], rows,
               ("Perfil", "Canto", "Largo", "Cant.", "Cortes"), rh=4.6, size=6.0)
@@ -177,7 +177,7 @@ def perfiles_puerta():
         "Largo por el alma; las alas se cortan a 45° y se encuentran en las esquinas de la puerta.",
         "Desarrollo %s × largo; pliegues a 90° hacia el mismo lado (línea de trazo y punto)." % fmt(2 * f + w),
         "Desarrollo con radio interior %s y factor K %s: ajustar a la plegadora." % (fmt(R), fmt(K)),
-        "Las bisagras y el gancho del cierre se atornillan a través del perfil.",
+        "Las bisagras se atornillan a través del perfil.",
     )):
         sh.text((245, y - 7 - 4.6 * i), s, 6)
     return sh
