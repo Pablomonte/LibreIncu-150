@@ -388,7 +388,7 @@ TREE = [
 ]
 TEMPLATES = [("P-01", "Lateral del husillo, parte superior"), ("P-02", "Lateral del husillo, parte inferior"),
              ("P-03", "Lateral opuesto, parte superior"), ("P-04", "Lateral opuesto, parte inferior"),
-             ("P-05", "Techo"), ("P-06", "Cunas")]
+             ("P-05", "Techo"), ("P-06", "Cunas"), ("P-07", "Chapa soporte del ventilador")]
 
 
 def arbol():

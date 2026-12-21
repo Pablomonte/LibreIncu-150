@@ -76,4 +76,4 @@ python3 -I planos/fuentes/todos.py
 
 La chapa ranurada (03-02) toma el contorno de `fuentes/chapa_ranurada.py`, que además escribe el desarrollo sin cotas `../chapa_ranurada_bandeja.dxf` para el despiece y el manual. En FreeCAD, los números de las cotas aparecen con *Importar textos y cotas* activado en las preferencias de DXF.
 
-Las plantillas de perforación (`LI150-V3-P-01` a `P-06`) están en `../plantillas/`.
+Las plantillas de perforación (`LI150-V3-P-01` a `P-07`) están en `../plantillas/`.

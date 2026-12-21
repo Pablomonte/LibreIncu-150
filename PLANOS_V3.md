@@ -92,7 +92,7 @@ Prioridad: **1** para cortar y armar el mueble y el cajón; **2** piezas de la c
 | LI150-V3-07-00 | Cajón y tablero eléctrico y de control | Disposición en el cajón (464 × 482 × 112): caja del tablero IP65 437 × 285 × 108, motor, caja de bomba y electroválvula, pases por el techo y el fondo, prensacables, recorridos de cables y mangueras, fijación de las cajas | 1 |
 | LI150-V3-07-01 | Gabinete de la placa Olivia | Desde `gabinete placa.FCStd` | 3 |
 
-Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_perforacion.py`). En el árbol figuran como `LI150-V3-P-01` a `P-06`: laterales del husillo superior e inferior, laterales opuestos superior e inferior, techo y cunas.
+Las plantillas de perforación siguen en `Rediseno/plantillas/` (`plantillas_perforacion.py`). En el árbol figuran como `LI150-V3-P-01` a `P-07`: laterales del husillo superior e inferior, laterales opuestos superior e inferior, techo, cunas y chapa soporte del ventilador.
 
 ## Convenciones de dibujo
 
