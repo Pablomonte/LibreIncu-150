@@ -1,0 +1,188 @@
+(footprint "TerminalBlock_Phoenix_MKDS-5-2-7.62_1x02_P7.62mm_WireEntryBottom"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Phoenix Contact MKDS 5/2-7,62 screw terminal block (2 pos: 1868076), pitch 7.62 mm, body 15.24 x 12.5 mm. Pads identical to GMSTBA 2,5 (Olivia v0.2 copper). Wire entry toward +Y.")
+	(tags "terminal block screw Phoenix MKDS 5 7.62")
+	(property "Reference" "REF**"
+		(at 3.81 -6.2 0)
+		(layer "F.SilkS")
+		(uuid "a40052a9-1e64-466f-a8e2-e1ee4b63786a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TerminalBlock_Phoenix_MKDS-5-2-7.62_1x02_P7.62mm_WireEntryBottom"
+		(at 3.81 9.5 0)
+		(layer "F.Fab")
+		(uuid "70198fbd-0329-4def-a17f-b6d15877208a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -3.81 -4.6)
+		(end 11.43 -4.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2ee3fc49-7752-4999-b292-d8f20b3398ed")
+	)
+	(fp_line
+		(start 11.43 -4.6)
+		(end 11.43 7.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d922d786-ec0b-4e54-9d30-7d1a0fb4ed44")
+	)
+	(fp_line
+		(start 11.43 7.9)
+		(end -3.81 7.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4c764b6d-1c6d-45d0-b22f-0f9d2393ff09")
+	)
+	(fp_line
+		(start -3.81 7.9)
+		(end -3.81 -4.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7fea9acb-80e7-44a6-965c-ab242dc96b9c")
+	)
+	(fp_line
+		(start -3.81 7.9)
+		(end 11.43 7.9)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "911a1ec3-d4ce-4167-b5bd-9e1bd29ee485")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 3.81 1.65 0)
+		(layer "F.Fab")
+		(uuid "bbadfd19-72fe-4153-9092-6c3d8757dc70")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -3.92 8.01)
+		(end 11.54 8.01)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "517ab122-1ab0-4c9c-b72d-f00781f545e0")
+	)
+	(fp_line
+		(start -3.92 7.4)
+		(end 11.54 7.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dbe08298-a06f-4aa9-bf82-a11b6e9fb757")
+	)
+	(fp_line
+		(start -3.92 8.01)
+		(end -3.92 -4.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a69f7d89-3c52-4a18-b439-d3fd50705256")
+	)
+	(fp_line
+		(start 11.54 8.01)
+		(end 11.54 -4.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ed975f68-b2ee-4e6e-b68a-613b1617a077")
+	)
+	(fp_line
+		(start -4.31 -5.1)
+		(end 11.93 -5.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "939302ea-6fea-44b8-8a3a-fd04c63c186a")
+	)
+	(fp_line
+		(start 11.93 -5.1)
+		(end 11.93 8.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3ae77c7c-f598-4ee9-8ec0-8ad6589dfdbe")
+	)
+	(fp_line
+		(start 11.93 8.4)
+		(end -4.31 8.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9ca7800a-302e-4ef3-ab1f-3de929ceb41d")
+	)
+	(fp_line
+		(start -4.31 8.4)
+		(end -4.31 -5.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1dbce68b-7f44-471a-88cb-d17435cd2b7c")
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 3.6 3.6)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.119048)
+	)
+	(pad "2" thru_hole oval
+		(at 7.62 0)
+		(size 3.6 3.6)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(embedded_fonts no)
+)

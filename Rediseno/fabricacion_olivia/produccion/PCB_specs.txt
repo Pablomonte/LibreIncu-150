@@ -1,0 +1,15 @@
+Olivia v0.2.1 - PCB specifications
+
+Layers: 2
+Material: FR-4
+Dimensions: 90 x 100 mm
+PCB Thickness: 1.6 mm
+Copper Weight: 1 oz
+Min. Trace/Spacing: 10/10 mil
+Min. Hole Size: 0.2 mm
+Solder Mask: Green
+Silkscreen: White
+Surface Finish: HASL (Lead-Free)
+RoHS: Yes
+Quantity: 20 / 50 pcs
+Assembly: both sides (SMT + THT)

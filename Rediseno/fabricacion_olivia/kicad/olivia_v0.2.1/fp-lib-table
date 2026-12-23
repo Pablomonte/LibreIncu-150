@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "lib")(type "KiCad")(uri "${KIPRJMOD}/lib")(options "")(descr "Footprints propios de Olivia v0.2 (DB107S, HW-613)"))
+	(lib (name "Olivia")(type "KiCad")(uri "${KIPRJMOD}/lib/Olivia.pretty")(options "")(descr "Borneras de producción de Olivia v0.2.1 (KF128, MKDS 5)"))
+)

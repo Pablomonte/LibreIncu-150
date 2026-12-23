@@ -1,0 +1,61 @@
+OLIVIA v0.2.1 - PAQUETE DE FABRICACIÓN Y ENSAMBLE
+==================================================
+
+Contenido
+---------
+gerber/                      Gerber RS-274X (cobre, máscara, pasta, serigrafía, contorno) y .gbrjob
+drill/                       Excellon en mm (PTH y NPTH) y mapas de agujeros en PDF
+olivia_v0.2.1_BOM.xlsx/.csv  Lista de materiales con fabricante y MPN; al final, posiciones que NO se montan
+olivia_v0.2.1_CPL.csv        Posiciones para pick and place (mm, solo componentes a montar)
+ensamble_superior.pdf        Plano de ensamble, cara superior
+ensamble_inferior.pdf        Plano de ensamble, cara inferior (vista desde abajo)
+esquematico.pdf              Esquemático
+PCB_specs.txt                Especificaciones de la placa
+BR1_polaridad.png            Polaridad de BR1
+foto_referencia.jpg          Placa armada, como referencia de los conectores
+
+Gerber, BOM, CPL y planos salen del mismo diseño y coinciden entre sí.
+
+No montar (DNP)
+---------------
+J8, J10, J12, J13   posiciones de conectores opcionales: no llevan ningún conector
+U6                  posición del módulo DC-DC: no lleva header ni módulo
+PS1, U5             posiciones opcionales: no se montan
+En los planos de ensamble estas posiciones aparecen tachadas.
+
+Polaridad y orientación
+-----------------------
+BR1 (DB107S)        el pin "+" va en el pad conectado a R11 (red 380V). Ver BR1_polaridad.png.
+C9, C11             tantalio: la marca "|" de la serigrafía es el positivo.
+U2, U3, U4          pin 1 según la marca de la serigrafía.
+J2-J6, J9, J11      bornera KEFA KF128-2.54: la entrada de cable va del lado de la doble línea
+                    de la serigrafía (línea gruesa en el plano de ensamble).
+J14, J15, J16       bornera Phoenix MKDS 5/2-7,62 (1868076): entrada de cable hacia el borde de la placa.
+
+Nota sobre la foto: muestra la placa en uso. El módulo que se ve en U6 lo monta
+AlterMundi; el armador no lo monta.
+
+
+OLIVIA v0.2.1 - FABRICATION AND ASSEMBLY PACKAGE
+================================================
+
+Gerber, BOM, CPL and assembly drawings are generated from the same design and match each other.
+
+Do not populate (DNP)
+---------------------
+J8, J10, J12, J13   optional connector positions: no connector at all
+U6                  DC-DC module position: no header, no module
+PS1, U5             optional positions: not populated
+These positions are crossed out in the assembly drawings.
+
+Polarity and orientation
+------------------------
+BR1 (DB107S)        "+" pin to the pad connected to R11 (380V net). See BR1_polaridad.png.
+C9, C11             tantalum: the "|" silkscreen mark is the positive terminal.
+U2, U3, U4          pin 1 as marked on the silkscreen.
+J2-J6, J9, J11      KEFA KF128-2.54 terminal blocks: wire entry on the side of the double
+                    silkscreen line (thick line in the assembly drawing).
+J14, J15, J16       Phoenix MKDS 5/2-7,62 (1868076): wire entry facing the board edge.
+
+About the photo: it shows the board in use. The module on U6 is fitted by AlterMundi;
+the assembler does not populate it.

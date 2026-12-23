@@ -1,0 +1,13 @@
+# Hilos de mail y presupuestos de proveedores (cotizaciones, proforma, BOMs con precios): solo en disco
+hilo_*.txt
+cotizacion*.pdf
+PI-*.pdf
+*_OurPCB_*.xls
+*_respuestas_AlterMundi.xlsx
+
+# KiCad: configuración local, historial local y respaldos automáticos
+*.kicad_prl
+fp-info-cache
+*-backups/
+.history/
+~*.lck
