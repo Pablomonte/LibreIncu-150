@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Olivia v0.2.1 — actualiza el esquemático (edición de texto) para que coincida
-con el PCB: footprint de las borneras (footprints_asignados.json), valores,
-DNP y campos Manufacturer/MPN (olivia_bom.json).
+con el PCB: footprint de las borneras (footprints_asignados.json), valores y
+campos Manufacturer/MPN (olivia_bom.json). Los DNP no se marcan en el esquemático
+(no se tachan): van en el PCB, la BOM y los planos de ensamble.
 
 Uso:  python3 actualizar_sch.py <dir_proyecto>
 """
@@ -75,7 +76,7 @@ def main():
             assert set_prop_value(kids, 'Value', g['value']), ref
         for k, ch in enumerate(kids):
             if ch.startswith('(dnp '):
-                kids[k] = '(dnp yes)' if g.get('dnp') else '(dnp no)'
+                kids[k] = '(dnp no)'
         kids = [k for k in kids if not k.startswith(('(property "Manufacturer" ', '(property "MPN" '))]
         if not g.get('dnp'):
             last = max(i for i, k in enumerate(kids) if k.startswith('(property '))
