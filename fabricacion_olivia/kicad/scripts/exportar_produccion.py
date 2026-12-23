@@ -80,7 +80,7 @@ def main():
     cpl_refs = {r['Ref'] for r in rows}
     # 3. BOM de KiCad (sin DNP) y BOM para proveedores
     raw_bom = os.path.join(OUT, '_bom.csv')
-    kc('sch', 'export', 'bom', '--exclude-dnp', '--fields', 'Reference,Value,Footprint,Manufacturer,MPN',
+    kc('sch', 'export', 'bom', '--fields', 'Reference,Value,Footprint,Manufacturer,MPN',
        '--labels', 'Ref,Value,Footprint,Manufacturer,MPN', '-o', raw_bom, SCH)
     kbom = {r['Ref']: r for r in csv.DictReader(open(raw_bom, encoding='utf-8'))}
     os.remove(raw_bom)
@@ -113,8 +113,9 @@ def main():
     dnp = sorted((r for g in dnp_groups for r in g['refs']), key=natural)
     if mounted != cpl_refs:
         errors.append(f'BOM ≠ CPL: solo BOM {sorted(mounted - cpl_refs)}, solo CPL {sorted(cpl_refs - mounted)}')
-    if set(kbom) != mounted:
-        errors.append(f'BOM KiCad ≠ olivia_bom.json: {sorted(set(kbom) ^ mounted)}')
+    # el esquemático no marca DNP: la BOM de KiCad trae todo y el DNP sale de olivia_bom.json (y del PCB)
+    if set(kbom) - set(dnp) != mounted:
+        errors.append(f'BOM KiCad ≠ olivia_bom.json: {sorted((set(kbom) - set(dnp)) ^ mounted)}')
     for r in dnp:
         if not parts[r]['dnp']:
             errors.append(f'{r}: debería ser DNP en el PCB')

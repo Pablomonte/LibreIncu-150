@@ -43,7 +43,8 @@ Es una copia del diseño de `Proyecto-Incubadora/HardWare/Electro/Olivia_control
   - Usan **exactamente los mismos pads** que los Molex SL y GMSTBA originales, así que el cobre es el de la placa ya fabricada y probada.
   - Cambian la serigrafía, la capa Fab y el courtyard.
   - Cada bornera tiene una variante según hacia dónde va la entrada de cable (`_WireEntryTop` / `_WireEntryBottom`).
-- **Esquemático y PCB:** campos `Manufacturer` y `MPN`, valores actualizados (U2/U3, U4, C9, C11) y DNP marcados.
+- **Esquemático y PCB:** campos `Manufacturer` y `MPN` y valores actualizados (U2/U3, U4, C9, C11).
+- **DNP:** se marca en el PCB, que es de donde salen el CPL y las cruces de los planos de ensamble, y en la BOM, que filtra según `olivia_bom.json`. El esquemático no tacha esas posiciones.
 - **Formato KiCad 9:** abre también en KiCad 10. Proyecto, tablas de librerías y símbolos propios (`lib/`) incluidos.
 
 ### Regenerar
@@ -63,7 +64,9 @@ Para cambiar un MPN, un DNP o la orientación de una bornera, se edita `olivia_b
 ## Verificación (23/12/2026)
 
 - **Cobre idéntico:** F/B Cu, máscara, pasta, contorno y agujeros PTH/NPTH del paquete coinciden exactamente con los del diseño original (`kicad/scripts/comparar_cobre.py`). Solo cambia la serigrafía inferior.
-- **Esquemático = PCB:** `kicad-cli pcb drc --schematic-parity` da los mismos 42 avisos inofensivos que el original (campo Datasheet "~" contra "", logos REF**) y ninguna diferencia nueva.
+- **Esquemático = PCB:** `kicad-cli pcb drc --schematic-parity` da los mismos 42 avisos inofensivos que el original (campo Datasheet "~" contra "", logos REF**).
+  - Suma 7 avisos de "No rellenar difiere" (J8, J10, J12, J13, U6, PS1, U5), esperados porque el DNP no se marca en el esquemático.
+  - No hay otras diferencias.
 - **DRC:** sin violaciones nuevas.
   - Los avisos de footprint distinto de la librería bajan de 44 a 35, y las 10 borneras coinciden con su librería.
   - Los de serigrafía quedan iguales al original.
