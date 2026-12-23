@@ -81,14 +81,13 @@
   <path d="M200 345 H255 M291 345 H380" stroke="#1565c0" stroke-width="4" fill="none"/>
   <rect x="255" y="337" width="36" height="16" fill="#ffffff" stroke="#555555" stroke-width="3"/>
   <text x="273" y="372" text-anchor="middle" font-size="14" fill="#444444">1 kΩ</text>
-  <path d="M200 305 H340 V313 M340 337 V345" stroke="#ef8a00" stroke-width="4" fill="none"/>
-  <g stroke="#555555" stroke-width="3" fill="none">
-    <line x1="340" y1="337" x2="330" y2="315"/>
-    <line x1="334" y1="326" x2="318" y2="326" stroke-dasharray="4 3"/>
-    <line x1="318" y1="319" x2="318" y2="333"/>
+  <path d="M200 305 H222 M358 305 H367 V345" stroke="#ef8a00" stroke-width="4" fill="none"/>
+  <rect x="222" y="285" width="136" height="40" rx="4" fill="#fff6d6" stroke="#8a6d1c" stroke-width="2"/>
+  <g fill="#26302a" text-anchor="middle">
+    <text x="290" y="301" font-size="13">Pulsador de purga</text>
+    <text x="290" y="318" font-size="12">NA</text>
   </g>
-  <text x="290" y="296" text-anchor="middle" font-size="13" fill="#444444">pulsador de purga</text>
-  <circle cx="340" cy="345" r="5" fill="#1565c0"/>
+  <circle cx="367" cy="345" r="5" fill="#1565c0"/>
   <path d="M380 385 H300 V395" stroke="#222222" stroke-width="4" fill="none"/>
   <use href="#tierra" x="300" y="395"/>
   <path d="M200 380 H225 V388" stroke="#222222" stroke-width="4" fill="none"/>
