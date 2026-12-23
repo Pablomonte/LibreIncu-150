@@ -6,15 +6,13 @@ icon: material/card-text-outline
 
 <div class="fichas-intro" markdown>
 Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el banco: [descargar el PDF](fichas_armado_libreincu_150.pdf). El detalle de cada paso está en [Montaje mecánico](montaje-mecanico.md), [Instalación eléctrica](instalacion-electrica.md) y [Puesta en marcha](puesta-en-marcha.md).
-
-Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profundidad desde el fondo y altura desde el piso o desde el techo (su cara de abajo). El husillo va contra el lateral izquierdo, mirando desde la puerta.
 </div>
 
 <section class="ficha" markdown>
 
 ## F01 · Cuerpo del mueble
 
-<p class="ficha-meta">2 personas · Planos <a href="planos/v3/LI150-V3-01-00_conjunto-mueble.pdf">01-00</a>, <a href="planos/v3/LI150-V3-01-05_techo-divisor.pdf">01-05</a> y <a href="planos/v3/LI150-V3-01-07_fondo.pdf">01-07</a> · Plantilla del techo</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-01-00_conjunto-mueble.pdf">01-00</a>, <a href="planos/v3/LI150-V3-01-05_techo-divisor.pdf">01-05</a> y <a href="planos/v3/LI150-V3-01-07_fondo.pdf">01-07</a> · Plantilla del techo</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -65,7 +63,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F02 · Ventilador
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-05-00_conjunto-aire.pdf">05-00</a> y <a href="planos/v3/LI150-V3-05-01_chapa-soporte-del-ventilador.pdf">05-01</a> · Plantillas de la chapa y de los laterales superiores (marcas V)</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-05-00_conjunto-aire.pdf">05-00</a> y <a href="planos/v3/LI150-V3-05-01_chapa-soporte-del-ventilador.pdf">05-01</a> · Plantillas de la chapa y de los laterales superiores (marcas V)</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -98,7 +96,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 <div class="ficha-fig" markdown>
 <img src="img/fichas/ventilador.png" alt="Corte de la parte de arriba de la cámara con la chapa del ventilador inclinada bajo el techo y sus cotas">
-<p class="ficha-pie">Plano 05-00, con la puerta a la izquierda. 1 ventilador · 2 chapa soporte. Abajo del borde bajo, las cotas desde el fondo.</p>
+<p class="ficha-pie">Plano 05-00. 1 ventilador · 2 chapa soporte.</p>
 </div>
 
 <p class="ficha-h">Antes de seguir</p>
@@ -113,7 +111,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F03 · Soportes y cunas
 
-<p class="ficha-meta">1 o 2 personas · Planos <a href="planos/v3/LI150-V3-03-01_cuna.pdf">03-01</a>, <a href="planos/v3/LI150-V3-01-01_lateral-del-husillo.pdf">01-01</a> y <a href="planos/v3/LI150-V3-01-02_lateral-opuesto.pdf">01-02</a> · Plantillas de los laterales, superior e inferior</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-03-01_cuna.pdf">03-01</a>, <a href="planos/v3/LI150-V3-01-01_lateral-del-husillo.pdf">01-01</a> y <a href="planos/v3/LI150-V3-01-02_lateral-opuesto.pdf">01-02</a> · Plantillas de los laterales, superior e inferior</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -130,7 +128,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 <p class="ficha-h">Pasos</p>
 
-1. **Marcar** los agujeros K de cada lateral con las plantillas: la superior, contra el techo; la inferior, contra el piso; las dos al ras del canto trasero del lateral, que es la cara del fondo. Pre-agujero Ø3 × 12.
+1. **Marcar** los agujeros K de cada lateral con las plantillas: la superior, contra el techo; la inferior, contra el piso; las dos al ras del canto trasero del lateral. Pre-agujero Ø3 × 12.
 2. **Calzar un KFL08 en cada muñón** de la cuna.
 3. **Presentar la cuna** y atornillar sus dos soportes a los laterales: 2 tornillos 4 × 20 por soporte.
 4. Repetir con las otras dos cunas.
@@ -164,7 +162,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F04 · Varilla de vínculo
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-03-01-H2_cuna-brazos.pdf">03-01 H2</a> y <a href="planos/v3/LI150-V3-03-04_varilla-de-vinculo.pdf">03-04</a></p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-03-01-H2_cuna-brazos.pdf">03-01 H2</a> y <a href="planos/v3/LI150-V3-03-04_varilla-de-vinculo.pdf">03-04</a></p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -194,7 +192,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 <div class="ficha-fig" markdown>
 <img src="img/fichas/brazo-del-husillo.png" alt="Brazo del lado del husillo visto desde afuera, con el agujero del tornillo de la varilla a 100 del extremo y el eje a 200">
-<p class="ficha-pie">Plano 03-01 H2: brazo del lado del husillo visto desde afuera. Desde el extremo del lado del fondo: tornillo de la varilla a 100, eje a 200.</p>
+<p class="ficha-pie">Plano 03-01 H2: brazo del lado del husillo.</p>
 </div>
 
 <p class="ficha-h">Antes de seguir</p>
@@ -208,7 +206,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F05 · Husillo y motor
 
-<p class="ficha-meta">1 o 2 personas · Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-01-01-H2_lateral-del-husillo-zona-del-husillo.pdf">01-01 H2</a> · Plantillas del lateral del husillo · Fondo todavía sin colocar</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-01-01-H2_lateral-del-husillo-zona-del-husillo.pdf">01-01 H2</a> · Plantillas del lateral del husillo · Fondo todavía sin colocar</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -249,7 +247,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 <div class="ficha-fig ficha-fig-media" markdown>
 <img src="img/fichas/rotacion.png" alt="Lateral del husillo visto desde adentro, con el husillo, los KP08, el acople, el motor, el carro, los sensores y las cunas numerados y las cotas desde el fondo y el techo">
-<p class="ficha-pie">Plano 04-00, visto desde adentro. 1 husillo · 2 KP08 · 3 acople · 4 motor · 5 carro · 6 tuerca T8 · 7 perno · 8 final de carrera · 9 reed · 10 varilla · 11 cuna · 12 KFL08.</p>
+<p class="ficha-pie">Plano 04-00. 1 husillo · 2 KP08 · 3 acople · 4 motor · 5 carro · 6 tuerca T8 · 7 perno · 8 final de carrera · 9 reed · 10 varilla · 11 cuna · 12 KFL08.</p>
 </div>
 
 <p class="ficha-h">Antes de seguir</p>
@@ -263,7 +261,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F06 · Carro y perno
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-04-01_carro.pdf">04-01</a> y <a href="planos/v3/LI150-V3-04-03_perno-planchuela-y-tacos.pdf">04-03</a></p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-04-01_carro.pdf">04-01</a> y <a href="planos/v3/LI150-V3-04-03_perno-planchuela-y-tacos.pdf">04-03</a></p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -306,7 +304,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F07 · Reed y finales de carrera
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-04-03_perno-planchuela-y-tacos.pdf">04-03</a> · Plantillas del lateral del husillo</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-04-03_perno-planchuela-y-tacos.pdf">04-03</a> · Plantillas del lateral del husillo</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -361,7 +359,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F08 · Fondo, tapa, puerta y terminación
 
-<p class="ficha-meta">2 personas · Planos <a href="planos/v3/LI150-V3-01-07_fondo.pdf">01-07</a>, <a href="planos/v3/LI150-V3-01-03_tapa-superior.pdf">01-03</a>, <a href="planos/v3/LI150-V3-01-08_perfiles-de-chapa-de-los-cantos.pdf">01-08</a> y <a href="planos/v3/LI150-V3-02-00_conjunto-puerta.pdf">02-00</a> a <a href="planos/v3/LI150-V3-02-02_perfil-u-de-la-puerta.pdf">02-02</a></p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-01-07_fondo.pdf">01-07</a>, <a href="planos/v3/LI150-V3-01-03_tapa-superior.pdf">01-03</a>, <a href="planos/v3/LI150-V3-01-08_perfiles-de-chapa-de-los-cantos.pdf">01-08</a> y <a href="planos/v3/LI150-V3-02-00_conjunto-puerta.pdf">02-00</a> a <a href="planos/v3/LI150-V3-02-02_perfil-u-de-la-puerta.pdf">02-02</a></p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -414,7 +412,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F09 · Deflector
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-05-00_conjunto-aire.pdf">05-00</a> y <a href="planos/v3/LI150-V3-05-02_deflector.pdf">05-02</a> · Plantillas de los laterales inferiores (marcas D)</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-05-00_conjunto-aire.pdf">05-00</a> y <a href="planos/v3/LI150-V3-05-02_deflector.pdf">05-02</a> · Plantillas de los laterales inferiores (marcas D)</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -443,7 +441,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 <div class="ficha-fig ficha-fig-alta" markdown>
 <img src="img/cad/corte-lateral.png" alt="Corte lateral del modelo con el ventilador, las tres bandejas, el deflector y la fuente de calor, con el fondo a la derecha">
-<p class="ficha-pie">Corte lateral del modelo, con el fondo a la derecha.</p>
+<p class="ficha-pie">Corte lateral del modelo.</p>
 </div>
 
 <p class="ficha-h">Antes de seguir</p>
@@ -457,7 +455,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F10 · Fuente de calor
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-06-00_conjunto-calor-y-humedad.pdf">06-00</a> a <a href="planos/v3/LI150-V3-06-03_contraplaca.pdf">06-03</a> · Plantillas de los laterales inferiores (marcas N)</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-06-00_conjunto-calor-y-humedad.pdf">06-00</a> a <a href="planos/v3/LI150-V3-06-03_contraplaca.pdf">06-03</a> · Plantillas de los laterales inferiores (marcas N)</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -510,7 +508,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F11 · Humidificación
 
-<p class="ficha-meta">1 persona · Planos <a href="planos/v3/LI150-V3-06-04_chapa-de-impacto-del-agua.pdf">06-04</a> y <a href="planos/v3/LI150-V3-07-00_cajon-y-tablero.pdf">07-00</a></p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-06-04_chapa-de-impacto-del-agua.pdf">06-04</a> y <a href="planos/v3/LI150-V3-07-00_cajon-y-tablero.pdf">07-00</a></p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -560,7 +558,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F12 · Tablero 220 V
 
-<p class="ficha-meta">1 persona · Plano <a href="planos/v3/LI150-V3-07-00_cajon-y-tablero.pdf">07-00</a> · <a href="planos/esquema-electrico-libreincu.pdf">Esquema eléctrico</a> · Trabajar sin tensión</p>
+<p class="ficha-meta">Plano <a href="planos/v3/LI150-V3-07-00_cajon-y-tablero.pdf">07-00</a> · <a href="planos/esquema-electrico-libreincu.pdf">Esquema eléctrico</a> · Trabajar sin tensión</p>
 
 <div class="ficha-grid ficha-mitad" markdown>
 <div class="ficha-col" markdown>
@@ -616,7 +614,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F13 · Olivia, L298N y sensores
 
-<p class="ficha-meta">1 persona · <a href="planos/esquema-electrico-libreincu.pdf">Esquema eléctrico</a> · <a href="instalacion-electrica.md">Instalación eléctrica</a> · Trabajar sin tensión</p>
+<p class="ficha-meta"><a href="planos/esquema-electrico-libreincu.pdf">Esquema eléctrico</a> · <a href="instalacion-electrica.md">Instalación eléctrica</a> · Trabajar sin tensión</p>
 
 <div class="ficha-grid ficha-mitad" markdown>
 <div class="ficha-col" markdown>
@@ -682,7 +680,7 @@ Cotas en mm, tomadas desde adentro de la cámara: ancho desde un lateral, profun
 
 ## F14 · Puesta en marcha
 
-<p class="ficha-meta">1 persona · <a href="puesta-en-marcha.md">Puesta en marcha</a> · Multímetro y 7 sensores de temperatura para el ensayo</p>
+<p class="ficha-meta"><a href="puesta-en-marcha.md">Puesta en marcha</a> · Multímetro y 7 sensores de temperatura para el ensayo</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>

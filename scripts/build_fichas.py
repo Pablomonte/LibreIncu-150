@@ -36,7 +36,7 @@ PRINT_CSS = """
   size: A4;
   margin: 11mm 12mm 13mm 12mm;
   @bottom-left {
-    content: "LibreIncu 150 v3 · Fichas de armado · Cotas en mm, desde adentro de la cámara";
+    content: "LibreIncu 150 v3 · Fichas de armado";
     font: 7pt Inter, sans-serif; color: #5E5A4F;
   }
   @bottom-right {
