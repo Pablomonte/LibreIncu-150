@@ -32,7 +32,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 1. **Laterales** sobre la tapa inferior, al ras de sus cantos: 6 tarugos.
 2. **Techo.** Antes de colocarlo, perforar con su plantilla: Ø28 del motor a **15** del canto del lateral del husillo y **40** del canto trasero, Ø25 de los cables y Ø14 de la manguera. Colocarlo entre los laterales con 6 tarugos, con su cara de arriba a **112** del borde superior de los laterales.
 3. **Frente del cajón** entre los laterales, sobre el techo y al ras del frente: 4 tarugos.
-4. **Fondo.** Perforar sus pases, sobre el techo: Ø20 del desagote, Ø14 de la alimentación y Ø22 del pasamuro de la entrada de agua. Dejarlo aparte: se atornilla en F08.
+4. **Fondo.** Perforar sus pases, sobre el techo: Ø20 del desagote, Ø14 de la alimentación y Ø22 del pasamuro de la entrada de agua. Dejarlo aparte: se atornilla en F09.
 
 | Medida libre | Ancho × prof. × alto |
 |---|---|
@@ -204,7 +204,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F05 · Husillo y motor
+## F05 · Husillo
 
 <p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-01-01-H2_lateral-del-husillo-zona-del-husillo.pdf">01-01 H2</a> · Plantillas del lateral del husillo · Fondo todavía sin colocar</p>
 
@@ -216,8 +216,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 - Husillo THSL 8 × 400 con su tuerca, segunda tuerca de bronce y carro plegado
 - 8 tornillos M3 × 12 con arandela y tuerca; arandela M8 perforada (8,5 de diámetro interior) si la segunda tuerca no tiene agujeros
 - 2 soportes KP08 y 4 tornillos para madera 4 × 16
-- Motorreductor SP 8-18 con su brida, acople 8:8 y 2 tornillos para madera 3,5 × 16
-- Llaves Allen de 1,5 y 2, calibre
+- Llave Allen de 1,5
 
 </div>
 <div class="ficha-col" markdown>
@@ -227,19 +226,15 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 1. **Carro al husillo.** Una tuerca en cada oreja del carro, cada una con 4 tornillos M3 × 12 con arandela y tuerca. Si la segunda tuerca no tiene agujeros, sostenerla con la arandela M8 perforada. Enhebrar el carro y dejarlo de la mitad del husillo hacia abajo.
 2. **KP08 superior** al lateral con 2 tornillos 4 × 16. Ajustar el husillo con los prisioneros del soporte (Allen de 1,5), sobresaliendo **12** hacia arriba.
 3. **KP08 inferior** al lateral, con 2 tornillos 4 × 16.
-4. **Acople al motor, en el banco:** apretarlo con **8,5** de eje libre entre la cara de apoyo del motor y el acople.
-5. **Motor.** Bajarlo con el acople por el agujero de Ø28 del techo hasta apoyar la brida. Atornillar la brida al techo con los 2 tornillos 3,5 × 16 y apretar el prisionero de abajo del acople desde la cámara.
 
 | Husillo | Cota |
 |---|--:|
 | Desde el lateral izquierdo | 15 |
 | Desde el fondo | 40 |
 | Extremo de arriba, desde el techo | 10 |
-| Acople sobre el KP08 superior | 0,5 |
-| Eje del motor al husillo | 0,5 |
 
 <div class="ficha-ojo" markdown>
-**Ojo.** El carro se enhebra antes de montar los soportes. El eje del motor no toca el husillo: quedan 0,5 de luz.
+**Ojo.** El carro se enhebra antes de montar los soportes.
 </div>
 
 </div>
@@ -304,7 +299,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 ## F07 · Reed y finales de carrera
 
-<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-04-03_perno-planchuela-y-tacos.pdf">04-03</a> · Plantillas del lateral del husillo</p>
+<p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> y <a href="planos/v3/LI150-V3-04-03_perno-planchuela-y-tacos.pdf">04-03</a> · Plantillas del lateral del husillo · Motor todavía sin colocar</p>
 
 <div class="ficha-grid" markdown>
 <div class="ficha-col" markdown>
@@ -327,11 +322,11 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <p class="ficha-h">Pasos</p>
 
-1. **Marcar** con la plantilla el contorno de cada pieza y el centro del rodillo de cada final. Sus agujeros se marcan con la pieza apoyada.
-2. **Reed** sobre su taco de 10, contra el lateral del husillo: 2 tornillos 3 × 30 cada uno, que atraviesan el reed y el taco.
-3. **Imán** pegado con silicona vinílica a la cara exterior del brazo del lado del husillo de la cuna superior, a **55** del eje hacia el fondo, con el canto en el borde de arriba del brazo.
-4. **Finales de carrera** de plano contra el lateral, detrás del husillo: 2 autorroscantes 2,9 × 22 cada uno, con pre-agujero Ø2. Los pisan las orejas del carro.
-5. **Cables** de los finales de carrera y de los reed hasta el cajón, por el pase de Ø25 del techo, con precintos. Se hace antes de colocar el fondo (F08).
+1. **Imán** pegado con silicona vinílica a la cara exterior del brazo del lado del husillo de la cuna superior, a **55** del eje hacia el fondo, con el canto en el borde de arriba del brazo.
+2. **Marcar** con la plantilla el contorno de cada pieza y el centro del rodillo de cada final.
+3. **Reed** sobre su taco de 10, contra el lateral del husillo, en su marca. Girar el husillo a mano y controlar con el multímetro dónde cierra con el imán; corregir la posición y fijarlo con 2 tornillos 3 × 30, que atraviesan el reed y el taco.
+4. **Finales de carrera** de plano contra el lateral, detrás del husillo, en su marca. Girar el husillo a mano hasta que lo pise la oreja del carro y controlar con el multímetro que conmute un poco después que su reed. Fijarlo con 2 autorroscantes 2,9 × 22, con pre-agujero Ø2.
+5. **Cables** de los finales de carrera y de los reed hasta el cajón, por el pase de Ø25 del techo, con precintos. Se hace antes de colocar el fondo (F09).
 
 | Pieza | Desde el fondo | Desde el techo |
 |---|--:|--:|
@@ -341,7 +336,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 | Final B, abajo: rodillo | 40 | 350 |
 
 <div class="ficha-ojo" markdown>
-**Ojo.** El final A (arriba) corta el giro a la derecha y el B (abajo), el giro a la izquierda: no intercambiarlos al cablear (F13). El reed A baja hacia la puerta.
+**Ojo.** El final A (arriba) corta el giro a la derecha y el B (abajo), el giro a la izquierda: no intercambiarlos al cablear (F14). El reed A baja hacia la puerta.
 </div>
 
 </div>
@@ -349,7 +344,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <p class="ficha-h">Antes de seguir</p>
 
-- [ ] Con el multímetro, cada reed cierra cuando el imán llega a su posición.
+- [ ] Girando el husillo a mano, cada reed cierra en su posición y su final conmuta después.
 - [ ] El final A conmuta con la bandeja inclinada unos 24° y el B, unos 32°.
 - [ ] Ningún cable roza el carro ni las bandejas.
 
@@ -357,7 +352,56 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F08 · Fondo, tapa, puerta y terminación
+## F08 · Motor
+
+<p class="ficha-meta">Plano <a href="planos/v3/LI150-V3-04-00_conjunto-rotacion.pdf">04-00</a> · Reed y finales de carrera ya fijados</p>
+
+<div class="ficha-grid" markdown>
+<div class="ficha-col" markdown>
+
+<p class="ficha-h">Necesitás</p>
+
+- Motorreductor SP 8-18 con su brida
+- Acople 8:8
+- 2 tornillos para madera 3,5 × 16
+- Llave Allen de 2, calibre
+
+</div>
+<div class="ficha-col" markdown>
+
+<p class="ficha-h">Pasos</p>
+
+1. **Acople al motor, en el banco:** apretarlo con **8,5** de eje libre entre la cara de apoyo del motor y el acople.
+2. **Motor.** Bajarlo con el acople por el agujero de Ø28 del techo hasta apoyar la brida.
+3. **Fijar** la brida al techo con los 2 tornillos 3,5 × 16 y apretar el prisionero de abajo del acople desde la cámara.
+
+| Motor | Cota |
+|---|--:|
+| Acople sobre el KP08 superior | 0,5 |
+| Eje del motor al husillo | 0,5 |
+
+<div class="ficha-ojo" markdown>
+**Ojo.** El motor va después de fijar los reed y los finales de carrera (F07), que se ajustan girando el husillo a mano. El eje del motor no toca el husillo: quedan 0,5 de luz.
+</div>
+
+</div>
+</div>
+
+<div class="ficha-fig ficha-fig-media" markdown>
+<img src="img/fichas/rotacion.png" alt="Lateral del husillo visto desde adentro, con el husillo, los KP08, el acople, el motor, el carro, los sensores y las cunas numerados y las cotas desde el fondo y el techo">
+<p class="ficha-pie">Plano 04-00. 1 husillo · 2 KP08 · 3 acople · 4 motor.</p>
+</div>
+
+<p class="ficha-h">Antes de seguir</p>
+
+- [ ] La brida apoya en el techo y sus tornillos están firmes.
+- [ ] El acople no toca el KP08 superior.
+
+</section>
+
+<section class="ficha" markdown>
+
+## F09 · Fondo, tapa, puerta y terminación
 
 <p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-01-07_fondo.pdf">01-07</a>, <a href="planos/v3/LI150-V3-01-03_tapa-superior.pdf">01-03</a>, <a href="planos/v3/LI150-V3-01-08_perfiles-de-chapa-de-los-cantos.pdf">01-08</a> y <a href="planos/v3/LI150-V3-02-00_conjunto-puerta.pdf">02-00</a> a <a href="planos/v3/LI150-V3-02-02_perfil-u-de-la-puerta.pdf">02-02</a></p>
 
@@ -410,7 +454,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F09 · Deflector
+## F10 · Deflector
 
 <p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-05-00_conjunto-aire.pdf">05-00</a> y <a href="planos/v3/LI150-V3-05-02_deflector.pdf">05-02</a> · Plantillas de los laterales inferiores (marcas D)</p>
 
@@ -453,7 +497,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F10 · Fuente de calor
+## F11 · Fuente de calor
 
 <p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-06-00_conjunto-calor-y-humedad.pdf">06-00</a> a <a href="planos/v3/LI150-V3-06-03_contraplaca.pdf">06-03</a> · Plantillas de los laterales inferiores (marcas N)</p>
 
@@ -506,7 +550,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F11 · Humidificación
+## F12 · Humidificación
 
 <p class="ficha-meta">Planos <a href="planos/v3/LI150-V3-06-04_chapa-de-impacto-del-agua.pdf">06-04</a> y <a href="planos/v3/LI150-V3-07-00_cajon-y-tablero.pdf">07-00</a></p>
 
@@ -556,7 +600,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F12 · Tablero 220 V
+## F13 · Tablero 220 V
 
 <p class="ficha-meta">Plano <a href="planos/v3/LI150-V3-07-00_cajon-y-tablero.pdf">07-00</a> · <a href="planos/esquema-electrico-libreincu.pdf">Esquema eléctrico</a> · Trabajar sin tensión</p>
 
@@ -596,7 +640,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 | F3 · 4 A | Electrónica: fuente de 12 V |
 
 <div class="ficha-ojo" markdown>
-**Ojo.** Todo sin tensión hasta la puesta en marcha (F14). La tierra llega a la fuente y, por la toma interlock, a la budinera y la contraplaca.
+**Ojo.** Todo sin tensión hasta la puesta en marcha (F15). La tierra llega a la fuente y, por la toma interlock, a la budinera y la contraplaca.
 </div>
 
 </div>
@@ -612,7 +656,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha" markdown>
 
-## F13 · Olivia, L298N y sensores
+## F14 · Olivia, L298N y sensores
 
 <p class="ficha-meta"><a href="planos/esquema-electrico-libreincu.pdf">Esquema eléctrico</a> · <a href="instalacion-electrica.md">Instalación eléctrica</a> · Trabajar sin tensión</p>
 
@@ -678,7 +722,7 @@ Una ficha por paso del montaje, en una carilla A4, para imprimir y tener en el b
 
 <section class="ficha ficha-simple" markdown>
 
-## F14 · Puesta en marcha
+## F15 · Puesta en marcha
 
 <p class="ficha-meta"><a href="puesta-en-marcha.md">Puesta en marcha</a> · Multímetro y 7 sensores de temperatura para el ensayo</p>
 

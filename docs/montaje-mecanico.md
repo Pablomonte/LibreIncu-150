@@ -54,19 +54,16 @@ Cada cuna lleva soldados dos muñones de barra Ø8, uno en el centro de cada bra
 
 *Figura 11. Disposición del mecanismo de rotación.*
 
-### Husillo y motor
+### Husillo
 
 1. **Montar el carro en el husillo.**
     - Colocar una tuerca en cada oreja del carro: la que trae el husillo y la segunda, de bronce. Fijar cada una con cuatro tornillos M3 × 12 mm con arandela y tuerca. Si la segunda tuerca no tiene agujeros, sostenerla con una arandela M8 (8,5 mm de diámetro interior) perforada para los tornillos.
     - Enhebrar el carro sobre el husillo.
     - Ajustar la altura inicial, de la mitad del husillo hacia abajo.
-2. **Montar los soportes KP08 y el motor.**
+2. **Montar los soportes KP08.**
     - El husillo va a **15 mm del lateral izquierdo** y a **40 mm del fondo**, desde **10 mm del techo** hacia abajo.
     - Anclar el soporte KP08 superior al lateral con tornillos para madera de 4 × 16 mm y ajustar el husillo con los prisioneros del soporte, con una llave Allen de 1,5 mm. Dejar que sobresalga hacia arriba unos 12 mm.
     - Colocar y anclar el otro soporte KP08 al mueble.
-    - En el banco, apretar el acople de 8 mm al eje del motorreductor SP 8-18, con 8,5 mm de eje libre entre la cara de apoyo del motor y el acople.
-    - Bajar el motor con el acople por el agujero de Ø28 mm del techo hasta apoyar la brida, una chapa ovalada de 0,5 mm, sobre el techo. El acople entra en el husillo y queda 0,5 mm sobre el KP08 superior; el extremo del eje del motor queda a 0,5 mm del husillo, sin tocarlo.
-    - Atornillar la brida al techo y apretar el prisionero de abajo del acople desde la cámara.
 
 ### Carro
 
@@ -91,6 +88,14 @@ El alma del carro queda paralela al lateral, en el plano del husillo, con la ran
 Los reed van contra el lateral del husillo, sobre tacos de 10 mm, del lado del fondo del eje de la bandeja superior. Su imán va pegado con silicona vinílica a la cara exterior del brazo del lado del husillo de la cuna superior, a 55 mm del eje hacia el fondo y con el canto en el borde superior del brazo.
 
 Los finales de carrera van de plano contra el lateral, detrás del husillo, y los pisan las orejas del carro. En el modelo, el final A conmuta con la bandeja inclinada unos 24° y el B unos 32°. La plantilla marca el contorno de cada final de carrera, de cada reed y el centro del rodillo; sus agujeros se marcan con la pieza apoyada.
+
+Los reed y los finales de carrera se fijan antes de montar el motor, con el imán ya pegado. Presentar cada pieza en su marca, girar el husillo a mano y controlar con el multímetro dónde cierra cada reed y dónde conmuta cada final de carrera, que lo hace un poco después que su reed. Corregir la posición y recién entonces atornillar.
+
+### Motor
+
+1. En el banco, apretar el acople de 8 mm al eje del motorreductor SP 8-18, con 8,5 mm de eje libre entre la cara de apoyo del motor y el acople.
+2. Bajar el motor con el acople por el agujero de Ø28 mm del techo hasta apoyar la brida, una chapa ovalada de 0,5 mm, sobre el techo. El acople entra en el husillo y queda 0,5 mm sobre el KP08 superior; el extremo del eje del motor queda a 0,5 mm del husillo, sin tocarlo.
+3. Atornillar la brida al techo y apretar el prisionero de abajo del acople desde la cámara.
 
 ## Deflector
 
