@@ -1,0 +1,29 @@
+Item,Designators,Qty/board,Value,Description,Manufacturer,MPN,Footprint,Mount,Side,Notes
+1,BR1,1,DB107S,"Bridge rectifier 1 A 1000 V, DB-S SMD",Generic,DB107S,DIOB_DB107S,SMT,Bottom,Polarity: '+' pin to the pad connected to R11 (380V net)
+2,C1,1,10uF,Ceramic capacitor 10 uF 10 V X5R 0805,YAGEO,CC0805KKX5R6BB106,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,SMT,Top,
+3,"C2, C3, C4, C5, C7, C8, C10",7,100nF,Ceramic capacitor 100 nF 50 V X7R 0805,YAGEO,CC0805KRX7R9BB104,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,SMT,Bottom/Top,
+4,C9,1,47uF/20V,"Tantalum capacitor 47 uF 20 V, case C (6032)",KYOCERA AVX,TAJC476K020RNJ,CP_EIA-6032-28_Kemet-C_Pad2.25x2.35mm_HandSolder,SMT,Bottom,Silkscreen '|' = positive
+5,C11,1,22uF/16V,"Tantalum capacitor 22 uF 16 V, case C (6032)",Vishay,293D226X9016C2TE3,CP_EIA-6032-28_Kemet-C_Pad2.25x2.35mm_HandSolder,SMT,Bottom,Silkscreen '|' = positive. Alternative: KEMET T491C226K016AT
+6,F1,1,500mA,"Fuse 500 mA fast, 1206",Littelfuse,0466.500NRHF,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,SMT,Bottom,
+7,J1,1,PROG,"Pin header 2x3 2.54 mm, vertical",Generic,PHFS25-1203G0B116B1,PinHeader_2x03_P2.54mm_Vertical,THT,Bottom,
+8,"J2, J3, J4, J5",4,Input1 / Input2 / Input3 / Input4,"Screw terminal block 2 pos, 2.54 mm",KEFA,KF128-2.54-2P,TerminalBlock_KEFA_KF128-2.54_1x02_P2.54mm_WireEntryBottom,THT,Bottom,Wire entry as shown in the assembly drawing
+9,J6,1,LED,"Screw terminal block 3 pos, 2.54 mm",KEFA,KF128-2.54-3P,TerminalBlock_KEFA_KF128-2.54_1x03_P2.54mm_WireEntryTop,THT,Bottom,Wire entry as shown in the assembly drawing
+10,J7,1,Reset,"Pin header 1x2 2.54 mm, vertical",Generic,PHFS25-1102G0B116B1,PinHeader_1x02_P2.54mm_Vertical,THT,Bottom,
+11,"J9, J11",2,Motor_A / I2C,"Screw terminal block 4 pos, 2.54 mm",KEFA,KF128-2.54-4P,TerminalBlock_KEFA_KF128-2.54_1x04_P2.54mm_WireEntryTop,THT,Bottom,Wire entry as shown in the assembly drawing
+12,"J14, J15, J16",3,TRIAC OUT_A / TRIAC OUT_B / 220V IN,"Screw terminal block MKDS 5/2-7,62, 2 pos, 7.62 mm, 630 V 32 A",Phoenix Contact,1868076,TerminalBlock_Phoenix_MKDS-5-2-7.62_1x02_P7.62mm_WireEntryBottom,THT,Bottom,Wire entry facing the board edge
+13,J17,1,In12V,"DC jack 2.1 mm, horizontal THT",EXK,DC005 2.0,BarrelJack_Horizontal,THT,Top,
+14,"Q1, Q2",2,BTA16-800B,"TRIAC 16 A 800 V, TO-220AB",Slkor,BTA16-800B,TO-220-3_Vertical,THT,Bottom,Alternative: ST BTA16-800BWRG
+15,"R1, R2, R3, R4, R5, R6",6,10K,Resistor 10 k 1% 0805,YAGEO,RC0805FR-0710KL,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,SMT,Bottom/Top,
+16,"R7, R9",2,1K,Resistor 1 k 1% 0805,YAGEO,RC0805FR-071KL,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,SMT,Bottom,
+17,"R8, R10",2,220,Resistor 220 R 1% 0805,YAGEO,RC0805FR-07220RL,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,SMT,Bottom,
+18,R11,1,120K,Resistor 120 k 1% 0805,YAGEO,RC0805FR-07120KL,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,SMT,Bottom,
+19,U1,1,ESP32-WROOM-32D,"Wi-Fi/BT module ESP32, 4 MB flash",Espressif,ESP32-WROOM-32D-N4,ESP32-WROOM-32D,SMT,Top,
+20,"U2, U3",2,MOC3041SM,"Zero-cross triac optocoupler, 6-pin SMD",onsemi,MOC3041SM,SMDIP-6_W9.53mm,SMT,Bottom,Pin 1 as marked on silkscreen
+21,U4,1,CYTLP181(GB-TP),"Phototransistor optocoupler, SOP-4 2.54 mm (LCSC C385054)",OCIC,CYTLP181(GB-TP),SOIC-4_4.55x3.7mm_P2.54mm,SMT,Bottom,Pin 1 as marked on silkscreen. Alternative: Everlight EL357N(C)(TA)-G
+
+DO NOT POPULATE (DNP)
+Designators,Description
+"J8, J10, J12, J13","Optional connector position, not populated"
+U6,"DC-DC module position (HW-613), not populated"
+PS1,"AC-DC module position (HLK-10M05), not populated"
+U5,"Regulator position (AMS1117-3.3), not populated"

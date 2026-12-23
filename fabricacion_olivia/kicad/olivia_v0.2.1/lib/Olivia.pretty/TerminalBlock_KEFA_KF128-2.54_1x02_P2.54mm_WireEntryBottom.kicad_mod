@@ -1,0 +1,188 @@
+(footprint "TerminalBlock_KEFA_KF128-2.54_1x02_P2.54mm_WireEntryBottom"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "KEFA KF128-2.54 screw terminal block, 2 pos, pitch 2.54 mm (body 5.48 x 6.3 mm). Pads identical to Molex SL 171971 (Olivia v0.2 copper). Wire entry toward +Y.")
+	(tags "terminal block screw KEFA KF128 2.54")
+	(property "Reference" "REF**"
+		(at 1.27 -4.9 0)
+		(layer "F.SilkS")
+		(uuid "42bebe2d-34d6-4fe5-8b85-65348ec5e4bf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TerminalBlock_KEFA_KF128-2.54_1x02_P2.54mm_WireEntryBottom"
+		(at 1.27 4.6 0)
+		(layer "F.Fab")
+		(uuid "eaa9ba25-13e8-40c1-98e8-5abc4cc2a3d6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.47 -3.3)
+		(end 4.01 -3.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2cb39fea-3182-48f4-b422-e272f1e9bee4")
+	)
+	(fp_line
+		(start 4.01 -3.3)
+		(end 4.01 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "68776185-483d-4812-904e-ec5b9c8a4548")
+	)
+	(fp_line
+		(start 4.01 3)
+		(end -1.47 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "35eaf6bc-cd47-4251-8c59-0af975f98013")
+	)
+	(fp_line
+		(start -1.47 3)
+		(end -1.47 -3.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "646cc964-6a8a-4948-8071-2324d7ec7ad3")
+	)
+	(fp_line
+		(start -1.47 3)
+		(end 4.01 3)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7264a535-936b-47ef-a5a7-e986ddd513a7")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.27 -0.15 0)
+		(layer "F.Fab")
+		(uuid "e0c5c497-0653-402d-a60d-177de54b247c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -1.58 3.11)
+		(end 4.12 3.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "df12ae11-5c96-4f4b-b494-0d66ceede364")
+	)
+	(fp_line
+		(start -1.58 2.5)
+		(end 4.12 2.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6e463022-2b2a-429f-be4f-8003d2fc2c38")
+	)
+	(fp_line
+		(start -1.58 3.11)
+		(end -1.58 -3.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c70813bb-496e-4d4b-bcfd-b9b3238fc490")
+	)
+	(fp_line
+		(start 4.12 3.11)
+		(end 4.12 -3.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "139c73d0-6155-4045-8b23-cbaaab8a4bfd")
+	)
+	(fp_line
+		(start -1.97 -3.8)
+		(end 4.51 -3.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7e991500-6730-4396-b9e2-0fa510b90f84")
+	)
+	(fp_line
+		(start 4.51 -3.8)
+		(end 4.51 3.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8190d5fb-28f9-43b4-8518-7c534e181ce0")
+	)
+	(fp_line
+		(start 4.51 3.5)
+		(end -1.97 3.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "908cf72a-57b7-4f78-8dba-f91e02f9fb3a")
+	)
+	(fp_line
+		(start -1.97 3.5)
+		(end -1.97 -3.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "426dcc42-6018-4bac-967b-78740ebec81e")
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 2.1 2.1)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.143678)
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 2.1 2.1)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(embedded_fonts no)
+)

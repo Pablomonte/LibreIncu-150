@@ -1,0 +1,42 @@
+{
+  "_doc": "Fuente única de datos de Olivia v0.2.1: valor, fabricante, MPN, montaje y footprint de producción por referencia. La usan actualizar_pcb.py, actualizar_sch.py y exportar_produccion.py.",
+  "terminal_entry": {
+    "_doc": "Dirección (coordenadas de placa de KiCad, y hacia abajo) hacia la que mira la entrada de cable de cada bornera.",
+    "J2": [-1, 0], "J3": [-1, 0], "J4": [-1, 0], "J5": [-1, 0], "J11": [-1, 0],
+    "J6": [1, 0],
+    "J9": [0, -1],
+    "J14": [0, 1], "J15": [0, 1], "J16": [0, 1]
+  },
+  "silk_nudge": {
+    "_doc": "Corrimiento (mm, coordenadas de placa) de textos de serigrafía para que no pisen el contorno de las borneras ni otros textos.",
+    "J6": {"Reference": [0.6, 0]},
+    "U2": {"Value": [0, -1.2]}, "U3": {"Value": [0, -1.2]}
+  },
+  "groups": [
+    {"refs": ["BR1"], "manufacturer": "Generic", "mpn": "DB107S", "desc": "Bridge rectifier 1 A 1000 V, DB-S SMD", "note": "Polarity: '+' pin to the pad connected to R11 (380V net)"},
+    {"refs": ["C1"], "manufacturer": "YAGEO", "mpn": "CC0805KKX5R6BB106", "desc": "Ceramic capacitor 10 uF 10 V X5R 0805"},
+    {"refs": ["C2", "C3", "C4", "C5", "C7", "C8", "C10"], "manufacturer": "YAGEO", "mpn": "CC0805KRX7R9BB104", "desc": "Ceramic capacitor 100 nF 50 V X7R 0805"},
+    {"refs": ["C9"], "value": "47uF/20V", "manufacturer": "KYOCERA AVX", "mpn": "TAJC476K020RNJ", "desc": "Tantalum capacitor 47 uF 20 V, case C (6032)", "note": "Silkscreen '|' = positive"},
+    {"refs": ["C11"], "value": "22uF/16V", "manufacturer": "Vishay", "mpn": "293D226X9016C2TE3", "desc": "Tantalum capacitor 22 uF 16 V, case C (6032)", "note": "Silkscreen '|' = positive. Alternative: KEMET T491C226K016AT"},
+    {"refs": ["F1"], "manufacturer": "Littelfuse", "mpn": "0466.500NRHF", "desc": "Fuse 500 mA fast, 1206"},
+    {"refs": ["J1"], "manufacturer": "Generic", "mpn": "PHFS25-1203G0B116B1", "desc": "Pin header 2x3 2.54 mm, vertical"},
+    {"refs": ["J2", "J3", "J4", "J5"], "manufacturer": "KEFA", "mpn": "KF128-2.54-2P", "desc": "Screw terminal block 2 pos, 2.54 mm", "terminal": "KF128", "note": "Wire entry as shown in the assembly drawing"},
+    {"refs": ["J6"], "manufacturer": "KEFA", "mpn": "KF128-2.54-3P", "desc": "Screw terminal block 3 pos, 2.54 mm", "terminal": "KF128", "note": "Wire entry as shown in the assembly drawing"},
+    {"refs": ["J7"], "manufacturer": "Generic", "mpn": "PHFS25-1102G0B116B1", "desc": "Pin header 1x2 2.54 mm, vertical"},
+    {"refs": ["J9", "J11"], "manufacturer": "KEFA", "mpn": "KF128-2.54-4P", "desc": "Screw terminal block 4 pos, 2.54 mm", "terminal": "KF128", "note": "Wire entry as shown in the assembly drawing"},
+    {"refs": ["J14", "J15", "J16"], "manufacturer": "Phoenix Contact", "mpn": "1868076", "desc": "Screw terminal block MKDS 5/2-7,62, 2 pos, 7.62 mm, 630 V 32 A", "terminal": "MKDS5", "note": "Wire entry facing the board edge"},
+    {"refs": ["J17"], "manufacturer": "EXK", "mpn": "DC005 2.0", "desc": "DC jack 2.1 mm, horizontal THT"},
+    {"refs": ["Q1", "Q2"], "manufacturer": "Slkor", "mpn": "BTA16-800B", "desc": "TRIAC 16 A 800 V, TO-220AB", "note": "Alternative: ST BTA16-800BWRG"},
+    {"refs": ["R1", "R2", "R3", "R4", "R5", "R6"], "manufacturer": "YAGEO", "mpn": "RC0805FR-0710KL", "desc": "Resistor 10 k 1% 0805"},
+    {"refs": ["R7", "R9"], "manufacturer": "YAGEO", "mpn": "RC0805FR-071KL", "desc": "Resistor 1 k 1% 0805"},
+    {"refs": ["R8", "R10"], "manufacturer": "YAGEO", "mpn": "RC0805FR-07220RL", "desc": "Resistor 220 R 1% 0805"},
+    {"refs": ["R11"], "manufacturer": "YAGEO", "mpn": "RC0805FR-07120KL", "desc": "Resistor 120 k 1% 0805"},
+    {"refs": ["U1"], "manufacturer": "Espressif", "mpn": "ESP32-WROOM-32D-N4", "desc": "Wi-Fi/BT module ESP32, 4 MB flash"},
+    {"refs": ["U2", "U3"], "value": "MOC3041SM", "manufacturer": "onsemi", "mpn": "MOC3041SM", "desc": "Zero-cross triac optocoupler, 6-pin SMD", "note": "Pin 1 as marked on silkscreen"},
+    {"refs": ["U4"], "value": "CYTLP181(GB-TP)", "manufacturer": "OCIC", "mpn": "CYTLP181(GB-TP)", "desc": "Phototransistor optocoupler, SOP-4 2.54 mm (LCSC C385054)", "note": "Pin 1 as marked on silkscreen. Alternative: Everlight EL357N(C)(TA)-G"},
+    {"refs": ["J8", "J10", "J12", "J13"], "dnp": true, "desc": "Optional connector position, not populated"},
+    {"refs": ["U6"], "dnp": true, "desc": "DC-DC module position (HW-613), not populated"},
+    {"refs": ["PS1"], "dnp": true, "desc": "AC-DC module position (HLK-10M05), not populated"},
+    {"refs": ["U5"], "dnp": true, "desc": "Regulator position (AMS1117-3.3), not populated"}
+  ]
+}
