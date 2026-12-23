@@ -1,0 +1,94 @@
+/* Fichas de armado: una tarjeta por ficha en el sitio y una carilla A4 por ficha al imprimir.
+   Usa la paleta Tierra de extra.css (variables --li-*); scripts/build_fichas.py las define para el PDF. */
+
+.md-typeset .ficha {
+  border: 1px solid var(--li-line);
+  border-radius: 14px;
+  padding: 0.1rem 1.2rem 0.9rem;
+  margin: 1.4rem 0 2.2rem;
+  background: color-mix(in srgb, var(--li-surface) 35%, transparent);
+}
+
+.md-typeset .ficha h2 {
+  margin: 0.9rem 0 0.2rem;
+  color: var(--li-tinta);
+}
+
+.md-typeset .ficha-meta {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  color: var(--li-muted);
+}
+
+.md-typeset .ficha-h {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--li-accent);
+}
+
+.md-typeset .ficha-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 1.4rem;
+}
+
+.md-typeset .ficha-mitad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+.md-typeset .ficha-col > :first-child { margin-top: 0; }
+
+.md-typeset .ficha ul,
+.md-typeset .ficha ol { margin-top: 0.2rem; margin-bottom: 0.4rem; }
+.md-typeset .ficha li { margin-bottom: 0.25em; }
+.md-typeset .ficha ol strong { color: var(--li-tinta); }
+
+.md-typeset .ficha-fig { margin: 0.9rem 0 0.4rem; text-align: center; }
+.md-typeset .ficha-fig img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 26rem;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--li-line);
+  border-radius: 8px;
+}
+.md-typeset .ficha-fig-alta img { max-height: 32rem; }
+.md-typeset .ficha-fig-media img { max-height: 21rem; }
+.md-typeset .ficha-pie {
+  margin: 0.35rem auto 0;
+  font-size: 0.68rem;
+  font-style: italic;
+  color: var(--li-muted);
+}
+
+.md-typeset .ficha table:not([class]) { font-size: 0.68rem; margin: 0.6rem 0; }
+.md-typeset .ficha table:not([class]) th,
+.md-typeset .ficha table:not([class]) td { padding: 0.3em 0.7em; }
+
+.md-typeset .ficha-ojo {
+  margin: 0.7rem 0 0.2rem;
+  padding: 0.45rem 0.75rem;
+  border-left: 4px solid var(--li-yema);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--li-yema) 16%, transparent);
+  font-size: 0.72rem;
+}
+.md-typeset .ficha-ojo p { margin: 0; }
+
+.md-typeset .ficha .task-list-item { padding-left: 1.6em; text-indent: -1.6em; }
+.md-typeset .ficha .task-list-item input { margin-right: 0.5em; }
+
+.md-typeset .fichas-intro { margin-bottom: 1rem; }
+
+@media screen and (max-width: 60em) {
+  .md-typeset .ficha-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  .md-typeset .fichas-intro { display: none; }
+  .md-typeset .ficha { break-after: page; break-inside: avoid; border: 0; background: none; }
+}
